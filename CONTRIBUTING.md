@@ -8,15 +8,16 @@ SchoolMod is a community-driven project and every contribution, no matter how sm
 
 ## 📋 Table of Contents
 
-- [Code of Conduct](#code-of-conduct)
-- [How Can I Contribute?](#how-can-i-contribute)
-  - [Reporting Bugs](#reporting-bugs)
-  - [Suggesting Features](#suggesting-features)
-  - [Contributing Code](#contributing-code)
-- [Development Setup](#development-setup)
-- [Pull Request Guidelines](#pull-request-guidelines)
-- [Style Guidelines](#style-guidelines)
-- [Project Structure](#project-structure)
+- [Code of Conduct](#-code-of-conduct)
+- [How Can I Contribute?](#-how-can-i-contribute)
+  - [Reporting Bugs](#-reporting-bugs)
+  - [Suggesting Features](#-suggesting-features)
+  - [Contributing Code](#-contributing-code)
+- [Development Setup](#-development-setup)
+- [Pull Request Guidelines](#-pull-request-guidelines)
+- [Style Guidelines](#-style-guidelines)
+- [What SchoolMod accepts](#-what-schoolmod-accepts)
+- [Project Structure](#-project-structure)
 
 ---
 
@@ -67,20 +68,38 @@ Ready to write some code? Great! Here's the general flow:
 
 ## 🛠️ Development Setup
 
+The extension is plain JavaScript and CSS with **no build step**, so you can edit a file and reload.
+
 ```bash
 # 1. Fork the repository on GitHub, then clone your fork
 git clone https://github.com/YOUR_USERNAME/SchoolMod.git
-
-# 2. Navigate into the project
 cd SchoolMod
 
-# 3. Create a new branch for your work
-git checkout -b feature/your-feature-name
-# or for a bug fix:
-git checkout -b fix/your-bug-name
+# 2. Create a branch for your work
+git checkout -b feature/your-feature-name   # or fix/your-bug-name
 ```
 
-> Full dev environment instructions will be added here as the project grows.
+3. Open `chrome://extensions` (Edge: `edge://extensions`) and turn on **Developer mode**.
+4. Click **Load unpacked** and pick the `extension/` folder.
+5. After changing a file, click ↻ on the SchoolMod card, then refresh the school site's tab.
+
+**Mathspace** has mock pages for working without an account: open `extension/sites/mathspace/dev/mock-dashboard.html` (see that folder's README).
+
+**Logo or icons changed?** Regenerate every PNG from `brand/logo.svg` with `npx electron brand/render.cjs`.
+
+The paused desktop app lives in `desktop/` and has its own setup in [`desktop/README.md`](desktop/README.md).
+
+---
+
+## 🧭 What SchoolMod accepts
+
+SchoolMod changes how school sites **look and feel**. To keep it safe to install (and eligible for the Chrome Web Store), pull requests must not:
+
+- read, fill in, submit or change answers, or reveal anything a site hides on purpose
+- automate tasks, skip learning steps, or fake activity (tab focus, timers, progress)
+- send data anywhere or add analytics
+
+Themes, layout, readability, shortcuts, timers and reminders are all welcome.
 
 ---
 
@@ -112,21 +131,21 @@ Before submitting a PR, please make sure:
 
 ```
 SchoolMod/
-├── src/
-│   ├── core/          # Core injection and utility framework
-│   └── integrations/  # Per-platform enhancement modules
-│       ├── ep/        # Education Perfect
-│       ├── mathspace/ # Mathspace
-│       ├── blooket/   # Blooket
-│       ├── kahoot/    # Kahoot
-│       └── seqta/     # Seqta
-├── docs/              # Documentation
-├── CONTRIBUTING.md    # This file
-├── LICENSE            # MIT License
-└── README.md          # Project overview
+├── extension/            # The browser extension (Chrome + Edge, Manifest V3)
+│   ├── manifest.json
+│   ├── background.js     # Per-school SEQTA access + EP reminders
+│   ├── popup/ options/   # SchoolMod's own UI
+│   ├── shared/           # Settings + UI shared by popup and options
+│   └── sites/
+│       ├── seqta/        # Themes, bell countdown, dashboard tweaks
+│       ├── mathspace/    # MathspaceMod (themes, top bar, characters)
+│       └── educationperfect/  # BetterEP+ (dark mode, wallpapers, focus timer)
+├── brand/                # Logo source, render script, banner, screenshots
+├── desktop/              # SchoolMod desktop app (Electron) — paused for now
+├── docs/                 # Website (GitHub Pages), incl. the school bell pages
+├── tools/seqta-api/      # SEQTA API notes and Python helpers
+└── archive/              # Earlier projects, kept as they were
 ```
-
-> Note: This structure may evolve as the project develops.
 
 ---
 

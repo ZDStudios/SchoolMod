@@ -8,3 +8,6 @@ release/
 .env.local
 userData/
 *.tsbuildinfo
+
+# Packaged extension (CI builds these; see .github/workflows/extension.yml)
+/schoolmod-extension-*.zip

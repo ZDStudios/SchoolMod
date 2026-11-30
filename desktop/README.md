@@ -1,3 +1,8 @@
+> [!NOTE]
+> **The desktop app is on pause.** SchoolMod is focusing on the [browser extension](../extension) first.
+> Everything here still builds and works, and development will pick back up later.
+> Its full history is on the [`v2-desktop`](https://github.com/ZDStudios/SchoolMod/tree/v2-desktop) branch, and installers are on the [Releases](https://github.com/ZDStudios/SchoolMod/releases) page.
+
 <div align="center">
 
 # 📘 SchoolMod 2.0
@@ -72,7 +77,10 @@ Three ways to connect, chosen in **Settings → SEQTA**:
 
 ## 🛠️ Development
 
+Run these from this `desktop/` folder:
+
 ```bash
+cd desktop
 npm install        # install dependencies
 npm run dev        # launch the app with hot-reload
 npm run build      # type-check-free production bundle (main + preload + renderer)
@@ -94,6 +102,7 @@ npm run build:mac  # package macOS dmg + zip (must run on macOS)
 - Pure-TypeScript **BM25** retrieval + **SM-2** scheduling — no cloud, no vector DB
 
 ### Project structure
+Paths below are inside `desktop/`.
 ```
 src/
 ├── main/            Electron main process

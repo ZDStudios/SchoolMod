@@ -1,0 +1,74 @@
+name: Extension
+
+# Checks the extension on every push that touches it, and packages it.
+# Push a tag like `v3.0.0` to attach the zip to a GitHub release.
+
+permissions:
+  contents: write
+
+on:
+  push:
+    paths:
+      - 'extension/**'
+      - '.github/workflows/extension.yml'
+    tags:
+      - 'v*'
+  pull_request:
+    paths:
+      - 'extension/**'
+  workflow_dispatch:
+
+jobs:
+  check-and-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check manifest and scripts
+        working-directory: extension
+        run: |
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            const files = [
+              ...Object.values(m.icons), ...Object.values(m.action.default_icon),
+              m.action.default_popup, m.options_ui.page, m.background.service_worker,
+              ...m.content_scripts.flatMap((c) => [...(c.js || []), ...(c.css || [])]),
+            ];
+            const missing = files.filter((f) => !fs.existsSync(f));
+            if (missing.length) { console.error('Missing files:', missing); process.exit(1); }
+            console.log('manifest OK:', m.name, m.version, '-', files.length, 'files present');
+          "
+          find . -name '*.js' -not -path './sites/mathspace/dev/*' -print0 | xargs -0 -n1 node --check
+          echo "all scripts parse"
+
+      - name: Version must match the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: extension
+        run: |
+          want="${GITHUB_REF_NAME#v}"
+          have=$(node -p "require('./manifest.json').version")
+          [ "$want" = "$have" ] || { echo "Tag is v$want but manifest.json says $have"; exit 1; }
+
+      - name: Package
+        working-directory: extension
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+          zip -r -q "../schoolmod-extension-$version.zip" . -x 'sites/mathspace/dev/*' -x '*.md'
+          ls -l ../schoolmod-extension-*.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: schoolmod-extension
+          path: schoolmod-extension-*.zip
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: schoolmod-extension-*.zip
+          generate_release_notes: true

@@ -1,4 +1,8 @@
-name: Build SchoolMod
+name: Build desktop app
+
+# The desktop app lives in desktop/ and is paused while the extension comes
+# first, so it builds on its own tag prefix: push `desktop-v2.1.0` to release it.
+# (Plain `v*` tags are for the extension; see extension.yml.)
 
 permissions:
   contents: write
@@ -6,7 +10,7 @@ permissions:
 on:
   push:
     tags:
-      - 'v*'
+      - 'desktop-v*'
   workflow_dispatch:
 
 jobs:
@@ -22,6 +26,9 @@ jobs:
           - os: ubuntu-latest
             script: build
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
     steps:
       - uses: actions/checkout@v4
 
@@ -29,6 +36,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: desktop/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -45,10 +53,10 @@ jobs:
         with:
           name: schoolmod-${{ matrix.os }}
           path: |
-            release/*.exe
-            release/*.dmg
-            release/*.zip
-            release/*.AppImage
+            desktop/release/*.exe
+            desktop/release/*.dmg
+            desktop/release/*.zip
+            desktop/release/*.AppImage
           if-no-files-found: ignore
 
   release:
