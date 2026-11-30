@@ -1,0 +1,265 @@
+/*
+ * SchoolMod for SEQTA Learn — themes.
+ *
+ * SEQTA drives its colours from variables on :root, mostly as bare "r,g,b"
+ * triples used like rgba(var(--theme-bg-parts), 1). Each theme below defines a
+ * small palette in the same triple format, and the shared block maps that
+ * palette onto SEQTA's own variables. Then a few explicit rules cover surfaces
+ * SEQTA hardcodes (the sidebar, the header bar).
+ *
+ * Nothing applies unless seqta.js has set data-sm-theme on <html>, so turning
+ * SchoolMod off (or picking "SEQTA default") restores the original look instantly.
+ *
+ * Deliberately NOT touched: timetable blocks. Their background is the subject
+ * colour you picked in SEQTA, and that's information, not decoration.
+ */
+
+/* ---------- palettes (r,g,b triples) ---------- */
+html[data-sm-theme='mocha'] {
+  --sm-base: 30, 30, 46;
+  --sm-mantle: 24, 24, 37;
+  --sm-crust: 17, 17, 27;
+  --sm-surface: 49, 50, 68;
+  --sm-surface-2: 69, 71, 90;
+  --sm-text: 205, 214, 244;
+  --sm-sub: 166, 173, 200;
+  color-scheme: dark;
+}
+html[data-sm-theme='latte'] {
+  --sm-base: 239, 241, 245;
+  --sm-mantle: 230, 233, 239;
+  --sm-crust: 220, 224, 232;
+  --sm-surface: 204, 208, 218;
+  --sm-surface-2: 188, 192, 204;
+  --sm-text: 76, 79, 105;
+  --sm-sub: 108, 111, 133;
+  color-scheme: light;
+}
+html[data-sm-theme='amoled'] {
+  --sm-base: 0, 0, 0;
+  --sm-mantle: 8, 8, 10;
+  --sm-crust: 0, 0, 0;
+  --sm-surface: 24, 24, 28;
+  --sm-surface-2: 40, 40, 46;
+  --sm-text: 232, 232, 238;
+  --sm-sub: 160, 160, 172;
+  color-scheme: dark;
+}
+html[data-sm-theme='ocean'] {
+  --sm-base: 15, 27, 45;
+  --sm-mantle: 11, 20, 34;
+  --sm-crust: 7, 14, 24;
+  --sm-surface: 28, 45, 68;
+  --sm-surface-2: 40, 62, 92;
+  --sm-text: 214, 228, 245;
+  --sm-sub: 150, 172, 200;
+  color-scheme: dark;
+}
+
+/* ---------- map the palette onto SEQTA's own variables ---------- */
+html[data-sm-theme] {
+  --theme-bg-parts: var(--sm-base);
+  --theme-bg-alt-parts: var(--sm-mantle);
+  --theme-fg-parts: var(--sm-text);
+  --theme-sel-bg-parts: var(--sm-crust);
+  --theme-sel-fg-parts: var(--sm-text);
+  --theme-button-bg: rgb(var(--sm-surface));
+  --theme-button-fg: rgb(var(--sm-text));
+  --theme-table-headers: rgb(var(--sm-mantle));
+  --navy: rgb(var(--sm-crust));
+  --sub-menu-bg: rgb(var(--sm-mantle));
+  --sub-menu-color: rgb(var(--sm-text));
+  --nav-level-zero: rgb(var(--sm-crust));
+  --nav-level-one: rgb(var(--sm-surface));
+  --nav-level-two: rgb(var(--sm-surface-2));
+  --nav-level-three: rgb(var(--sm-sub));
+}
+
+/* ---------- surfaces SEQTA hardcodes ---------- */
+html[data-sm-theme],
+html[data-sm-theme] body,
+html[data-sm-theme] #container,
+html[data-sm-theme] #content,
+html[data-sm-theme] #main {
+  background-color: rgb(var(--sm-base));
+  color: rgb(var(--sm-text));
+}
+
+/* Sidebar. SEQTA's JS writes the menu colour as an INLINE style (from its own
+   "menu colour" preference), and inline beats any stylesheet rule, so this one
+   needs !important. Scoped to data-sm-theme, so "SEQTA default" leaves it be. */
+html[data-sm-theme] #menu {
+  background-color: rgb(var(--sm-mantle)) !important;
+  color: rgb(var(--sm-text)) !important;
+  border-right: 1px solid rgba(var(--sm-text), 0.08);
+}
+html[data-sm-theme] #menu li.item,
+html[data-sm-theme] #menu li.item > label,
+html[data-sm-theme] #menu li.item a {
+  color: rgb(var(--sm-text));
+}
+html[data-sm-theme] #menu li.item svg {
+  fill: currentColor;
+  color: rgb(var(--sm-sub));
+}
+html[data-sm-theme] #menu li.item.active,
+html[data-sm-theme] #menu li.item:hover {
+  background-color: rgba(var(--sm-text), 0.06);
+}
+html[data-sm-theme] #menu li.item.active {
+  box-shadow: inset 3px 0 0 var(--sm-accent);
+}
+html[data-sm-theme] #menu li.item.active svg {
+  color: var(--sm-accent);
+}
+html[data-sm-theme] #userActions {
+  background-color: rgb(var(--sm-crust));
+  color: rgb(var(--sm-text));
+}
+/* The name/ID lines set their own white text, invisible on Latte's light crust. */
+html[data-sm-theme] #userActions .details,
+html[data-sm-theme] #userActions .details * {
+  color: rgb(var(--sm-text));
+}
+
+/* The SEQTA logo is a background image on ul.logo-link::before with navy
+   lettering, unreadable on a dark sidebar. invert + hue-rotate(180) flips the
+   lightness but keeps hues, so the text goes light and the colourful mark
+   stays colourful. Dark themes only. */
+html[data-sm-theme]:not([data-sm-theme='latte']) #menu ul.logo-link::before {
+  filter: invert(1) hue-rotate(180deg) brightness(1.1);
+}
+
+/* Fly-out submenus (Assessments, Courses, Portal) */
+html[data-sm-theme] #menu div.sub {
+  background-color: rgb(var(--sm-crust)) !important;
+  color: rgb(var(--sm-text));
+}
+
+/* Task list + Notes dashlets: their list and editor areas hardcode white. */
+html[data-sm-theme] .dashlet ul.magicDelete,
+html[data-sm-theme] .dashlet .editor {
+  background-color: rgb(var(--sm-mantle));
+  color: rgb(var(--sm-text));
+}
+
+/* Header bar (page title). Also an inline style from SEQTA's JS: see #menu. */
+html[data-sm-theme] h1#title {
+  background-color: rgb(var(--sm-crust)) !important;
+  color: rgb(var(--sm-text));
+  border-bottom: 1px solid rgba(var(--sm-text), 0.06);
+}
+
+/* Dashboard cards. Matches SEQTA's own selector (#main > .dashboard > .dashlet)
+   plus the theme attribute, so it wins on specificity without !important. */
+html[data-sm-theme] #main > .dashboard > .dashlet {
+  background-color: rgb(var(--sm-mantle));
+  color: rgb(var(--sm-text));
+  border: 1px solid rgba(var(--sm-text), 0.07);
+  box-shadow: none;
+}
+html[data-sm-theme] .dashlet > .header {
+  border-bottom-color: rgba(var(--sm-text), 0.08);
+}
+html[data-sm-theme] .dashlet > .header > .title {
+  color: rgb(var(--sm-sub));
+  letter-spacing: 0.04em;
+}
+
+/* Toolbar buttons and dropdowns */
+html[data-sm-theme] #toolbar button,
+html[data-sm-theme] #toolbar .uiButton,
+html[data-sm-theme] .dashboard button,
+html[data-sm-theme] select {
+  background-color: rgb(var(--sm-surface));
+  color: rgb(var(--sm-text));
+  border-color: rgba(var(--sm-text), 0.12);
+}
+html[data-sm-theme] a {
+  color: var(--sm-accent);
+}
+
+/* Scrollbars that match the theme */
+html[data-sm-theme] * {
+  scrollbar-color: rgb(var(--sm-surface-2)) transparent;
+}
+
+/* ---------- options ---------- */
+html[data-sm-rounded] #main > .dashboard > .dashlet {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Each menu row is 24px of label inside 16px of padding top and bottom. */
+html[data-sm-compact-menu] #menu li.item {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+html[data-sm-hide-sentence] .dashlet:has(.dashlet-sentence),
+html[data-sm-hide-motd] .dashlet:has(.dashlet-motd) {
+  display: none !important;
+}
+
+/* ---------- bell pill ---------- */
+.sm-bell {
+  position: fixed;
+  top: 14px;
+  right: 72px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 10px;
+  border-radius: 999px;
+  font: 600 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #cdd6f4;
+  background: rgba(17, 17, 27, 0.72);
+  border: 1px solid rgba(205, 214, 244, 0.14);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: default;
+  user-select: none;
+}
+.sm-bell-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sm-accent, #89b4fa);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sm-accent, #89b4fa) 25%, transparent);
+}
+.sm-bell[data-phase='between'] .sm-bell-dot,
+.sm-bell[data-phase='before'] .sm-bell-dot {
+  background: #f9e2af;
+  box-shadow: 0 0 0 3px rgba(249, 226, 175, 0.25);
+}
+.sm-bell[data-phase='after'] .sm-bell-dot,
+.sm-bell[data-phase='weekend'] .sm-bell-dot {
+  background: #6c7086;
+  box-shadow: none;
+}
+.sm-bell-time {
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.sm-bell-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(205, 214, 244, 0.08);
+}
+.sm-bell-bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--sm-accent, #89b4fa);
+  transition: width 1s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm-bell-bar > i {
+    transition: none;
+  }
+}

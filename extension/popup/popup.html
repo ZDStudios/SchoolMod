@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SchoolMod</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <style>
+    body { width: 340px; padding: 14px; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    footer { display: flex; justify-content: space-between; margin-top: 12px; }
+    footer a { font-size: 12px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="">
+      <div><b>SchoolMod</b><small>SEQTA · Mathspace · Education Perfect</small></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>SEQTA Learn</h2>
+    <div id="seqta"></div>
+  </section>
+
+  <section class="card">
+    <h2>Other sites</h2>
+    <button class="site" id="openMathspace">
+      <span class="dot" style="background:#a6e3a1"></span>
+      <span><b>Mathspace</b><small>Themes, top bar and your own character</small></span>
+      <span class="go">›</span>
+    </button>
+    <button class="site" id="openEP">
+      <span class="dot" style="background:#fab387"></span>
+      <span><b>Education Perfect</b><small>Dark mode, wallpapers, focus timer</small></span>
+      <span class="go">›</span>
+    </button>
+  </section>
+
+  <footer>
+    <a href="#" id="openOptions">All settings &amp; add your school</a>
+    <span class="muted">v<span id="ver"></span></span>
+  </footer>
+
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/seqta-controls.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

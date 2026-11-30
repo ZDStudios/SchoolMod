@@ -1,0 +1,601 @@
+/* ════════════════════════════════════════════════
+   BetterEP+ v3.0 — Master Stylesheet
+   ════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap');
+
+/* ── Global CSS Variables ── */
+:root {
+  --bep-accent:           #4f8ef7;
+  --bep-accent2:          #7c5cbf;
+  --bep-glow:             rgba(79,142,247,0.28);
+  --bep-overlay-opacity:  0.4;
+}
+
+/* ── Theme accent overrides ── */
+body.bep-theme-ocean    { --bep-accent:#00b4d8; --bep-accent2:#0077b6; --bep-glow:rgba(0,180,216,0.28); }
+body.bep-theme-forest   { --bep-accent:#52b788; --bep-accent2:#2d6a4f; --bep-glow:rgba(82,183,136,0.28); }
+body.bep-theme-sunset   { --bep-accent:#f77f00; --bep-accent2:#d62828; --bep-glow:rgba(247,127,0,0.28); }
+body.bep-theme-candy    { --bep-accent:#f72585; --bep-accent2:#7209b7; --bep-glow:rgba(247,37,133,0.28); }
+body.bep-theme-midnight { --bep-accent:#a78bfa; --bep-accent2:#6d28d9; --bep-glow:rgba(167,139,250,0.28); }
+body.bep-theme-rose     { --bep-accent:#fb7185; --bep-accent2:#e11d48; --bep-glow:rgba(251,113,133,0.28); }
+body.bep-theme-amber    { --bep-accent:#fbbf24; --bep-accent2:#d97706; --bep-glow:rgba(251,191,36,0.28); }
+
+/* ════════════════════════════════════════════════
+   EP PAGE THEMING
+   Recolours EP's own nav/progress with the chosen theme.
+   Targets EP nav active items, progress bars, links.
+   ════════════════════════════════════════════════ */
+
+/* Active nav item / selected state recoloring */
+body.bep-active [class*="active"   i]:not(#bep-panel):not(#bep-panel *) > svg,
+body.bep-active [class*="selected" i]:not(#bep-panel):not(#bep-panel *) > svg,
+body.bep-active [class*="active"   i]:not(#bep-panel):not(#bep-panel *) > span,
+body.bep-active [class*="selected" i]:not(#bep-panel):not(#bep-panel *) > span {
+  color: var(--bep-accent) !important;
+  fill:  var(--bep-accent) !important;
+}
+
+/* Progress bar fills — green → theme accent when NOT default theme */
+body.bep-active:not(.bep-theme-default) [class*="progress" i]:not(#bep-panel *) > div,
+body.bep-active:not(.bep-theme-default) [role="progressbar"]:not(#bep-panel *) > div,
+body.bep-active:not(.bep-theme-default) [aria-label*="progress" i]:not(#bep-panel *) {
+  background: linear-gradient(90deg, var(--bep-accent), var(--bep-accent2)) !important;
+}
+
+/* Card hover lift + accent glow on all themes */
+body.bep-active [class*="card" i]:not(#bep-panel *) {
+  border-radius: 14px !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+body.bep-active [class*="card" i]:not(#bep-panel *):hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08), 0 0 0 1px rgba(79,142,247,0.06) !important;
+}
+
+/* ════════════════════════════════════════════════
+   WALLPAPER SYSTEM
+   Key insight: EP's own containers have solid white
+   backgrounds. We must make them transparent when
+   wallpaper is active, then show frosted glass cards.
+   ════════════════════════════════════════════════ */
+
+#bep-wallpaper {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;          /* above negative z but below all EP content */
+  pointer-events: none !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+#bep-wallpaper video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+#bep-wallpaper::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(0,0,0,var(--bep-overlay-opacity)) !important;
+}
+
+/* When wallpaper active: make EP's structural layers transparent */
+body.bep-wallpaper-active {
+  background: transparent !important;
+}
+body.bep-wallpaper-active #root,
+body.bep-wallpaper-active #app,
+body.bep-wallpaper-active > div:not(#bep-panel):not(#bep-wallpaper):not(#bep-toast-container) {
+  background: transparent !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+body.bep-wallpaper-active main:not(#bep-panel *),
+body.bep-wallpaper-active nav:not(#bep-panel *),
+body.bep-wallpaper-active aside:not(#bep-panel *),
+body.bep-wallpaper-active header:not(#bep-panel *),
+body.bep-wallpaper-active [class*="layout"    i]:not(#bep-panel *),
+body.bep-wallpaper-active [class*="page"      i]:not(#bep-panel *),
+body.bep-wallpaper-active [class*="content"   i]:not(#bep-panel *),
+body.bep-wallpaper-active [class*="wrapper"   i]:not(#bep-panel *),
+body.bep-wallpaper-active [class*="container" i]:not(#bep-panel *),
+body.bep-wallpaper-active [class*="app"       i]:not(#bep-panel *) {
+  background: transparent !important;
+}
+
+/* Make visible containers frosted-glass */
+body.bep-wallpaper-active nav:not(#bep-panel *) {
+  background: rgba(255,255,255,0.88) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+}
+body.bep-wallpaper-active [class*="card"   i]:not(#bep-panel *),
+body.bep-wallpaper-active [class*="panel"  i]:not(#bep-panel):not(#bep-panel *),
+body.bep-wallpaper-active [class*="modal"  i]:not(#bep-panel *),
+body.bep-wallpaper-active [class*="dialog" i]:not(#bep-panel *),
+body.bep-wallpaper-active [class*="sidebar"i]:not(#bep-panel *) {
+  background: rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+}
+
+/* Dark + wallpaper = darker frosted glass */
+body.bep-dark.bep-wallpaper-active nav:not(#bep-panel *) {
+  background: rgba(13,17,23,0.88) !important;
+}
+body.bep-dark.bep-wallpaper-active [class*="card"   i]:not(#bep-panel *),
+body.bep-dark.bep-wallpaper-active [class*="sidebar"i]:not(#bep-panel *) {
+  background: rgba(22,27,34,0.82) !important;
+}
+
+/* Our panel sits above the wallpaper */
+#bep-panel    { z-index: 999999 !important; }
+#bep-toast-container { z-index: 9999999 !important; }
+
+/* ════════════════════════════════════════════════
+   FONT OVERRIDE
+   ════════════════════════════════════════════════ */
+body.bep-font-override *:not(#bep-panel):not(#bep-panel *) {
+  font-family: var(--bep-font,'Geist',sans-serif) !important;
+}
+body.bep-font-scale *:not(#bep-panel):not(#bep-panel *) {
+  font-size: calc(1em * var(--bep-font-scale,1)) !important;
+}
+
+/* ════════════════════════════════════════════════
+   FOCUS MODE
+   ════════════════════════════════════════════════ */
+body.bep-focus-mode nav:not(#bep-panel *),
+body.bep-focus-mode header:not(#bep-panel *),
+body.bep-focus-mode aside:not(#bep-panel):not(#bep-panel *) {
+  opacity: 0.07 !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s !important;
+}
+body.bep-focus-mode nav:hover,
+body.bep-focus-mode header:hover,
+body.bep-focus-mode aside:hover {
+  opacity: 1 !important;
+  pointer-events: all !important;
+}
+
+/* ════════════════════════════════════════════════
+   COMPACT MODE
+   ════════════════════════════════════════════════ */
+body.bep-compact [class*="card" i]:not(#bep-panel *),
+body.bep-compact [class*="item" i]:not(#bep-panel *) {
+  padding: 6px 10px !important;
+}
+
+/* ════════════════════════════════════════════════
+   NO ANIMATIONS
+   ════════════════════════════════════════════════ */
+body.bep-no-anim *:not(#bep-panel):not(#bep-panel *) {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ════════════════════════════════════════════════
+   ████  BEP PANEL  ████
+   Full scoped restyle — every property explicit so
+   neither EP's CSS nor dark-mode rules can bleed in.
+   ════════════════════════════════════════════════ */
+
+#bep-panel {
+  position: fixed !important;
+  top: 0 !important; right: 0 !important;
+  width: 280px !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  pointer-events: none !important;
+  transition: width 0.22s cubic-bezier(0.4,0,0.2,1) !important;
+  margin: 0 !important; padding: 0 !important;
+  border: none !important; background: transparent !important;
+  box-sizing: border-box !important;
+  font-family: 'Geist','Plus Jakarta Sans',system-ui,sans-serif !important;
+}
+#bep-panel.collapsed { width: 52px !important; }
+
+#bep-panel-inner {
+  flex: 1 !important;
+  display: flex !important; flex-direction: column !important;
+  width: 100% !important; height: 100% !important;
+  background: #ffffff !important;
+  border-left: 1px solid #e5e7eb !important;
+  border-right: none !important; border-top: none !important; border-bottom: none !important;
+  overflow: hidden !important;
+  pointer-events: all !important;
+  box-shadow: -4px 0 32px rgba(0,0,0,0.1) !important;
+  margin: 0 !important; padding: 0 !important; border-radius: 0 !important;
+  box-sizing: border-box !important;
+}
+body.bep-dark #bep-panel-inner {
+  background: #161b22 !important;
+  border-left-color: #30363d !important;
+  box-shadow: -4px 0 32px rgba(0,0,0,0.5) !important;
+}
+#bep-panel.collapsed #bep-panel-inner { display: none !important; }
+
+/* ── Logo bar ── */
+#bep-panel-logo {
+  display: flex !important; align-items: center !important;
+  gap: 9px !important; padding: 14px 14px 11px !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  flex-shrink: 0 !important; background: #ffffff !important;
+  margin: 0 !important; box-sizing: border-box !important;
+}
+body.bep-dark #bep-panel-logo { background: #161b22 !important; border-bottom-color: #30363d !important; }
+
+#bep-panel .bep-logo-icon {
+  width: 30px !important; height: 30px !important;
+  background: linear-gradient(135deg,var(--bep-accent),var(--bep-accent2)) !important;
+  border-radius: 8px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 15px !important; flex-shrink: 0 !important;
+  color: white !important; border: none !important; margin: 0 !important; padding: 0 !important;
+}
+#bep-panel .bep-logo-text {
+  font-family: 'Geist',sans-serif !important;
+  font-size: 14px !important; font-weight: 800 !important;
+  color: #111827 !important; letter-spacing: -0.02em !important;
+  flex: 1 !important; line-height: 1 !important;
+  margin: 0 !important; padding: 0 !important; background: transparent !important; border: none !important;
+}
+body.bep-dark #bep-panel .bep-logo-text { color: #e6edf3 !important; }
+#bep-panel .bep-logo-plus {
+  background: linear-gradient(135deg,var(--bep-accent),var(--bep-accent2)) !important;
+  -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important;
+}
+/* Version badge */
+#bep-panel .bep-version-badge {
+  font-size: 8px !important; font-weight: 700 !important;
+  padding: 2px 5px !important; border-radius: 999px !important;
+  background: rgba(79,142,247,0.1) !important;
+  color: var(--bep-accent) !important;
+  border: none !important; margin: 0 !important;
+  font-family: 'Geist',monospace !important; letter-spacing: 0.02em !important;
+}
+
+#bep-panel-close {
+  all: unset !important;
+  width: 24px !important; height: 24px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 6px !important; color: #9ca3af !important;
+  font-size: 18px !important; cursor: pointer !important;
+  transition: background 0.15s, color 0.15s !important; flex-shrink: 0 !important;
+}
+#bep-panel-close:hover { background: #f3f4f6 !important; color: #374151 !important; }
+body.bep-dark #bep-panel-close { color: #6b7280 !important; }
+body.bep-dark #bep-panel-close:hover { background: #21272e !important; color: #e6edf3 !important; }
+
+/* ── Tab strip ── */
+#bep-tab-strip {
+  display: flex !important; flex-direction: column !important;
+  padding: 6px !important; gap: 1px !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  flex-shrink: 0 !important; background: #ffffff !important; margin: 0 !important;
+}
+body.bep-dark #bep-tab-strip { background: #161b22 !important; border-bottom-color: #30363d !important; }
+
+#bep-panel .bep-tab-btn {
+  all: unset !important;
+  display: flex !important; align-items: center !important;
+  gap: 9px !important; padding: 7px 9px !important;
+  border-radius: 8px !important; cursor: pointer !important;
+  color: #6b7280 !important;
+  font-family: 'Geist',sans-serif !important; font-size: 12px !important; font-weight: 600 !important;
+  width: 100% !important; box-sizing: border-box !important;
+  transition: background 0.15s, color 0.15s !important; line-height: 1.4 !important;
+}
+#bep-panel .bep-tab-btn:hover { background: #f3f4f6 !important; color: #111827 !important; }
+#bep-panel .bep-tab-btn.active {
+  background: linear-gradient(135deg,rgba(79,142,247,0.1),rgba(124,92,191,0.07)) !important;
+  color: var(--bep-accent) !important;
+}
+body.bep-dark #bep-panel .bep-tab-btn { color: #6b7280 !important; }
+body.bep-dark #bep-panel .bep-tab-btn:hover { background: #21272e !important; color: #e6edf3 !important; }
+body.bep-dark #bep-panel .bep-tab-btn.active { background: rgba(79,142,247,0.12) !important; color: var(--bep-accent) !important; }
+#bep-panel .bep-tab-icon  { font-size: 14px !important; flex-shrink: 0 !important; }
+#bep-panel .bep-tab-label { font-size: 12px !important; }
+
+/* ── Tab content ── */
+#bep-tab-content {
+  flex: 1 !important; overflow-y: auto !important; overflow-x: hidden !important;
+  background: #ffffff !important; margin: 0 !important; padding: 0 !important;
+  scrollbar-width: thin !important; scrollbar-color: var(--bep-accent) transparent !important;
+}
+body.bep-dark #bep-tab-content { background: #161b22 !important; }
+#bep-tab-content::-webkit-scrollbar { width: 3px !important; }
+#bep-tab-content::-webkit-scrollbar-thumb { background: var(--bep-accent) !important; border-radius: 2px !important; }
+
+#bep-panel .bep-pane { display: none !important; }
+#bep-panel .bep-pane.active { display: block !important; }
+
+#bep-panel .bep-pane-header {
+  padding: 12px 14px 5px !important;
+  font-family: 'Geist',sans-serif !important; font-size: 10px !important;
+  font-weight: 800 !important; text-transform: uppercase !important;
+  letter-spacing: 0.08em !important; color: #9ca3af !important;
+  margin: 0 !important; background: transparent !important; border: none !important;
+}
+body.bep-dark #bep-panel .bep-pane-header { color: #6b7280 !important; }
+
+/* ── Collapsed strip ── */
+#bep-panel-collapsed {
+  display: none !important;
+  width: 52px !important; background: #ffffff !important;
+  border-left: 1px solid #e5e7eb !important;
+  flex-direction: column !important; align-items: center !important;
+  padding: 12px 0 !important; gap: 4px !important;
+  pointer-events: all !important;
+  box-shadow: -2px 0 16px rgba(0,0,0,0.08) !important;
+  height: 100% !important; box-sizing: border-box !important;
+}
+body.bep-dark #bep-panel-collapsed { background: #161b22 !important; border-left-color: #30363d !important; }
+#bep-panel.collapsed #bep-panel-collapsed { display: flex !important; }
+#bep-panel.collapsed #bep-panel-inner     { display: none !important; }
+
+#bep-panel .bep-col-btn {
+  all: unset !important;
+  width: 34px !important; height: 34px !important;
+  border-radius: 8px !important; cursor: pointer !important;
+  font-size: 15px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  color: #9ca3af !important;
+  transition: background 0.15s, color 0.15s !important;
+}
+#bep-panel .bep-col-btn:hover { background: #f3f4f6 !important; color: var(--bep-accent) !important; }
+body.bep-dark #bep-panel .bep-col-btn:hover { background: #21272e !important; }
+
+/* ════════════════
+   SUMMARY TAB
+   ════════════════ */
+#bep-panel .bep-summary-greeting {
+  padding: 10px 14px 2px !important;
+  font-family: 'Geist',sans-serif !important; font-size: 13px !important; font-weight: 700 !important;
+  color: #111827 !important; margin: 0 !important; background: transparent !important; border: none !important; line-height: 1.4 !important;
+}
+body.bep-dark #bep-panel .bep-summary-greeting { color: #e6edf3 !important; }
+#bep-panel .bep-summary-quote {
+  padding: 0 14px 6px !important; font-size: 11px !important;
+  color: var(--bep-accent) !important; font-style: italic !important; line-height: 1.5 !important;
+  margin: 0 !important; background: transparent !important; border: none !important;
+}
+#bep-panel .bep-summary-date {
+  padding: 0 14px 10px !important; font-size: 10px !important; color: #9ca3af !important;
+  border-bottom: 1px solid #f3f4f6 !important; margin: 0 0 6px !important;
+  background: transparent !important;
+}
+body.bep-dark #bep-panel .bep-summary-date { color: #6b7280 !important; border-bottom-color: #30363d !important; }
+#bep-panel .bep-task-count {
+  padding: 4px 14px 4px !important; font-size: 10px !important; font-weight: 700 !important;
+  text-transform: uppercase !important; letter-spacing: 0.06em !important;
+  color: #9ca3af !important; margin: 0 !important; background: transparent !important; border: none !important;
+}
+#bep-panel .bep-task-list {
+  padding: 0 8px !important; display: flex !important; flex-direction: column !important;
+  gap: 5px !important; list-style: none !important; margin: 0 !important;
+}
+#bep-panel .bep-task-item {
+  padding: 9px 10px !important; border-radius: 10px !important;
+  background: #f8faff !important;
+  border: 1px solid #e5e7eb !important; border-left: 3px solid #e5e7eb !important;
+  margin: 0 !important; transition: border-color 0.15s !important;
+}
+body.bep-dark #bep-panel .bep-task-item { background: #1c2128 !important; border-color: #30363d !important; border-left-color: #30363d !important; }
+#bep-panel .bep-task-item.bep-urgent { border-left-color: #ef4444 !important; }
+#bep-panel .bep-task-item.bep-soon   { border-left-color: #f59e0b !important; }
+#bep-panel .bep-task-item.bep-ok     { border-left-color: #22c55e !important; }
+#bep-panel .bep-task-name {
+  font-size: 11px !important; font-weight: 600 !important; color: #111827 !important;
+  line-height: 1.4 !important; margin: 0 0 3px !important;
+  background: transparent !important; border: none !important;
+}
+body.bep-dark #bep-panel .bep-task-name { color: #e6edf3 !important; }
+#bep-panel .bep-task-subject { font-size: 10px !important; color: var(--bep-accent) !important; font-weight: 600 !important; margin: 0 0 3px !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-task-meta   { display: flex !important; align-items: center !important; gap: 5px !important; flex-wrap: wrap !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-urgency-tag { font-size: 9px !important; font-weight: 700 !important; padding: 1px 6px !important; border-radius: 999px !important; border: none !important; margin: 0 !important; line-height: 1.5 !important; }
+#bep-panel .bep-urgency-tag.bep-urgent { background: rgba(239,68,68,0.1) !important; color: #ef4444 !important; }
+#bep-panel .bep-urgency-tag.bep-soon   { background: rgba(245,158,11,0.1) !important; color: #f59e0b !important; }
+#bep-panel .bep-urgency-tag.bep-ok     { background: rgba(34,197,94,0.1)  !important; color: #22c55e !important; }
+#bep-panel .bep-due-text { font-size: 9px !important; color: #9ca3af !important; background: transparent !important; border: none !important; margin: 0 !important; }
+#bep-panel .bep-mini-progress { flex: 1 !important; height: 3px !important; background: #e5e7eb !important; border-radius: 999px !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; border: none !important; }
+body.bep-dark #bep-panel .bep-mini-progress { background: #30363d !important; }
+#bep-panel .bep-mini-bar { height: 100% !important; background: linear-gradient(90deg,var(--bep-accent),var(--bep-accent2)) !important; border-radius: 999px !important; margin: 0 !important; padding: 0 !important; border: none !important; }
+#bep-panel .bep-progress-pct { font-size: 9px !important; color: #9ca3af !important; background: transparent !important; border: none !important; margin: 0 !important; }
+#bep-panel .bep-empty-state { padding: 28px 14px !important; text-align: center !important; color: #9ca3af !important; font-size: 12px !important; margin: 0 !important; background: transparent !important; border: none !important; line-height: 1.5 !important; }
+#bep-panel .bep-empty-icon { font-size: 32px !important; margin: 0 0 8px !important; display: block !important; }
+#bep-panel .bep-empty-sub  { font-size: 10px !important; margin-top: 4px !important; line-height: 1.5 !important; color: #9ca3af !important; }
+#bep-panel .bep-refresh-btn {
+  all: unset !important; display: block !important;
+  margin: 10px auto 14px !important; padding: 6px 16px !important;
+  border-radius: 999px !important; border: 1px solid #e5e7eb !important;
+  color: #9ca3af !important; font-family: 'Geist',sans-serif !important;
+  font-size: 10px !important; font-weight: 700 !important; cursor: pointer !important;
+  transition: border-color 0.15s, color 0.15s !important; text-align: center !important;
+}
+#bep-panel .bep-refresh-btn:hover { border-color: var(--bep-accent) !important; color: var(--bep-accent) !important; }
+body.bep-dark #bep-panel .bep-refresh-btn { border-color: #30363d !important; }
+#bep-panel .bep-loading { display: flex !important; align-items: center !important; gap: 9px !important; padding: 20px 14px !important; color: #9ca3af !important; font-size: 11px !important; margin: 0 !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-spinner { width: 14px !important; height: 14px !important; border: 2px solid #e5e7eb !important; border-top-color: var(--bep-accent) !important; border-radius: 50% !important; animation: bep-spin 0.7s linear infinite !important; flex-shrink: 0 !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
+body.bep-dark #bep-panel .bep-spinner { border-color: #30363d !important; border-top-color: var(--bep-accent) !important; }
+@keyframes bep-spin { to { transform: rotate(360deg); } }
+
+/* ════════════════
+   TIMER TAB
+   ════════════════ */
+#bep-timer-body { padding: 6px 14px 14px !important; margin: 0 !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-timer-display {
+  font-family: 'Geist',monospace,sans-serif !important; font-size: 50px !important; font-weight: 800 !important;
+  text-align: center !important; letter-spacing: -0.04em !important; padding: 14px 0 2px !important; line-height: 1 !important;
+  background: linear-gradient(135deg,var(--bep-accent),var(--bep-accent2)) !important;
+  -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important;
+  border: none !important; margin: 0 !important; display: block !important;
+}
+#bep-panel .bep-timer-display.bep-timer-pulse { animation: bep-pulse 0.5s ease-in-out infinite alternate !important; }
+@keyframes bep-pulse { from { opacity:1; } to { opacity:0.3; } }
+#bep-panel .bep-timer-mode { text-align: center !important; font-family: 'Geist',sans-serif !important; font-size: 12px !important; font-weight: 700 !important; color: #9ca3af !important; margin: 0 0 14px !important; padding: 0 !important; background: transparent !important; border: none !important; display: block !important; }
+body.bep-dark #bep-panel .bep-timer-mode { color: #6b7280 !important; }
+#bep-panel .bep-timer-controls { display: flex !important; justify-content: center !important; gap: 12px !important; margin: 0 0 10px !important; padding: 0 !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-btn-round {
+  all: unset !important; width: 48px !important; height: 48px !important; border-radius: 50% !important;
+  cursor: pointer !important; font-size: 16px !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  background: linear-gradient(135deg,var(--bep-accent),var(--bep-accent2)) !important;
+  color: white !important; box-shadow: 0 4px 14px var(--bep-glow) !important;
+  transition: transform 0.15s !important; flex-shrink: 0 !important;
+}
+#bep-panel .bep-btn-round:hover  { transform: scale(1.08) !important; }
+#bep-panel .bep-btn-round:active { transform: scale(0.94) !important; }
+#bep-panel .bep-btn-round.bep-btn-secondary { background: #f3f4f6 !important; color: #6b7280 !important; box-shadow: none !important; font-size: 18px !important; }
+body.bep-dark #bep-panel .bep-btn-round.bep-btn-secondary { background: #21272e !important; color: #6b7280 !important; }
+#bep-panel .bep-timer-sessions { text-align: center !important; font-size: 10px !important; color: #9ca3af !important; margin: 0 0 14px !important; font-weight: 600 !important; padding: 0 !important; background: transparent !important; border: none !important; display: block !important; }
+#bep-panel .bep-timer-sessions span { color: var(--bep-accent) !important; font-weight: 700 !important; background: transparent !important; }
+#bep-panel .bep-timer-config { background: #f8faff !important; border: 1px solid #e5e7eb !important; border-radius: 10px !important; padding: 9px 11px !important; display: flex !important; flex-direction: column !important; gap: 7px !important; margin: 0 !important; }
+body.bep-dark #bep-panel .bep-timer-config { background: #1c2128 !important; border-color: #30363d !important; }
+#bep-panel .bep-timer-cfg-row { display: flex !important; align-items: center !important; gap: 8px !important; padding: 0 !important; margin: 0 !important; border: none !important; background: transparent !important; }
+#bep-panel .bep-timer-cfg-row span { font-family: 'Geist',sans-serif !important; font-size: 11px !important; color: #6b7280 !important; font-weight: 600 !important; background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+#bep-panel .bep-timer-cfg-row span:first-child { flex: 1 !important; }
+body.bep-dark #bep-panel .bep-timer-cfg-row span { color: #8b949e !important; }
+#bep-panel .bep-timer-cfg-row input[type="number"] {
+  all: unset !important; width: 46px !important; padding: 4px 7px !important; border-radius: 7px !important;
+  border: 1px solid #e5e7eb !important; background: #ffffff !important; color: #111827 !important;
+  font-family: 'Geist',sans-serif !important; font-size: 11px !important; font-weight: 700 !important;
+  text-align: center !important; box-sizing: border-box !important;
+}
+#bep-panel .bep-timer-cfg-row input[type="number"]:focus { border-color: var(--bep-accent) !important; outline: none !important; }
+body.bep-dark #bep-panel .bep-timer-cfg-row input[type="number"] { background: #161b22 !important; border-color: #30363d !important; color: #e6edf3 !important; }
+
+/* ════════════════
+   NOTES TAB
+   ════════════════ */
+#bep-notes-body { padding: 4px 8px 8px !important; display: flex !important; flex-direction: column !important; gap: 0 !important; margin: 0 !important; background: transparent !important; border: none !important; min-height: 300px !important; }
+#bep-notes-area {
+  all: unset !important; display: block !important; width: 100% !important; min-height: 280px !important;
+  padding: 10px !important; border: 1px solid #e5e7eb !important; border-radius: 10px !important;
+  background: #f8faff !important; color: #111827 !important;
+  font-family: 'Geist',monospace !important; font-size: 12px !important; line-height: 1.6 !important;
+  resize: none !important; outline: none !important; box-sizing: border-box !important;
+  transition: border-color 0.15s !important;
+}
+#bep-notes-area:focus { border-color: var(--bep-accent) !important; }
+body.bep-dark #bep-notes-area { background: #1c2128 !important; border-color: #30363d !important; color: #e6edf3 !important; }
+#bep-notes-area::placeholder { color: #d1d5db !important; }
+body.bep-dark #bep-notes-area::placeholder { color: #4b5563 !important; }
+#bep-panel .bep-notes-footer { display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 5px 2px 0 !important; margin: 0 !important; background: transparent !important; border: none !important; }
+#bep-notes-chars { font-size: 9px !important; color: #9ca3af !important; background: transparent !important; border: none !important; margin: 0 !important; }
+#bep-panel .bep-pill-btn { all: unset !important; padding: 3px 10px !important; border-radius: 999px !important; border: 1px solid #e5e7eb !important; color: #9ca3af !important; font-family: 'Geist',sans-serif !important; font-size: 10px !important; font-weight: 700 !important; cursor: pointer !important; transition: border-color 0.15s, color 0.15s !important; }
+#bep-panel .bep-pill-btn:hover { border-color: #ef4444 !important; color: #ef4444 !important; }
+body.bep-dark #bep-panel .bep-pill-btn { border-color: #30363d !important; }
+
+/* ════════════════
+   SETTINGS TAB
+   ════════════════ */
+#bep-settings-body { padding: 0 !important; margin: 0 !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-settings-section { padding: 0 12px 10px !important; border-bottom: 1px solid #f3f4f6 !important; margin: 0 !important; background: transparent !important; }
+body.bep-dark #bep-panel .bep-settings-section { border-bottom-color: #21272e !important; }
+#bep-panel .bep-settings-section:last-child { border-bottom: none !important; }
+#bep-panel .bep-settings-section-title { font-family: 'Geist',sans-serif !important; font-size: 10px !important; font-weight: 800 !important; text-transform: uppercase !important; letter-spacing: 0.08em !important; color: #9ca3af !important; padding: 11px 0 5px !important; margin: 0 !important; background: transparent !important; border: none !important; display: block !important; }
+body.bep-dark #bep-panel .bep-settings-section-title { color: #6b7280 !important; }
+#bep-panel .bep-setting-row { display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 5px 0 !important; margin: 0 !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-setting-label { font-family: 'Geist',sans-serif !important; font-size: 12px !important; font-weight: 600 !important; color: #374151 !important; background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important; line-height: 1.4 !important; }
+body.bep-dark #bep-panel .bep-setting-label { color: #c9d1d9 !important; }
+#bep-panel .bep-sub-label { font-family: 'Geist',sans-serif !important; font-size: 10px !important; font-weight: 600 !important; color: #9ca3af !important; margin: 7px 0 3px !important; padding: 0 !important; background: transparent !important; border: none !important; display: block !important; }
+body.bep-dark #bep-panel .bep-sub-label { color: #6b7280 !important; }
+
+/* Toggle switch */
+#bep-panel .bep-switch { position: relative !important; width: 36px !important; height: 20px !important; flex-shrink: 0 !important; cursor: pointer !important; display: inline-block !important; margin: 0 !important; padding: 0 !important; border: none !important; background: transparent !important; }
+#bep-panel .bep-switch input { all: unset !important; position: absolute !important; opacity: 0 !important; width: 0 !important; height: 0 !important; }
+#bep-panel .bep-switch-track { position: absolute !important; inset: 0 !important; border-radius: 999px !important; background: #d1d5db !important; cursor: pointer !important; transition: background 0.2s !important; margin: 0 !important; padding: 0 !important; border: none !important; }
+#bep-panel .bep-switch-track::before { content: '' !important; position: absolute !important; left: 2px !important; top: 2px !important; width: 16px !important; height: 16px !important; border-radius: 50% !important; background: #ffffff !important; transition: transform 0.2s !important; box-shadow: 0 1px 4px rgba(0,0,0,0.2) !important; }
+#bep-panel .bep-switch input:checked + .bep-switch-track { background: linear-gradient(135deg,var(--bep-accent),var(--bep-accent2)) !important; }
+#bep-panel .bep-switch input:checked + .bep-switch-track::before { transform: translateX(16px) !important; }
+body.bep-dark #bep-panel .bep-switch-track { background: #374151 !important; }
+
+/* Theme grid */
+#bep-panel .bep-theme-grid { display: grid !important; grid-template-columns: repeat(4,1fr) !important; gap: 5px !important; margin: 4px 0 0 !important; padding: 0 !important; border: none !important; background: transparent !important; }
+#bep-panel .bep-theme-chip { height: 30px !important; border-radius: 8px !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; font-family: 'Geist',sans-serif !important; font-size: 8px !important; font-weight: 800 !important; color: white !important; border: 2px solid transparent !important; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s !important; text-shadow: 0 1px 3px rgba(0,0,0,0.35) !important; letter-spacing: 0.01em !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+#bep-panel .bep-theme-chip:hover  { transform: scale(1.06) !important; }
+#bep-panel .bep-theme-chip.active { border-color: white !important; box-shadow: 0 0 0 2px var(--bep-accent) !important; }
+
+/* Inputs in settings */
+#bep-panel .bep-select,
+#bep-panel .bep-input {
+  all: unset !important; display: block !important; width: 100% !important;
+  padding: 7px 10px !important; border: 1px solid #e5e7eb !important; border-radius: 8px !important;
+  background: #f8faff !important; color: #111827 !important;
+  font-family: 'Geist',sans-serif !important; font-size: 12px !important; font-weight: 500 !important;
+  outline: none !important; box-sizing: border-box !important; transition: border-color 0.15s !important; cursor: text !important;
+}
+#bep-panel .bep-select { cursor: default !important; appearance: auto !important; -webkit-appearance: auto !important; }
+#bep-panel .bep-select:focus, #bep-panel .bep-input:focus { border-color: var(--bep-accent) !important; }
+body.bep-dark #bep-panel .bep-select,
+body.bep-dark #bep-panel .bep-input { background: #1c2128 !important; border-color: #30363d !important; color: #e6edf3 !important; }
+#bep-panel .bep-input::placeholder { color: #d1d5db !important; }
+body.bep-dark #bep-panel .bep-input::placeholder { color: #4b5563 !important; }
+#bep-panel input[type="range"] { all: unset !important; display: block !important; width: 100% !important; height: 4px !important; accent-color: var(--bep-accent) !important; cursor: pointer !important; border-radius: 999px !important; background: #e5e7eb !important; margin: 4px 0 !important; padding: 0 !important; border: none !important; -webkit-appearance: auto !important; appearance: auto !important; }
+#bep-panel input[type="color"] { all: unset !important; width: 36px !important; height: 28px !important; border: 1px solid #e5e7eb !important; border-radius: 7px !important; padding: 2px !important; cursor: pointer !important; background: #f8faff !important; box-sizing: border-box !important; -webkit-appearance: auto !important; appearance: auto !important; }
+body.bep-dark #bep-panel input[type="color"] { background: #1c2128 !important; border-color: #30363d !important; }
+
+/* Wallpaper quick picks (gradient swatches — CSP-safe, no external images) */
+#bep-panel .bep-quick-walls { display: grid !important; grid-template-columns: repeat(3,1fr) !important; gap: 5px !important; margin: 6px 0 0 !important; padding: 0 !important; border: none !important; background: transparent !important; }
+#bep-panel .bep-quick-wall {
+  height: 40px !important; border-radius: 8px !important; cursor: pointer !important;
+  border: 2px solid transparent !important; transition: transform 0.15s, border-color 0.15s !important;
+  margin: 0 !important; padding: 0 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  overflow: hidden !important; position: relative !important;
+}
+#bep-panel .bep-quick-wall:hover { transform: scale(1.04) !important; }
+#bep-panel .bep-quick-wall.active { border-color: white !important; box-shadow: 0 0 0 2px var(--bep-accent) !important; }
+/* The label text on gradient swatches */
+#bep-panel .bep-wall-label {
+  font-family: 'Geist',sans-serif !important; font-size: 9px !important; font-weight: 800 !important;
+  color: white !important; text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+  letter-spacing: 0.03em !important; text-align: center !important;
+  background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important;
+  pointer-events: none !important;
+}
+#bep-panel .bep-wall-clear {
+  background: #f3f4f6 !important; border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important; height: 40px !important;
+}
+#bep-panel .bep-wall-clear .bep-wall-label { color: #9ca3af !important; text-shadow: none !important; font-size: 10px !important; }
+body.bep-dark #bep-panel .bep-wall-clear { background: #21272e !important; border-color: #30363d !important; }
+body.bep-dark #bep-panel .bep-wall-clear .bep-wall-label { color: #6b7280 !important; }
+
+/* Profile pic */
+#bep-panel .bep-profile-row { display: flex !important; gap: 10px !important; align-items: flex-start !important; margin: 4px 0 0 !important; padding: 0 !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-pfp-preview { width: 52px !important; height: 52px !important; border-radius: 50% !important; background: #f3f4f6 !important; border: 2px solid #e5e7eb !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 22px !important; flex-shrink: 0 !important; background-size: cover !important; background-position: center !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; }
+body.bep-dark #bep-panel .bep-pfp-preview { background: #21272e !important; border-color: #30363d !important; }
+#bep-panel .bep-pfp-right { flex: 1 !important; min-width: 0 !important; }
+#bep-panel .bep-pfp-shapes { display: flex !important; gap: 6px !important; margin: 4px 0 0 !important; padding: 0 !important; background: transparent !important; border: none !important; }
+#bep-panel .bep-pfp-shape { width: 24px !important; height: 24px !important; background: #f3f4f6 !important; border: 2px solid #e5e7eb !important; cursor: pointer !important; transition: border-color 0.15s, background 0.15s !important; margin: 0 !important; padding: 0 !important; }
+#bep-panel .bep-pfp-shape:hover  { border-color: var(--bep-accent) !important; }
+#bep-panel .bep-pfp-shape.active { border-color: var(--bep-accent) !important; background: linear-gradient(135deg,var(--bep-accent),var(--bep-accent2)) !important; }
+body.bep-dark #bep-panel .bep-pfp-shape { background: #21272e !important; border-color: #30363d !important; }
+
+/* Custom CSS editor */
+#bep-panel .bep-css-editor { all: unset !important; display: block !important; width: 100% !important; min-height: 80px !important; padding: 8px 10px !important; border: 1px solid #e5e7eb !important; border-radius: 8px !important; background: #f8faff !important; color: #111827 !important; font-family: 'Geist',monospace !important; font-size: 10px !important; resize: vertical !important; outline: none !important; box-sizing: border-box !important; line-height: 1.5 !important; transition: border-color 0.15s !important; }
+#bep-panel .bep-css-editor:focus { border-color: var(--bep-accent) !important; }
+body.bep-dark #bep-panel .bep-css-editor { background: #1c2128 !important; border-color: #30363d !important; color: #e6edf3 !important; }
+
+/* Danger reset button */
+#bep-panel .bep-danger-btn { all: unset !important; display: block !important; width: 100% !important; padding: 8px 10px !important; border-radius: 9px !important; background: rgba(239,68,68,0.07) !important; border: 1px solid rgba(239,68,68,0.22) !important; color: #ef4444 !important; font-family: 'Geist',sans-serif !important; font-size: 11px !important; font-weight: 700 !important; cursor: pointer !important; transition: background 0.15s, border-color 0.15s !important; margin: 4px 0 0 !important; text-align: center !important; box-sizing: border-box !important; }
+#bep-panel .bep-danger-btn:hover { background: rgba(239,68,68,0.14) !important; border-color: #ef4444 !important; }
+
+/* ════════════════════════════════════════════════
+   TOAST NOTIFICATIONS
+   ════════════════════════════════════════════════ */
+#bep-toast-container { position: fixed !important; top: 16px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 9999999 !important; display: flex !important; flex-direction: column !important; gap: 6px !important; align-items: center !important; pointer-events: none !important; margin: 0 !important; padding: 0 !important; border: none !important; background: transparent !important; }
+.bep-toast { padding: 8px 18px !important; border-radius: 999px !important; font-family: 'Geist',sans-serif !important; font-size: 12px !important; font-weight: 700 !important; box-shadow: 0 4px 20px rgba(0,0,0,0.18) !important; opacity: 0 !important; transform: translateY(-10px) scale(0.94) !important; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1) !important; pointer-events: none !important; color: white !important; white-space: nowrap !important; margin: 0 !important; border: none !important; display: block !important; line-height: 1.4 !important; }
+.bep-toast.show { opacity: 1 !important; transform: translateY(0) scale(1) !important; }
+.bep-toast--info    { background: linear-gradient(135deg,var(--bep-accent),var(--bep-accent2)) !important; }
+.bep-toast--success { background: linear-gradient(135deg,#22c55e,#16a34a) !important; }
+.bep-toast--warn    { background: linear-gradient(135deg,#f59e0b,#d97706) !important; }
+.bep-toast--error   { background: linear-gradient(135deg,#ef4444,#dc2626) !important; }

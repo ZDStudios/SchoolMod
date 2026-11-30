@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathspaceMod</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- SchoolMod: back to the hub popup -->
+  <a href="../../../popup/popup.html?hub" class="sm-back" style="display:block;padding:6px 12px;font:600 12px system-ui,sans-serif;color:#a6adc8;background:#11111b;text-decoration:none">&lsaquo; SchoolMod</a>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <img id="brandImg" src="../../../icons/icon32.png" alt="" width="26" height="26">
+        <span>MathspaceMod</span>
+      </div>
+      <label class="switch" title="Turn MathspaceMod on or off">
+        <input type="checkbox" id="enabled" role="switch" aria-label="MathspaceMod on or off">
+        <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+      </label>
+    </header>
+
+    <div class="content" id="content">
+      <div class="seg" role="group" aria-label="Light or dark">
+        <button type="button" data-mode="light" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          Light
+        </button>
+        <button type="button" data-mode="dark" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          Dark
+        </button>
+      </div>
+
+      <section>
+        <h2>Theme</h2>
+        <div class="themes" id="themes" role="group" aria-label="Themes"></div>
+      </section>
+
+      <section>
+        <h2>Background fade</h2>
+        <div class="chips" id="grads" role="group" aria-label="Background fades"></div>
+        <div class="slider-row" id="gradRow">
+          <span>Soft</span>
+          <input type="range" id="gradInt" min="5" max="80" step="1" aria-label="Fade strength">
+          <span>Strong</span>
+        </div>
+        <p class="note" id="gradNote"></p>
+        <div class="art-row">
+          <span>Mathspace background</span>
+          <div class="mini-seg" id="siteArt" role="group" aria-label="Mathspace background"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Top bar</h2>
+        <div class="chips" id="bars" role="group" aria-label="Top bar style"></div>
+        <div class="dots" id="barDots" role="group" aria-label="Top bar colour"></div>
+      </section>
+
+      <section>
+        <h2>Your character</h2>
+        <div class="chars" id="chars" role="group" aria-label="Your characters"></div>
+      </section>
+
+      <section>
+        <h2>Highlight colour</h2>
+        <div class="dots" id="accents" role="group" aria-label="Highlight colour"></div>
+      </section>
+
+      <section class="controls">
+        <label class="check"><input type="checkbox" id="celebrate"> 🎉 Confetti when you get it right</label>
+        <div class="row">
+          <label for="font">Writing style</label>
+          <select id="font"></select>
+        </div>
+        <div class="row">
+          <label for="radius">Roundness</label>
+          <div class="slider-row tight">
+            <span class="shape sq" aria-hidden="true"></span>
+            <input type="range" id="radius" min="0" max="24" step="1">
+            <span class="shape rd" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="adv toggles">
+        <h2>Advanced</h2>
+        <label class="check"><input type="checkbox" id="recolorBrand"> Recolour Mathspace purple with the highlight colour</label>
+        <label class="check"><input type="checkbox" id="debug"> Debug: outline what each selector matches</label>
+      </section>
+    </div>
+
+    <footer>
+      <button type="button" class="secondary char-btn" id="charBtn">
+        <img id="charImg" alt="" width="24" height="24">
+        My character
+      </button>
+      <button type="button" class="primary" id="openOptions">More settings</button>
+    </footer>
+    <p class="status" id="status" role="status"></p>
+  </main>
+
+  <script src="../src/selectors.js"></script>
+  <script src="../src/themes.js"></script>
+  <script src="../src/character.js"></script>
+  <script src="../src/store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

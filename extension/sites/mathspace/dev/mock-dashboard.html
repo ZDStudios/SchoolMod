@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MathspaceMod dev mock</title>
+<!--
+  DEV ONLY. A rough stand-in for the Mathspace dashboard: hashed class names, translucent
+  banner, jungle art layer, white cards, purple brand colour, a question area with a diagram.
+  Open this file directly in Chrome to test themes without the live site.
+  The control bar (top-right) writes settings through the chrome.storage stub.
+-->
+<script src="chrome-stub.js"></script>
+<script src="../src/selectors.js"></script>
+<script src="../src/themes.js"></script>
+<script src="../src/character.js"></script>
+<script src="../src/override-css.js"></script>
+<script src="../src/content.js"></script>
+<style>
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #333; background: #fff; }
+  .css-art { position: fixed; inset: 0; z-index: 0;
+    background: #2f8f7a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f6b36b'/%3E%3Ccircle cx='60' cy='60' r='90' fill='%23137b6b'/%3E%3Ccircle cx='340' cy='40' r='80' fill='%232aa58f'/%3E%3Cpath d='M0 300 Q100 180 200 260 T400 220 V300Z' fill='%23164a52'/%3E%3Cpath d='M260 300 Q300 150 380 120 L400 300Z' fill='%23e8245b'/%3E%3C/svg%3E") center / cover; }
+  .css-1nav { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 22px; padding: 0 20px; height: 46px; background: #f2f2f4; border-bottom: 1px solid #e2e2e6; font-size: 13px; }
+  .css-1nav a { color: #555; text-decoration: none; }
+  .css-1nav a.css-act { color: #5b4fe0; font-weight: 600; }
+  .css-stat { margin-left: auto; display: flex; gap: 18px; font-weight: 700; }
+  .css-o { color: #e07b25; } .css-p { color: #5b4fe0; }
+  .css-wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 480px 186px; gap: 12px; justify-content: center; padding: 12px; }
+  .css-wash { position: relative; z-index: 1; margin: 12px 8px 0; padding: 12px 0; background: rgba(255,255,255,.3); }
+  .css-banner { width: 666px; margin: 0 auto; background: rgba(255,255,255,.55); border-radius: 6px; padding: 24px 40px; box-sizing: border-box; }
+  .css-av { width: 36px; height: 36px; border-radius: 50%; vertical-align: middle; }
+  .css-av.sm { width: 22px; height: 22px; }
+  .css-rk { display: inline-flex; gap: 4px; align-items: center; }
+  .css-banner h1 { margin: 0 0 10px; font-size: 18px; color: #3d3d4e; }
+  .css-track { height: 8px; border-radius: 4px; background: #dcdce6; width: 70%; }
+  .css-fill { height: 100%; width: 45%; border-radius: 4px; background: #6a5be2; }
+  .css-c1 { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.12); padding: 16px; }
+  .css-c1 h2 { margin: 0 0 12px; font-size: 14px; text-align: center; color: #333; }
+  .css-pill { display: block; width: max-content; margin: 0 auto 14px; background: #1f2547; color: #fff; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 12px; }
+  .css-tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .css-task { border: 1px solid #ececf0; border-radius: 8px; overflow: hidden; font-size: 12px; }
+  .css-ill { height: 70px; background: #fbf6ee; }
+  .css-tb { padding: 8px; display: grid; gap: 8px; color: #333; }
+  .css-prog { height: 18px; border-radius: 9px; background: #efeff2; position: relative; }
+  .css-prog.css-full { background: #5b4fe0; color: #fff; font-size: 10px; text-align: right; padding-right: 8px; line-height: 18px; }
+  .css-chip { width: max-content; background: #f0f0f3; color: #666; border-radius: 4px; padding: 2px 6px; font-size: 11px; }
+  .css-link { display: block; text-align: center; margin-top: 12px; color: #5b5bd6; font-size: 12px; }
+  .css-side { display: grid; gap: 10px; align-content: start; }
+  .css-wt { font-size: 12px; font-weight: 700; color: #333; display: flex; gap: 6px; align-items: center; }
+  .css-row { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 4px; color: #444; }
+  .css-row b { color: #f59e0b; } .css-you { background: #e3f6f1; border-radius: 4px; }
+  .css-grey { background: #f2f2f4; border-radius: 4px; padding: 6px; font-size: 11px; color: #777; }
+  .css-rec { display: flex; gap: 10px; }
+  .css-yel { width: 140px; border-radius: 8px; overflow: hidden; border: 1px solid #ececf0; font-size: 11px; }
+  .css-yel div:first-child { height: 80px; background: #f6b73c; }
+  .css-blue { width: 140px; border-radius: 8px; background: linear-gradient(160deg, #6ec1ff, #3b82f6); color: #0b2a5b; font-weight: 700; padding: 10px; font-size: 12px; }
+  .css-q { grid-column: 1 / -1; }
+  .css-qbody { display: grid; grid-template-columns: 1fr 220px; gap: 16px; align-items: center; color: #222; }
+  .css-ans { border: 1px solid #c9c9d2; border-radius: 6px; padding: 6px 10px; background: #fff; width: 120px; }
+  .css-ok { color: #2e7d32; font-weight: 600; } .css-bad { color: #c62828; font-weight: 600; }
+  .frac { display: inline-grid; text-align: center; font-style: italic; vertical-align: middle; } .frac span:first-child { border-bottom: 1px solid currentColor; }
+  .css-fb { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 3; background: #fff; border-radius: 999px; padding: 4px 12px; font-size: 11px; color: #666; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .css-bgav { display: inline-block; width: 22px; height: 22px; border-radius: 9999px; background-size: cover; background-color: #eee; }
+  .css-bgav.lg { width: 40px; height: 40px; }
+  .css-shop { position: fixed; left: 50%; top: 40px; transform: translateX(-50%); width: 420px; z-index: 6; background: #fff; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.4); padding-bottom: 12px; }
+  .css-shophead { height: 90px; border-radius: 12px 12px 0 0; background: linear-gradient(#34d399, #f59e0b); position: relative; }
+  .css-pill { position: absolute; right: 12px; top: 12px; display: flex; gap: 8px; align-items: center; background: #1f2937; color: #fff; border-radius: 9999px; padding: 4px 4px 4px 12px; }
+  .css-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px; margin: 0; }
+  .css-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; font-size: 12px; color: #333; }
+  .css-tile.css-active { border-color: #2ec4b6; background: #ecfdf5; }
+  .css-tileimg { width: 48px; height: 48px; border-radius: 50%; }
+  .css-try { border: 0; border-radius: 999px; background: #e5e7eb; padding: 4px 12px; }
+  .css-on { color: #059669; font-weight: 600; }
+  .css-sec { display: block; }
+  #devbar { position: fixed; top: 54px; right: 10px; z-index: 5; display: flex; gap: 6px; font: 12px system-ui; }
+</style>
+</head>
+<body>
+<div class="css-art" aria-hidden="true"></div>
+<header class="css-1nav">
+  <svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 18 L8 6 L12 14 L16 6 L21 18" stroke="#5b4fe0" stroke-width="3" fill="none"/></svg>
+  <a class="css-act" href="#">Dashboard</a><a href="#">Assigned</a><a href="#">Skills</a><a href="#">Textbook</a>
+  <div class="css-stat"><span class="css-o">47min</span><span class="css-p">⚡ 1,626</span><span class="css-o">60</span><img class="css-av" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232ec4b6'/%3E%3Cellipse cx='20' cy='24' rx='13' ry='10' fill='%2322c55e'/%3E%3Ccircle cx='15' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='15' cy='18' r='2' fill='%23111'/%3E%3C/svg%3E"></div>
+</header>
+
+<div id="devbar">
+  <select id="devTheme"></select>
+  <label><input type="checkbox" id="devDebug"> debug</label>
+  <label><input type="checkbox" id="devHide"> hide leaderboard</label>
+  <label><input type="checkbox" id="devOn" checked> on</label>
+  <label><input type="checkbox" id="devShop"> shop</label>
+</div>
+
+<header class="css-sec"><div class="css-wash"><div class="css-banner"><h1>Past halfway! Keep going strong.</h1><div class="css-track" role="progressbar"><div class="css-fill"></div></div></div></div></header>
+<div class="css-wrap">
+
+  <div style="display:grid;gap:12px">
+    <div class="css-c1">
+      <h2>Your assigned tasks</h2>
+      <button class="css-pill">View 4 tasks you can improve</button>
+      <div class="css-tasks">
+        <div class="css-task"><div class="css-ill"></div><div class="css-tb"><span>Homework Wk 6: Transformations</span><div class="css-prog"></div>
+          <div class="css-chip"><svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="2" width="8" height="7" fill="none" stroke="#555"/></svg> Due in 5d</div></div></div>
+        <div class="css-task"><div class="css-ill"></div><div class="css-tb"><span>Homework 4.6 Scale Factor</span><div class="css-prog css-full">+100</div><div class="css-chip">Due in 12d</div></div></div>
+      </div>
+      <a class="css-link" href="#">View all</a>
+    </div>
+    <div class="css-c1">
+      <h2 style="text-align:left">Your recommended practice</h2>
+      <div class="css-rec"><div class="css-yel"><div></div><div style="padding:8px">8.01 Shape patterns</div></div><div class="css-blue">Quick revision<br><span style="font-weight:400">Tackle 5 recent mistakes</span></div></div>
+    </div>
+    <div class="css-c1 css-q">
+      <div class="css-QuestionBody css-qbody">
+        <div>
+          <p>Simplify <span class="katex"><span class="frac"><span>6x</span><span>3</span></span></span>, then find the side length.</p>
+          <p>Answer: <span class="mq-editable-field css-ans">2x</span></p>
+          <p><span class="css-ok">Correct!</span> · <span class="css-bad">Try again</span></p>
+        </div>
+        <svg width="200" height="130" viewBox="0 0 200 130"><polygon points="20,110 180,110 100,20" fill="none" stroke="#000" stroke-width="2"/><text x="95" y="125" font-size="12">8 cm</text></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="css-side">
+    <div class="css-c1"><div class="css-wt">🏆 Leaderboard</div>
+      <div class="css-row"><span>1 Player one</span><b>1722</b></div><div class="css-row css-you"><span class="css-rk">3 <span class="css-bgav" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232ec4b6'/%3E%3Cellipse cx='20' cy='24' rx='13' ry='10' fill='%2322c55e'/%3E%3Ccircle cx='15' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='15' cy='18' r='2' fill='%23111'/%3E%3C/svg%3E&quot;)"></span></span><span>You</span><b>1626</b></div><div class="css-row"><span>4 Player four</span><b>1526</b></div>
+      <a class="css-link" href="#">View podium</a></div>
+    <div class="css-c1"><div class="css-wt">Shop</div><div style="font-size:11px;color:#777;margin-top:6px">Use your coins to make your space look awesome!</div><a class="css-link" href="#">Go to Shop</a></div>
+    <div class="css-c1"><div class="css-wt">Challenges</div><div class="css-grey" style="margin-top:8px">Collect 10 points</div></div>
+    <div class="css-c1"><div class="css-wt">Expedition</div><div style="height:90px;margin-top:6px;border-radius:4px;background:linear-gradient(#89c4f4,#f7d9a8)"></div><div style="font-size:11px;margin-top:6px">Buenos Aires</div></div>
+  </div>
+</div>
+
+<div class="css-shop" id="shop" hidden>
+  <header class="css-shophead"><div class="css-pill"><span>🪙 100</span><div class="css-bgav lg" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232ec4b6'/%3E%3Cellipse cx='20' cy='24' rx='13' ry='10' fill='%2322c55e'/%3E%3Ccircle cx='15' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='15' cy='18' r='2' fill='%23111'/%3E%3C/svg%3E&quot;)"></div></div></header>
+  <h2 style="text-align:center;margin:8px 0">Shop</h2>
+  <ul role="listbox" aria-label="Avatars" class="css-grid">
+    <li role="option"><div class="css-tile"><img class="css-tileimg" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f97316'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23fde68a'/%3E%3C/svg%3E"><div>John Pork</div><button class="css-try">Try On</button></div></li>
+    <li role="option"><div class="css-tile"><img class="css-tileimg" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f97316'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23fde68a'/%3E%3C/svg%3E"><div>Tapir</div><div>700</div><button class="css-try">Try On</button></div></li>
+    <li role="option" aria-selected="true"><div class="css-tile css-active"><img class="css-tileimg" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232ec4b6'/%3E%3Cellipse cx='20' cy='24' rx='13' ry='10' fill='%2322c55e'/%3E%3Ccircle cx='15' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='15' cy='18' r='2' fill='%23111'/%3E%3C/svg%3E"><div>Chameleon</div><div class="css-on">Active</div></div></li>
+  </ul>
+</div>
+<div class="css-fb">What do you think of the dashboard?</div>
+
+<script>
+  const M = window.MSMOD;
+  const sel = document.getElementById('devTheme');
+  for (const t of M.THEMES.concat([{ id: 'custom', name: 'Custom' }])) sel.append(new Option(t.name, t.id));
+  async function cur() { return M.mergeSettings((await chrome.storage.sync.get(M.STORAGE_KEY))[M.STORAGE_KEY]); }
+  async function save(fn) { const s = await cur(); fn(s); await chrome.storage.sync.set({ [M.STORAGE_KEY]: s }); }
+  cur().then((s) => { sel.value = s.themeId; devDebug.checked = s.debug; devHide.checked = !!s.hide.leaderboard; devOn.checked = s.enabled; });
+  sel.onchange = () => save((s) => { s.themeId = sel.value; });
+  devDebug.onchange = () => save((s) => { s.debug = devDebug.checked; });
+  devHide.onchange = () => save((s) => { s.hide.leaderboard = devHide.checked; });
+  devShop.onchange = () => { document.getElementById('shop').hidden = !devShop.checked; };
+  devOn.onchange = () => save((s) => { s.enabled = devOn.checked; });
+  // Simulate a React re-render adding content later
+  setTimeout(() => {
+    const extra = document.createElement('div');
+    extra.className = 'css-grey';
+    extra.style.marginTop = '8px';
+    extra.textContent = 'Late-rendered row (added after 1.5s)';
+    document.querySelector('.css-side .css-c1:nth-child(3)').append(extra);
+  }, 1500);
+</script>
+</body>
+</html>

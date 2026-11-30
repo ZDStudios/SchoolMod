@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathspaceMod settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <img id="brandImg" src="../../../icons/icon48.png" alt="" width="30" height="30">
+      <div>
+        <strong>MathspaceMod</strong>
+        <span class="ver" id="version"></span>
+      </div>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#look">Look</a>
+      <a href="#builder">My theme</a>
+      <a href="#gradient">Fade</a>
+      <a href="#topbar">Top bar</a>
+      <a href="#character">Characters</a>
+      <a href="#background">Picture</a>
+      <a href="#declutter">Hide things</a>
+      <a href="#advanced-mode">Advanced</a>
+    </nav>
+    <label class="switch" title="Turn MathspaceMod on or off">
+      <input type="checkbox" id="enabled" role="switch" aria-label="MathspaceMod on or off">
+      <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+    </label>
+  </header>
+
+  <main>
+    <p class="active-note" id="activeNote"></p>
+
+    <!-- ============ Look ============ -->
+    <section id="look" class="card">
+      <h2>Pick a look</h2>
+      <p class="hint">Click a theme. Mathspace changes straight away.</p>
+      <div class="themes" id="themes" role="group" aria-label="Themes"></div>
+    </section>
+
+    <!-- ============ Simple theme builder ============ -->
+    <section id="builder" class="card">
+      <h2>Make your own theme</h2>
+      <p class="hint">Choose light or dark and a favourite colour. We'll do the rest and keep all the writing easy to read.</p>
+      <div class="editor">
+        <div class="fields">
+          <div class="field">
+            <span class="label">Light or dark</span>
+            <div class="pills" id="bMode" role="group" aria-label="Light or dark"></div>
+          </div>
+          <div class="field">
+            <span class="label">Favourite colour</span>
+            <div class="dots" id="bColor" role="group" aria-label="Favourite colour"></div>
+          </div>
+          <div class="field">
+            <span class="label">How colourful</span>
+            <div class="pills" id="bStrength" role="group" aria-label="How colourful"></div>
+          </div>
+
+          <!-- Advanced: exact colours -->
+          <details class="adv fine" id="fineTune">
+            <summary>Fine-tune exact colours</summary>
+            <div class="fields">
+              <div class="field-row">
+                <label for="cName">Name</label>
+                <input type="text" id="cName" maxlength="40" autocomplete="off">
+              </div>
+              <div class="colors" id="colorRows"></div>
+              <div class="field-row">
+                <label for="cRadius">Corners</label>
+                <div class="inline">
+                  <input type="range" id="cRadius" min="0" max="24" step="1">
+                  <output id="cRadiusOut" for="cRadius"></output>
+                </div>
+              </div>
+              <div class="field-row">
+                <label for="cFont">Font</label>
+                <select id="cFont"></select>
+              </div>
+              <div class="field-row">
+                <label for="cShadow">Card shadow</label>
+                <select id="cShadow">
+                  <option value="none">None</option>
+                  <option value="soft">Soft</option>
+                  <option value="medium">Medium</option>
+                  <option value="strong">Strong</option>
+                  <option value="__keep" hidden>From theme / import</option>
+                </select>
+              </div>
+              <div class="contrast" id="contrast" aria-live="polite"></div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Live preview: a miniature Mathspace-style page using "My theme" -->
+        <div class="preview" id="preview" aria-label="Preview of my theme">
+          <div class="pv-nav">
+            <span class="pv-logo"></span>
+            <span class="pv-tab on">Dashboard</span><span class="pv-tab">Assigned</span><span class="pv-tab">Skills</span>
+            <span class="pv-stat">⚡ 1,626</span>
+          </div>
+          <div class="pv-body">
+            <div class="pv-card">
+              <div class="pv-title">Your assigned tasks</div>
+              <div class="pv-task">
+                <div>
+                  <div class="pv-text">Homework 4.6 Scale Factor</div>
+                  <div class="pv-muted">Due in 12 days</div>
+                </div>
+                <span class="pv-chip">+100</span>
+              </div>
+              <div class="pv-progress"><span></span></div>
+              <div class="pv-math">Simplify <span class="pv-frac"><span>3x</span><span>6</span></span> = <input class="pv-input" value="x/2" aria-label="Sample answer box" readonly></div>
+              <div class="pv-actions">
+                <span class="pv-btn">Start</span>
+                <span class="pv-btn ghost">Skip</span>
+                <span class="pv-link">View all</span>
+              </div>
+            </div>
+            <div class="pv-card pv-side">
+              <div class="pv-title">Leaderboard</div>
+              <div class="pv-row"><span>1</span> Player one <b>1722</b></div>
+              <div class="pv-row you"><span>2</span> You <b>1626</b></div>
+              <div class="pv-row"><span>3</span> Player three <b>1526</b></div>
+            </div>
+          </div>
+          <button type="button" class="primary pv-use" id="useCustom">Use my theme</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Gradient ============ -->
+    <section id="gradient" class="card">
+      <h2>Background fade</h2>
+      <p class="hint">A colour fade across the whole page. It works with every theme, and writing always stays easy to read.</p>
+      <div class="split">
+        <div class="fields">
+          <div class="chips" id="gChips" role="group" aria-label="Fades"></div>
+          <div class="field">
+            <span class="label">Style</span>
+            <div class="pills" id="gType" role="group" aria-label="Fade style"></div>
+          </div>
+          <div class="field" id="gAngleRow">
+            <span class="label">Direction</span>
+            <div class="inline"><input type="range" id="gAngle" min="0" max="360" step="15" aria-label="Fade direction"><span class="arrow" id="gArrow" aria-hidden="true">➜</span></div>
+          </div>
+          <div class="field">
+            <span class="label">Make your own: first colour</span>
+            <div class="dots" id="gFromDots" role="group" aria-label="First colour"></div>
+          </div>
+          <div class="field">
+            <span class="label">Second colour</span>
+            <div class="dots" id="gToDots" role="group" aria-label="Second colour"></div>
+          </div>
+          <div class="field adv">
+            <span class="label">Exact colours</span>
+            <div class="inline">
+              <input type="color" id="gFrom" aria-label="Exact first colour" class="swatch-input">
+              <input type="color" id="gTo" aria-label="Exact second colour" class="swatch-input">
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Strength</span>
+            <div class="inline"><span class="tiny">Soft</span><input type="range" id="gInt" min="5" max="80" step="1" aria-label="Fade strength"><span class="tiny">Strong</span></div>
+          </div>
+          <label class="check"><input type="checkbox" id="gCards"> Tint the cards a little too</label>
+          <p class="msg" id="gMsg" role="status"></p>
+        </div>
+        <div class="grad-preview" id="gPreview">
+          <div class="gp-card"><b>Your assigned tasks</b><span>Homework 4.6 Scale Factor</span><i>Due in 12 days</i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Top bar ============ -->
+    <section id="topbar" class="card">
+      <h2>Top bar</h2>
+      <p class="hint">The bar across the top of Mathspace: the menu on the dashboard and the question bubbles in a task.</p>
+      <div class="chips wide" id="tbChips" role="group" aria-label="Top bar style"></div>
+      <div class="field" id="tbColorRow">
+        <span class="label">Bar colour</span>
+        <div class="dots" id="tbDots" role="group" aria-label="Top bar colour"></div>
+      </div>
+      <div class="tb-preview" id="tbPreview">
+        <span class="tb-logo"></span>
+        <span class="tb-title">Homework 4.6 Scale Factor</span>
+        <span class="tb-bubble">1</span><span class="tb-bubble">2</span><span class="tb-bubble b2">3</span>
+        <span class="tb-stat">⚡ 1,650</span>
+        <img class="tb-me" id="tbMe" alt="">
+      </div>
+    </section>
+
+    <!-- ============ Characters ============ -->
+    <section id="character" class="card">
+      <h2>Your characters</h2>
+      <p class="hint">Make up to 12 characters and give them names. The one you pick shows instead of your Mathspace picture: at the top right, on the leaderboard and in the shop. They also appear at the top of the shop's Avatars list, so you can switch there too. Only you can see them, on this computer.</p>
+      <div class="char-list" id="chList" role="group" aria-label="Your characters"></div>
+
+      <div class="char-editor" id="chEditor">
+        <div class="char-head">
+          <label class="label" for="chName">Name</label>
+          <input type="text" id="chName" maxlength="24" autocomplete="off" spellcheck="false">
+          <button type="button" class="primary" id="chUse">Show this one</button>
+          <button type="button" class="secondary" id="chCopy">Make a copy</button>
+          <button type="button" class="secondary" id="chDelete">Delete</button>
+        </div>
+        <div class="pills ch-source" id="chSource" role="group" aria-label="Build a character or use your own picture"></div>
+        <div class="char">
+          <div class="char-side">
+            <img id="chImg" class="char-big" alt="This character">
+            <button type="button" class="secondary" id="chRandom">🎲 Surprise me</button>
+          </div>
+          <div class="char-parts" id="chParts"></div>
+          <div class="char-upload" id="chUploadBox">
+            <p class="hint">Pick any photo or drawing. We'll cut a circle from the middle and make it small, so it loads instantly. It never leaves this computer.</p>
+            <div class="inline">
+              <label class="primary file-btn">Choose a picture…<input type="file" id="chFile" accept="image/*"></label>
+              <button type="button" class="secondary" id="chFileClear">Remove picture</button>
+            </div>
+            <div class="field">
+              <span class="label">Zoom in</span>
+              <div class="inline"><span class="tiny">Whole picture</span><input type="range" id="chZoom" min="100" max="250" step="5" aria-label="Zoom in"><span class="tiny">Close up</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="msg" id="chMsg" role="status"></p>
+      </div>
+      <p class="hint ch-empty" id="chEmpty">You haven't made a character yet. Press <b>+ New character</b> to start.</p>
+    </section>
+
+    <!-- ============ Background picture ============ -->
+    <section id="background" class="card">
+      <h2>Background picture</h2>
+      <p class="hint">Use your own picture behind Mathspace. It stays on this computer.</p>
+      <div class="split">
+        <div class="fields">
+          <div class="inline">
+            <label class="primary file-btn">Choose a picture…<input type="file" id="bgFile" accept="image/*"></label>
+            <button type="button" class="secondary" id="bgClear">Remove picture</button>
+          </div>
+          <div class="field">
+            <span class="label">Darken the picture</span>
+            <div class="inline"><span class="tiny">Bright</span><input type="range" id="bgDim" min="0" max="90" step="1" aria-label="Darken picture"><span class="tiny">Dark</span></div>
+          </div>
+          <div class="field">
+            <span class="label">The background you picked on Mathspace (jungle, ones bought with coins …)</span>
+            <div class="pills" id="siteArt" role="group" aria-label="Mathspace background"></div>
+          </div>
+          <div class="adv fields">
+            <fieldset class="radios">
+              <legend>Picture comes from</legend>
+              <label><input type="radio" name="bgSource" value="none"> Nothing</label>
+              <label><input type="radio" name="bgSource" value="url"> A web link</label>
+              <label><input type="radio" name="bgSource" value="upload"> My uploaded picture</label>
+            </fieldset>
+            <div class="field-row">
+              <label for="bgUrl">Web link</label>
+              <div class="inline">
+                <input type="url" id="bgUrl" placeholder="https://…/wallpaper.jpg" autocomplete="off" spellcheck="false">
+                <button type="button" class="secondary" id="bgUrlApply">Use link</button>
+              </div>
+            </div>
+          </div>
+          <p class="msg" id="bgMsg" role="status"></p>
+        </div>
+        <div class="bg-thumb" id="bgThumb"><span>No picture</span></div>
+      </div>
+    </section>
+
+    <!-- ============ Declutter ============ -->
+    <section id="declutter" class="card">
+      <h2>Hide things</h2>
+      <p class="hint">Tidy up the dashboard by hiding the extras you don't use.</p>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="celebrate"> 🎉 Confetti when Mathspace says "Correct!"</label>
+      </div>
+      <div class="checks" id="hideList" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ============ Advanced-only sections ============ -->
+    <section id="transfer" class="card adv">
+      <h2>Share themes (import / export)</h2>
+      <div class="two">
+        <div>
+          <h3>Export</h3>
+          <div class="field-row">
+            <label for="exportWhich">Theme</label>
+            <select id="exportWhich"></select>
+          </div>
+          <div class="inline">
+            <button type="button" class="primary" id="exportDownload">Download .json</button>
+            <button type="button" class="secondary" id="exportCopy">Copy JSON</button>
+          </div>
+        </div>
+        <div>
+          <h3>Import</h3>
+          <p class="hint">Imported themes replace "My theme" and become active.</p>
+          <input type="file" id="importFile" accept="application/json,.json">
+          <textarea id="importText" rows="5" spellcheck="false" placeholder='Or paste theme JSON here'></textarea>
+          <button type="button" class="secondary" id="importPaste">Import pasted JSON</button>
+        </div>
+      </div>
+      <p class="msg" id="transferMsg" role="status"></p>
+    </section>
+
+    <section id="expert" class="card adv">
+      <h2>Expert settings</h2>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="contrastGuard"> Contrast guard: automatically fix any writing that's hard to read (recommended)</label>
+        <label class="check"><input type="checkbox" id="recolorBrand"> Recolour Mathspace's purple with the highlight colour</label>
+        <label class="check"><input type="checkbox" id="debug"> Debug mode: outline what each selector matches and show the debug panel on Mathspace</label>
+        <div class="field-row">
+          <label for="diagrams">Diagrams in dark themes</label>
+          <select id="diagrams">
+            <option value="recolor">Recolour dark lines and labels to match the theme</option>
+            <option value="backing">Keep original colours on a light panel</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Advanced mode switch (always visible) ============ -->
+    <section id="advanced-mode" class="card">
+      <div class="adv-switch">
+        <div>
+          <h2>Advanced mode</h2>
+          <p class="hint">For tinkerers: exact colour codes, picture links, theme import/export, debug tools and expert switches.</p>
+        </div>
+        <label class="switch" title="Advanced mode">
+          <input type="checkbox" id="advanced" role="switch" aria-label="Advanced mode">
+          <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="danger">
+        <button type="button" class="secondary" id="resetAll">Start over</button>
+        <span class="hint">Puts every setting back to how it started and removes your uploaded pictures.</span>
+      </div>
+      <p class="privacy">MathspaceMod only changes how Mathspace looks. It doesn't read or change questions or answers, doesn't do anything for you, doesn't collect anything and doesn't connect to the internet.</p>
+    </section>
+  </main>
+
+  <script src="../src/selectors.js"></script>
+  <script src="../src/themes.js"></script>
+  <script src="../src/character.js"></script>
+  <script src="../src/store.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

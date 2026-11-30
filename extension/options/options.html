@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SchoolMod settings</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <style>
+    body { padding: 40px 20px 60px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .hero { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+    .hero img { width: 64px; height: 64px; }
+    .hero h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+    .hero p { margin: 4px 0 0; color: var(--sub); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .card + .card, .grid + .card, .card + .grid { margin-top: 12px; }
+    .grid > .card { margin-top: 0; } /* side by side: no stacking gap */
+    .add { display: flex; gap: 8px; margin-top: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 11px; border-radius: 999px; background: var(--surface); font-size: 13px; }
+    .chip button { border: 0; background: var(--surface-2); color: var(--text); width: 20px; height: 20px; border-radius: 50%; cursor: pointer; line-height: 1; }
+    .chip.builtin { padding-right: 11px; }
+    #siteMsg { min-height: 18px; margin-top: 8px; }
+    #siteMsg.err { color: var(--red); }
+    #siteMsg.ok { color: var(--green); }
+    ul.facts { margin: 0; padding-left: 18px; color: var(--sub); }
+    ul.facts li + li { margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="../icons/icon128.png" alt="">
+      <div>
+        <h1>SchoolMod</h1>
+        <p>Themes and quality-of-life upgrades for SEQTA Learn, Mathspace and Education Perfect.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>SEQTA Learn</h2>
+      <div id="seqta"></div>
+    </section>
+
+    <section class="card">
+      <h2>Your school's SEQTA</h2>
+      <p class="muted" style="margin-top:0">
+        Every school runs SEQTA on its own web address. SchoolMod only gets access to the ones listed here, and asks
+        you before adding each one. It never asks for access to every website.
+      </p>
+      <div class="chips" id="sites"></div>
+      <form class="add" id="addForm">
+        <input class="input" id="siteInput" placeholder="Your SEQTA address, e.g. learn.myschool.edu.au" autocomplete="off" spellcheck="false">
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <div id="siteMsg" class="muted"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Mathspace</h2>
+        <p class="muted" style="margin-top:0">8 themes, background fades, top bar styles and up to 12 characters of your own.</p>
+        <button class="btn" id="msSettings">Open Mathspace settings</button>
+      </section>
+      <section class="card">
+        <h2>Education Perfect</h2>
+        <p class="muted" style="margin-top:0">Dark mode, themes, wallpapers, a focus timer and task summaries. Settings live in a panel on the EP page itself.</p>
+        <a class="btn" href="https://app.educationperfect.com/" target="_blank" rel="noopener">Open Education Perfect</a>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Privacy</h2>
+      <ul class="facts">
+        <li>Visual changes only. SchoolMod doesn't read, fill in or submit your schoolwork, and doesn't automate anything.</li>
+        <li>No tracking and no analytics. Nothing about you is sent anywhere. (Picking a preset Education Perfect wallpaper loads that picture from Unsplash.)</li>
+        <li>Your settings stay in your browser (synced between your own devices if Chrome sync is on).</li>
+      </ul>
+    </section>
+
+    <p class="muted" style="text-align:center;margin-top:24px">
+      SchoolMod <span id="ver"></span> ·
+      <a href="https://github.com/ZDStudios/SchoolMod" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/seqta-controls.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

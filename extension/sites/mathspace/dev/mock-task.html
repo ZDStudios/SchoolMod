@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MathspaceMod dev mock: task</title>
+<!--
+  DEV ONLY. Reproduces the tricky parts of a Mathspace task page:
+  white sticky question header with a ::after fade, bottom bar with a white glow that fades in,
+  an SVG map diagram with a grey label + navy scale bar, multiple-choice buttons, low-contrast text.
+-->
+<script src="chrome-stub.js"></script>
+<script src="../src/selectors.js"></script>
+<script src="../src/themes.js"></script>
+<script src="../src/character.js"></script>
+<script src="../src/override-css.js"></script>
+<script src="../src/content.js"></script>
+<style>
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #fff; color: #333; }
+  .css-top { position: sticky; top: 0; z-index: 3; height: 52px; background: #1e2235; color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-weight: 700; font-size: 14px; }
+  .css-dot { width: 22px; height: 22px; border-radius: 50%; background: #3fae8f; color: #fff; display: grid; place-items: center; font-size: 10px; }
+  .css-main { display: grid; grid-template-columns: 1fr 56px; min-height: calc(100vh - 52px); }
+  .css-ws { position: relative; background: #fff; padding-bottom: 90px; }
+  .css-qhead { position: sticky; top: 52px; z-index: 2; padding: 18px 24px; color: #4a4a57; font-size: 15px; }
+  .css-qhead::after { content: ""; position: absolute; inset: 0 0 -28px 0; z-index: -1;
+    background: linear-gradient(rgb(255, 255, 255) 70%, rgba(255, 255, 255, 0)); }
+  .css-map { width: 300px; margin: 8px 24px; padding: 10px; border-radius: 8px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  .css-choices { display: flex; gap: 10px; padding: 16px 24px; flex-wrap: wrap; }
+  .css-choice { border: 2px solid #d6d6de; border-radius: 10px; padding: 10px 16px; background: #fff; color: #222; font-size: 14px; }
+  .css-faint { margin: 8px 24px; color: #c4c4cc; font-size: 13px; }
+  .css-rail { background: #f5f5f8; border-left: 1px solid #e4e4ea; color: #5b4fe0; font-size: 10px; text-align: center; padding-top: 120px; }
+  .css-foot { position: fixed; left: 0; right: 56px; bottom: 0; height: 64px; display: flex; gap: 10px; align-items: center; padding: 0 24px;
+    background: transparent; transition: background-color .3s ease, box-shadow .3s ease; }
+  .css-foot.css-in { background: rgb(255, 255, 255); box-shadow: 0 -18px 24px 6px rgb(255, 255, 255); }
+  .css-submit { background: #2b2d3a; color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; }
+  .css-next { background: #fff; color: #d6336c; border: 1px solid #d6d6de; border-radius: 999px; padding: 9px 16px; font-weight: 600; }
+  #devbar { position: fixed; top: 60px; right: 70px; z-index: 5; display: flex; gap: 6px; font: 12px system-ui; }
+</style>
+</head>
+<body>
+<div class="css-top">
+  <span>Homework 4.6 Scale Factor</span>
+  <span class="css-dot">1</span><span class="css-dot">2</span><span class="css-dot">3</span>
+</div>
+<div id="devbar"><select id="devTheme"></select><select id="devGrad"></select><label><input type="checkbox" id="devDebug"> debug</label></div>
+<div class="css-main">
+  <div class="css-ws css-QuestionWorkspace">
+    <div class="css-qhead">20. The scale bar on this map measures <span class="katex">2</span> cm. How many actual kilometres are represented by <span class="katex">2</span> cm on the map?</div>
+    <div class="css-map">
+      <svg width="280" height="200" viewBox="0 0 280 200">
+        <path d="M30 120 Q20 60 90 50 Q140 10 200 40 Q260 70 250 130 Q230 170 180 160 Q120 140 60 150 Q30 150 30 120Z" fill="#5865f2"/>
+        <circle cx="40" cy="118" r="3" fill="#fff"/><text x="50" y="114" font-size="13" fill="#ffffff">Perth</text>
+        <circle cx="240" cy="132" r="3" fill="#fff"/><text x="182" y="128" font-size="13" fill="#ffffff">Sydney</text>
+        <line x1="40" y1="180" x2="120" y2="180" stroke="#34495e" stroke-width="2"/>
+        <text x="58" y="196" font-size="12" font-family="Times New Roman" fill="#666666">1500 km</text>
+      </svg>
+    </div>
+    <div class="css-choices">
+      <div class="css-choice">2 cm represents 300 km</div><div class="css-choice">2 cm represents 150 km</div>
+      <div class="css-choice">2 cm represents 750 km</div><div class="css-choice">2 cm represents 1 500 km</div>
+    </div>
+    <p class="css-faint">Hint text that the site styled very faintly (#c4c4cc on white).</p>
+    <div style="height:600px"></div>
+  </div>
+  <div class="css-rail">Help<br><br>Lesson<br><br>Calc.</div>
+</div>
+<div class="css-foot" id="foot"><button class="css-submit">Submit step</button><button class="css-next">View next step</button></div>
+<script>
+  const M = window.MSMOD;
+  for (const t of M.THEMES.concat([{ id: 'custom', name: 'Custom' }])) devTheme.append(new Option(t.name, t.id));
+  for (const g of M.GRADIENTS) devGrad.append(new Option(`gradient: ${g.label}`, g.id));
+  async function cur() { return M.mergeSettings((await chrome.storage.sync.get(M.STORAGE_KEY))[M.STORAGE_KEY]); }
+  async function save(fn) { const s = await cur(); fn(s); await chrome.storage.sync.set({ [M.STORAGE_KEY]: s }); }
+  cur().then((s) => { devTheme.value = s.themeId; devGrad.value = s.gradient.preset; devDebug.checked = s.debug; });
+  devTheme.onchange = () => save((s) => { s.themeId = devTheme.value; });
+  devGrad.onchange = () => save((s) => { s.gradient.preset = devGrad.value; });
+  devDebug.onchange = () => save((s) => { s.debug = devDebug.checked; });
+  // The bottom bar fades in after load, like the real one.
+  setTimeout(() => document.getElementById('foot').classList.add('css-in'), 600);
+</script>
+</body>
+</html>

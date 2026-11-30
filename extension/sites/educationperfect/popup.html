@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BetterEP+</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --a: #4f8ef7;
+  --a2: #7c5cbf;
+  --bg: #f8faff;
+  --surf: #fff;
+  --txt: #0d1117;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --hover: #f3f4f6;
+  --r: 12px;
+}
+
+body.dark {
+  --bg: #0d1117; --surf: #161b22; --txt: #e6edf3;
+  --muted: #8b949e; --border: #30363d; --hover: #21272e;
+}
+
+body {
+  width: 320px;
+  background: var(--bg);
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--txt);
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ── Header ── */
+.hdr {
+  background: linear-gradient(135deg, var(--a), var(--a2));
+  padding: 18px 18px 14px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hdr::before, .hdr::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.hdr::before { width: 100px; height: 100px; top: -40px; right: -20px; }
+.hdr::after  { width: 60px;  height: 60px;  bottom: -20px; left: 20px; }
+
+.hdr-row {
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; z-index: 1;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+
+.logo-icon {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.logo-txt { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; }
+.logo-plus { opacity: 0.85; }
+
+.ver {
+  background: rgba(255,255,255,0.18);
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 10px; font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.hdr-sub {
+  margin-top: 5px; font-size: 11px; opacity: 0.8;
+  position: relative; z-index: 1;
+}
+
+/* ── Quick stats ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  padding: 12px 0;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-val {
+  font-size: 18px; font-weight: 800;
+  background: linear-gradient(135deg, var(--a), var(--a2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.stat-lbl { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* ── Master toggle ── */
+.master {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surf);
+  border-bottom: 1px solid var(--border);
+}
+
+.master-info .title { font-weight: 700; font-size: 13px; }
+.master-info .sub   { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+.sw { position: relative; width: 42px; height: 24px; }
+.sw input { opacity:0; width:0; height:0; position:absolute; }
+.sw-track {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: var(--border); cursor: pointer; transition: background 0.2s;
+}
+.sw-track::before {
+  content: ''; position: absolute;
+  left: 3px; top: 3px; width: 18px; height: 18px;
+  border-radius: 50%; background: white;
+  transition: transform 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.sw input:checked + .sw-track { background: linear-gradient(135deg, var(--a), var(--a2)); }
+.sw input:checked + .sw-track::before { transform: translateX(18px); }
+
+/* ── Quick actions ── */
+.actions { padding: 12px 12px 0; }
+.actions-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; padding: 0 4px; }
+
+.action-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+
+.action-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 11px; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surf);
+  cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600;
+  color: var(--txt);
+  transition: all 0.15s;
+  text-align: left;
+}
+
+.action-btn:hover { border-color: var(--a); color: var(--a); background: rgba(79,142,247,0.05); }
+.action-btn:active { transform: scale(0.97); }
+
+.action-btn .icon { font-size: 15px; flex-shrink: 0; }
+.action-btn.active-btn { background: linear-gradient(135deg, rgba(79,142,247,0.12), rgba(124,92,191,0.08)); border-color: var(--a); color: var(--a); }
+
+/* ── Open EP button ── */
+.open-ep {
+  margin: 12px 12px 0;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--a), var(--a2));
+  color: white; font-weight: 700; font-size: 13px;
+  border: none; cursor: pointer; font-family: inherit; width: calc(100% - 24px);
+  transition: opacity 0.15s, transform 0.1s;
+}
+.open-ep:hover  { opacity: 0.92; }
+.open-ep:active { transform: scale(0.98); }
+
+/* ── Keyboard shortcuts ── */
+.shortcuts { padding: 12px; }
+.shortcuts-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+.sc-list { display: flex; flex-direction: column; gap: 6px; }
+.sc-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.sc-keys { display: flex; gap: 3px; }
+kbd {
+  padding: 2px 6px; border-radius: 5px;
+  background: var(--hover); border: 1px solid var(--border);
+  font-family: monospace; font-size: 10px; font-weight: 700;
+  box-shadow: 0 1px 0 var(--border); color: var(--txt);
+}
+
+/* ── Footer ── */
+.footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+
+.footer-left { display: flex; gap: 12px; }
+.footer-link { font-size: 11px; color: var(--a); text-decoration: none; font-weight: 600; }
+.footer-link:hover { text-decoration: underline; }
+
+.ver-small { font-size: 10px; color: var(--muted); }
+
+/* ── Status dot ── */
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #22c55e;
+  display: inline-block;
+  margin-right: 5px;
+  box-shadow: 0 0 0 2px rgba(34,197,94,0.25);
+}
+
+.status-dot.off { background: var(--border); box-shadow: none; }
+</style>
+</head>
+<body>
+  <!-- SchoolMod: back to the hub popup -->
+  <a href="../../popup/popup.html?hub" class="sm-back" style="display:block;padding:6px 12px;font:600 12px system-ui,sans-serif;color:#a6adc8;background:#11111b;text-decoration:none">&lsaquo; SchoolMod</a>
+
+<div class="hdr">
+  <div class="hdr-row">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-txt">BetterEP<span class="logo-plus">+</span></span>
+    </div>
+    <span class="ver">v2.0.0</span>
+  </div>
+  <div class="hdr-sub" id="hdr-status">
+    <span class="status-dot" id="status-dot"></span>
+    <span id="status-text">Active on Education Perfect</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-val" id="stat-theme">🎨</div>
+    <div class="stat-lbl">Theme</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="stat-mode">☀️</div>
+    <div class="stat-lbl">Mode</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="stat-font">Aa</div>
+    <div class="stat-lbl">Font</div>
+  </div>
+</div>
+
+<div class="master">
+  <div class="master-info">
+    <div class="title">BetterEP+ Active</div>
+    <div class="sub">All enhancements on EP pages</div>
+  </div>
+  <label class="sw">
+    <input type="checkbox" id="enabled">
+    <span class="sw-track"></span>
+  </label>
+</div>
+
+<div class="actions">
+  <div class="actions-label">Quick Toggles</div>
+  <div class="action-grid">
+    <button class="action-btn" id="toggle-dark">
+      <span class="icon">🌙</span>
+      <span id="dark-label">Dark Mode</span>
+    </button>
+    <button class="action-btn" id="toggle-focus">
+      <span class="icon">🎯</span>
+      <span id="focus-label">Focus Mode</span>
+    </button>
+    <button class="action-btn" id="toggle-compact">
+      <span class="icon">📦</span>
+      <span id="compact-label">Compact</span>
+    </button>
+    <button class="action-btn" id="open-settings">
+      <span class="icon">⚙️</span>
+      Settings
+    </button>
+  </div>
+</div>
+
+<button class="open-ep" id="open-ep-btn">
+  🚀 Open Education Perfect
+</button>
+
+<div class="shortcuts">
+  <div class="shortcuts-label">Keyboard Shortcuts (on EP)</div>
+  <div class="sc-list">
+    <div class="sc-row"><span>Toggle Dark Mode</span><div class="sc-keys"><kbd>Alt</kbd><kbd>D</kbd></div></div>
+    <div class="sc-row"><span>Toggle Focus Mode</span><div class="sc-keys"><kbd>Alt</kbd><kbd>F</kbd></div></div>
+    <div class="sc-row"><span>Go to Timer</span><div class="sc-keys"><kbd>Alt</kbd><kbd>P</kbd></div></div>
+    <div class="sc-row"><span>Go to Summary</span><div class="sc-keys"><kbd>Alt</kbd><kbd>S</kbd></div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-left">
+    <a href="https://github.com" class="footer-link" target="_blank">GitHub</a>
+    <a href="#" class="footer-link" id="reset-link">Reset</a>
+  </div>
+  <span class="ver-small">Made for students ❤️</span>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

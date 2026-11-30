@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "SchoolMod",
+  "short_name": "SchoolMod",
+  "version": "3.0.0",
+  "description": "Themes and quality-of-life upgrades for SEQTA Learn, Mathspace and Education Perfect. Visual only: no automation, no tracking.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "SchoolMod",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "scripting", "activeTab", "alarms", "notifications"],
+  "optional_host_permissions": ["https://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://students.trinity.wa.edu.au/*"],
+      "js": ["shared/settings.js", "sites/seqta/bells.js", "sites/seqta/seqta.js"],
+      "css": ["sites/seqta/seqta.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.mathspace.co/*"],
+      "js": [
+        "sites/mathspace/src/selectors.js",
+        "sites/mathspace/src/themes.js",
+        "sites/mathspace/src/character.js",
+        "sites/mathspace/src/override-css.js",
+        "sites/mathspace/src/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://*.educationperfect.com/*"],
+      "js": [
+        "sites/educationperfect/modules/storage.js",
+        "sites/educationperfect/modules/dark-mode.js",
+        "sites/educationperfect/modules/profile-pic.js",
+        "sites/educationperfect/modules/sidebar.js",
+        "sites/educationperfect/modules/summary.js",
+        "sites/educationperfect/modules/timer.js",
+        "sites/educationperfect/modules/settings-panel.js",
+        "sites/educationperfect/modules/notifications.js",
+        "sites/educationperfect/content.js"
+      ],
+      "css": ["sites/educationperfect/betterep.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
