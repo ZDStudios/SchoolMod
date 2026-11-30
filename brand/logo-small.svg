@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 1100" role="img" aria-labelledby="t">
+  <title id="t">SchoolMod (small-size mark)</title>
+  <!-- Small-size mark for 16px icons, where "sm" can't be read: same shapes, no lettering or tassel.
+       Generated from logo.svg; edit that and re-derive.
+       Simplified SchoolMod logo. Catppuccin Mocha palette:
+       base #313244 · surface #45475a · green #a6e3a1 · teal #94e2d5 · blue #89b4fa · lavender #b4befe · text #cdd6f4
+       Four flat shapes inside a symmetric shield (centre line x=454), a mortarboard, and the original "sm" lettering. -->
+  <defs>
+    <linearGradient id="band" x1="40" y1="0" x2="868" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#94e2d5"/>
+      <stop offset="1" stop-color="#89b4fa"/>
+    </linearGradient>
+    <clipPath id="shield"><path d="M40 400L454 300L868 400V860L454 1080L40 860Z"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#shield)">
+    <rect x="0" y="280" width="908" height="820" fill="#313244"/>
+    <path d="M454 300L868 400V500L320 820L110 650Z" fill="#45475a"/>
+    <path d="M40 400L454 300L110 650L40 600Z" fill="#a6e3a1"/>
+    <path d="M40 880C300 860 600 830 868 700V860C600 960 320 1010 40 1000Z" fill="url(#band)"/>
+  </g>
+
+  <!-- mortarboard: the original SchoolMod cap (board + chevron band + tassel) -->
+  <path d="M35 175L455 28L868 172L735 222V265L455 205L207 265V232L125 205Z" fill="#b4befe"/>
+
+</svg>

@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  README banner. Rendered to brand/png/banner.png by brand/render.cjs at 2x.
+  The logo placeholder in .logo below is swapped for logo.svg at render time.
+  (Don't write the placeholder token in this comment: the first match is the one replaced.)
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 360px; overflow: hidden; position: relative;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(205,214,244,.07) 1px, transparent 0) 0 0 / 22px 22px,
+      linear-gradient(135deg, #11111b 0%, #1e1e2e 60%, #181825 100%);
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    color: #cdd6f4;
+  }
+  /* soft glow behind the logo, in the logo's own blue/lavender */
+  .glow {
+    position: absolute; left: 20px; top: -60px; width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(137,180,250,.22), rgba(180,190,254,.06) 45%, transparent 70%);
+  }
+  .wrap { position: absolute; inset: 0; display: flex; align-items: center; gap: 48px; padding: 0 84px; }
+  .logo { height: 270px; flex: none; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+  .logo svg { height: 100%; width: auto; display: block; }
+  h1 { margin: 0; font-size: 104px; line-height: .95; font-weight: 800; letter-spacing: -0.035em; }
+  h1 span { color: #b4befe; }
+  p { margin: 14px 0 22px; font-size: 27px; font-weight: 500; color: #a6adc8; letter-spacing: -0.01em; }
+  .chips { display: flex; gap: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px 8px 13px;
+    border-radius: 999px; background: rgba(49,50,68,.75); border: 1px solid rgba(205,214,244,.1);
+    font-size: 19px; font-weight: 600;
+  }
+  .chip i { width: 10px; height: 10px; border-radius: 50%; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="logo">{{LOGO}}</div>
+    <div>
+      <h1>School<span>Mod</span></h1>
+      <p>Themes and upgrades for the sites you use every school day.</p>
+      <div class="chips">
+        <span class="chip"><i style="background:#89b4fa"></i>SEQTA Learn</span>
+        <span class="chip"><i style="background:#a6e3a1"></i>Mathspace</span>
+        <span class="chip"><i style="background:#fab387"></i>Education Perfect</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
