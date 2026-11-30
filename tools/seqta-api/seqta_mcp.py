@@ -7,8 +7,8 @@ CONFIGURE THESE THREE LINES:
 """
 
 SEQTA_BASE_URL = "https://students.trinity.wa.edu.au"
-SEQTA_EMAIL    = "30delozay@students.trinity.wa.edu.au"
-SEQTA_PASSWORD = "TownTank87"
+SEQTA_EMAIL    = "your@email.com"
+SEQTA_PASSWORD = "yourpassword"  # never commit a real password
 
 # ─────────────────────────────────────────────────────────────────────────────
 
