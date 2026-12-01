@@ -11,8 +11,8 @@
  */
 importScripts('shared/settings.js');
 
-const SEQTA_JS = ['shared/settings.js', 'sites/seqta/bells.js', 'sites/seqta/seqta.js'];
-const SEQTA_CSS = ['sites/seqta/seqta.css'];
+const SEQTA_JS = ["shared/settings.js", "sites/seqta/schedule.js", "sites/seqta/api.js", "sites/seqta/pages.js", "sites/seqta/home.js", "sites/seqta/games.js", "sites/seqta/dock.js", "sites/seqta/search.js", "sites/seqta/seqta.js"];
+const SEQTA_CSS = ["sites/seqta/seqta.css", "sites/seqta/look.css", "sites/seqta/home.css", "sites/seqta/games.css", "sites/seqta/dock.css"];
 const scriptId = (host) => `seqta:${host}`;
 
 /**
@@ -56,6 +56,12 @@ chrome.runtime.onStartup.addListener(syncSeqtaSites);
 chrome.permissions?.onRemoved?.addListener(syncSeqtaSites);
 
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+  // The dock's "SchoolMod" button: content scripts can't open the options page themselves.
+  if (msg?.type === 'SM_OPEN_OPTIONS') {
+    chrome.runtime.openOptionsPage();
+    return false;
+  }
+
   if (msg?.type === 'SM_SYNC_SEQTA_SITES') {
     syncSeqtaSites().then((ids) => reply({ ok: true, ids }), (e) => reply({ ok: false, error: String(e) }));
     return true; // async reply

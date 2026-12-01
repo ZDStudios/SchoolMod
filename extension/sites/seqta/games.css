@@ -1,0 +1,255 @@
+/* SchoolMod Games (the arcade page). Scoped under #sm-games like Home is under #sm-home. */
+#sm-games {
+  --g-card: rgba(var(--sm-mantle, 255, 255, 255), var(--sm-glass, 1));
+  --g-text: rgb(var(--sm-text, 30, 30, 46));
+  --g-sub: rgb(var(--sm-sub, 108, 111, 133));
+  --g-line: rgba(var(--sm-text, 30, 30, 46), 0.09);
+  --g-accent: var(--sm-accent, #1e66f5);
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  padding: 8px 24px 32px;
+  color: var(--g-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+#sm-games * {
+  box-sizing: border-box;
+}
+#sm-games .sm-games-head {
+  margin: 10px 0 20px;
+}
+#sm-games .sm-games-head h1,
+#sm-games .sm-game-bar h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+}
+#sm-games .sm-games-head p {
+  margin: 4px 0 0;
+  color: var(--g-sub);
+}
+
+/* ---------- arcade grid ---------- */
+#sm-games .sm-games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+#sm-games .sm-game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 190px;
+  padding: 20px;
+  border-radius: var(--sm-radius, 16px);
+  border: 1px solid var(--g-line);
+  background: var(--g-card);
+  backdrop-filter: blur(16px);
+  color: var(--g-text);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s;
+}
+/* Each card gets its own colour wash, from the same accent hues as the theme. */
+#sm-games .sm-game-card::before {
+  content: '';
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: hsl(calc(var(--i, 0) * 53 + 200) 80% 70% / 0.16);
+  pointer-events: none;
+}
+#sm-games .sm-game-card:hover,
+#sm-games .sm-game-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--g-accent) 55%, transparent);
+}
+#sm-games .sm-game-icon {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+#sm-games .sm-game-card b {
+  font-size: 20px;
+  font-weight: 750;
+}
+#sm-games .sm-game-blurb {
+  color: var(--g-sub);
+  font-size: 13px;
+  line-height: 1.4;
+}
+#sm-games .sm-game-best {
+  margin-top: auto;
+  color: var(--g-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- playing ---------- */
+#sm-games .sm-game-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 16px;
+}
+#sm-games .sm-game-bar h1 {
+  font-size: 24px;
+}
+#sm-games .sm-game-scores {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  color: var(--g-sub);
+  font-size: 14px;
+}
+#sm-games .sm-game-scores b {
+  color: var(--g-text);
+  font-variant-numeric: tabular-nums;
+}
+#sm-games .sm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--g-line);
+  border-radius: 999px;
+  background: var(--g-card);
+  color: var(--g-text);
+  font: 600 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#sm-games .sm-btn.primary {
+  background: var(--g-accent);
+  border-color: transparent;
+  color: #11111b;
+}
+#sm-games .sm-game-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border-radius: var(--sm-radius, 16px);
+  border: 1px solid var(--g-line);
+  background: var(--g-card);
+}
+#sm-games .sm-game-stage {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+}
+#sm-games .sm-game-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 280px);
+  height: auto;
+  border-radius: 12px;
+}
+#sm-games .sm-game-help {
+  margin: 10px 0 0;
+  color: var(--g-sub);
+  font-size: 13px;
+  text-align: center;
+}
+#sm-games .sm-game-over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+}
+#sm-games .sm-game-over[hidden] {
+  display: none;
+}
+#sm-games .sm-game-over-box {
+  min-width: 260px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: rgb(var(--sm-mantle, 255, 255, 255));
+  border: 1px solid var(--g-line);
+  text-align: center;
+}
+#sm-games .sm-game-over-box h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+#sm-games .sm-game-over-box p {
+  margin: 4px 0;
+  color: var(--g-sub);
+}
+#sm-games .sm-new-best {
+  color: #f9e2af !important;
+  font-weight: 800;
+}
+#sm-games .sm-game-over-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ---------- Merge board ---------- */
+#sm-games .sm-merge {
+  display: grid;
+  grid-template-columns: repeat(4, 84px);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgb(var(--sm-crust, 230, 233, 239));
+}
+#sm-games .sm-merge-tile {
+  display: grid;
+  place-items: center;
+  height: 84px;
+  border-radius: 10px;
+  /* colour climbs through the hue wheel as tiles double */
+  background: hsl(calc(var(--t, 1) * 28 + 190) 70% calc(78% - var(--t, 1) * 2%));
+  color: #11111b;
+  font: 800 26px/1 system-ui, sans-serif;
+}
+#sm-games .sm-merge-tile.empty {
+  background: rgba(var(--sm-text, 30, 30, 46), 0.06);
+}
+
+/* ---------- Mines board ---------- */
+#sm-games .sm-mines {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 9), 40px);
+  gap: 4px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgb(var(--sm-crust, 230, 233, 239));
+}
+#sm-games .sm-mine {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(var(--sm-text, 30, 30, 46), 0.16);
+  color: var(--g-accent);
+  font: 800 17px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#sm-games .sm-mine:hover:not(.open) {
+  background: rgba(var(--sm-text, 30, 30, 46), 0.24);
+}
+#sm-games .sm-mine.open {
+  background: rgba(var(--sm-text, 30, 30, 46), 0.05);
+  cursor: default;
+}
+#sm-games .sm-mine.mine { color: #f38ba8; }
+#sm-games .sm-mine.boom { background: #f38ba8; color: #11111b; }
+#sm-games .sm-mine[data-n='1'] { color: #89b4fa; }
+#sm-games .sm-mine[data-n='2'] { color: #a6e3a1; }
+#sm-games .sm-mine[data-n='3'] { color: #f38ba8; }
+#sm-games .sm-mine[data-n='4'] { color: #cba6f7; }
+#sm-games .sm-mine[data-n='5'] { color: #fab387; }

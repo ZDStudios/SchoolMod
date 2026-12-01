@@ -259,3 +259,160 @@ button {
   text-decoration: none;
   font-size: 12px;
 }
+
+/* ---------- segmented choice (Look) ---------- */
+.seg {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--base);
+  border: 1px solid rgba(205, 214, 244, 0.1);
+}
+.seg button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--sub);
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--crust);
+}
+
+/* ---------- wallpapers ---------- */
+.walls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.wall {
+  width: 76px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 650;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  background: #1e1e2e;
+}
+.wall[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.wall:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.wall-none { background: var(--surface); }
+.wall-aurora { background: radial-gradient(circle at 15% 10%, #89b4fa99, transparent 60%), radial-gradient(circle at 85% 20%, #cba6f780, transparent 60%), radial-gradient(circle at 60% 100%, #94e2d570, transparent 60%), #1e1e2e; }
+.wall-dusk { background: radial-gradient(circle at 15% 95%, #fab38799, transparent 60%), radial-gradient(circle at 85% 10%, #f5c2e780, transparent 60%), #1e1e2e; }
+.wall-lagoon { background: radial-gradient(circle at 10% 15%, #94e2d599, transparent 60%), radial-gradient(circle at 90% 85%, #74c7ec80, transparent 60%), #1e1e2e; }
+.wall-image { background: repeating-linear-gradient(45deg, var(--surface) 0 6px, var(--surface-2) 6px 12px); }
+.muted-row .label { opacity: 0.6; }
+
+/* ---------- Home widgets list ---------- */
+.sub-h {
+  margin: 18px 0 4px;
+  font-size: 13px;
+  color: var(--text);
+}
+.widgets {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.widgets li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.widgets li + li {
+  border-top: 1px solid rgba(205, 214, 244, 0.05);
+}
+.widgets .label small {
+  display: block;
+  color: var(--overlay);
+  font-size: 12px;
+}
+.widgets li.off .label {
+  opacity: 0.5;
+}
+.updown {
+  display: flex;
+  gap: 4px;
+}
+.btn.icon {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- shortcuts ---------- */
+.shortcuts {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sc-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 6px;
+}
+.shortcuts > .btn {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+/* ---------- menu checkboxes ---------- */
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 6px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--base);
+  cursor: pointer;
+}
+.check input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- AI disclaimer ---------- */
+.notice-ai {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--lavender) 10%, var(--mantle));
+  border: 1px solid color-mix(in srgb, var(--lavender) 30%, transparent);
+  color: var(--sub);
+  font-size: 13px;
+}
+.notice-ai b {
+  color: var(--text);
+}

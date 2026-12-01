@@ -1,0 +1,137 @@
+/*
+ * SchoolMod "glass" look for SEQTA Learn, layered on top of the theme colours in
+ * seqta.css. Applies when <html> has data-sm-look="glass" and a SchoolMod theme.
+ *
+ * The rule here: never change SEQTA's layout geometry. Its sidebar and content
+ * are absolutely positioned side by side, and the menu-collapse button moves
+ * them, so moving either would break collapse. The floating sidebar is a
+ * rounded panel drawn INSIDE #menu (a pseudo-element), not a moved #menu.
+ */
+
+html[data-sm-look='glass'][data-sm-theme] {
+  --sm-glass: 0.86; /* panel opacity with no wallpaper */
+  --sm-radius: 18px;
+}
+html[data-sm-look='glass'][data-sm-theme]:not([data-sm-wallpaper='none']) {
+  --sm-glass: 0.62; /* let the wallpaper through */
+}
+
+/* ---------- wallpaper ---------- */
+html[data-sm-look='glass'][data-sm-theme] body {
+  background-color: rgb(var(--sm-base));
+  background-attachment: fixed;
+}
+html[data-sm-look='glass'][data-sm-wallpaper='aurora'] body {
+  background-image:
+    radial-gradient(60vmax 45vmax at 12% 8%, rgba(137, 180, 250, 0.30), transparent 60%),
+    radial-gradient(50vmax 40vmax at 88% 18%, rgba(203, 166, 247, 0.24), transparent 60%),
+    radial-gradient(60vmax 45vmax at 65% 100%, rgba(148, 226, 213, 0.22), transparent 60%);
+}
+html[data-sm-look='glass'][data-sm-wallpaper='dusk'] body {
+  background-image:
+    radial-gradient(60vmax 45vmax at 15% 95%, rgba(250, 179, 135, 0.28), transparent 60%),
+    radial-gradient(55vmax 40vmax at 85% 10%, rgba(245, 194, 231, 0.24), transparent 60%),
+    radial-gradient(45vmax 35vmax at 55% 45%, rgba(203, 166, 247, 0.16), transparent 60%);
+}
+html[data-sm-look='glass'][data-sm-wallpaper='lagoon'] body {
+  background-image:
+    radial-gradient(60vmax 45vmax at 10% 15%, rgba(148, 226, 213, 0.28), transparent 60%),
+    radial-gradient(55vmax 40vmax at 90% 85%, rgba(116, 199, 236, 0.26), transparent 60%),
+    radial-gradient(40vmax 30vmax at 60% 20%, rgba(137, 180, 250, 0.16), transparent 60%);
+}
+html[data-sm-look='glass'][data-sm-wallpaper='image'] body {
+  background-image:
+    linear-gradient(rgba(var(--sm-base), 0.55), rgba(var(--sm-base), 0.55)),
+    var(--sm-wallpaper-img, none);
+  background-size: cover;
+  background-position: center;
+}
+
+/* A slow drift so the gradients feel alive. Off with "animations" or for anyone
+   whose system asks for reduced motion. */
+html[data-sm-look='glass'][data-sm-animate]:is([data-sm-wallpaper='aurora'], [data-sm-wallpaper='dusk'], [data-sm-wallpaper='lagoon']) body {
+  background-size: 140% 140%;
+  animation: sm-drift 38s ease-in-out infinite alternate;
+}
+@keyframes sm-drift {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 60%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-sm-look='glass'] body { animation: none !important; }
+}
+
+/* Everything between the wallpaper and the cards goes see-through. */
+html[data-sm-look='glass'][data-sm-theme] #container,
+html[data-sm-look='glass'][data-sm-theme] #content,
+html[data-sm-look='glass'][data-sm-theme] #main {
+  background: transparent;
+}
+
+/* ---------- floating sidebar ---------- */
+html[data-sm-look='glass'][data-sm-theme] #menu {
+  background: transparent !important; /* beats SEQTA's inline colour */
+  border-right: 0;
+  padding: 12px 0 12px 12px;
+  isolation: isolate; /* so the panel below can sit behind the items */
+}
+html[data-sm-look='glass'][data-sm-theme] #menu::after {
+  content: '';
+  position: absolute;
+  inset: 12px 0 12px 12px;
+  z-index: -1;
+  border-radius: var(--sm-radius);
+  background: rgba(var(--sm-mantle), var(--sm-glass));
+  border: 1px solid rgba(var(--sm-text), 0.08);
+  box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+html[data-sm-look='glass'][data-sm-theme] #menu > ul > li.item {
+  margin: 2px 10px;
+  border-radius: 12px;
+  transition: background-color 0.15s;
+}
+html[data-sm-look='glass'][data-sm-theme] #menu > ul > li.item.active {
+  background-color: color-mix(in srgb, var(--sm-accent) 18%, transparent);
+  box-shadow: none;
+}
+html[data-sm-look='glass'][data-sm-theme] #menu > ul > li.item.active > label {
+  color: var(--sm-accent);
+}
+html[data-sm-look='glass'][data-sm-theme] #userActions {
+  margin: 0 0 0 0;
+  border-radius: 0 0 var(--sm-radius) var(--sm-radius);
+  background: rgba(var(--sm-crust), 0.5);
+}
+
+/* ---------- header ---------- */
+html[data-sm-look='glass'][data-sm-theme] h1#title {
+  background: transparent !important; /* beats SEQTA's inline colour */
+  border-bottom: 0;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- cards ---------- */
+html[data-sm-look='glass'][data-sm-theme] #main > .dashboard > .dashlet {
+  background: rgba(var(--sm-mantle), var(--sm-glass));
+  border: 1px solid rgba(var(--sm-text), 0.08);
+  border-radius: var(--sm-radius);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px -20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+html[data-sm-look='glass'][data-sm-theme] .dashlet ul.magicDelete,
+html[data-sm-look='glass'][data-sm-theme] .dashlet .editor {
+  background: transparent;
+}
+
+/* Page enter: a short fade as SEQTA swaps pages. */
+html[data-sm-look='glass'][data-sm-animate] #main > * {
+  animation: sm-enter 0.28s ease-out both;
+}
+@keyframes sm-enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-sm-look='glass'] #main > * { animation: none !important; }
+}

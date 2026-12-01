@@ -229,16 +229,7 @@ html[data-sm-hide-motd] .dashlet:has(.dashlet-motd) {
   background: var(--sm-accent, #89b4fa);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--sm-accent, #89b4fa) 25%, transparent);
 }
-.sm-bell[data-phase='between'] .sm-bell-dot,
-.sm-bell[data-phase='before'] .sm-bell-dot {
-  background: #f9e2af;
-  box-shadow: 0 0 0 3px rgba(249, 226, 175, 0.25);
-}
-.sm-bell[data-phase='after'] .sm-bell-dot,
-.sm-bell[data-phase='weekend'] .sm-bell-dot {
-  background: #6c7086;
-  box-shadow: none;
-}
+/* Phase colours (subject colour, grey when done) are in home.css. */
 .sm-bell-time {
   font-variant-numeric: tabular-nums;
   color: #fff;

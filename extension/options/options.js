@@ -6,6 +6,9 @@
 
   $('ver').textContent = 'v' + chrome.runtime.getManifest().version;
   await SM.mountSeqtaControls($('seqta'));
+  await SM.mountNavControls($('nav'));
+  await SM.mountHomeControls($('home'));
+  await SM.mountSidebarControls($('sidebar'));
 
   $('msSettings').addEventListener('click', () =>
     chrome.tabs.create({ url: chrome.runtime.getURL('sites/mathspace/options/options.html') })

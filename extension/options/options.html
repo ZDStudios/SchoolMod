@@ -14,7 +14,7 @@
     .hero p { margin: 4px 0 0; color: var(--sub); }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-    .card + .card, .grid + .card, .card + .grid { margin-top: 12px; }
+    .card + .card, .grid + .card, .card + .grid, .grid + .grid, .card + .notice-ai { margin-top: 12px; }
     .grid > .card { margin-top: 0; } /* side by side: no stacking gap */
     .add { display: flex; gap: 8px; margin-top: 10px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -34,7 +34,7 @@
       <img src="../icons/icon128.png" alt="">
       <div>
         <h1>SchoolMod</h1>
-        <p>Themes and quality-of-life upgrades for SEQTA Learn, Mathspace and Education Perfect.</p>
+        <p>A home page, themes and upgrades for SEQTA Learn, Mathspace and Education Perfect.</p>
       </div>
     </header>
 
@@ -42,6 +42,22 @@
       <h2>SEQTA Learn</h2>
       <div id="seqta"></div>
     </section>
+
+    <section class="card">
+      <h2>Navigation</h2>
+      <div id="nav"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Home page</h2>
+        <div id="home"></div>
+      </section>
+      <section class="card">
+        <h2>Hide pages</h2>
+        <div id="sidebar"></div>
+      </section>
+    </div>
 
     <section class="card">
       <h2>Your school's SEQTA</h2>
@@ -73,10 +89,21 @@
     <section class="card">
       <h2>Privacy</h2>
       <ul class="facts">
-        <li>Visual changes only. SchoolMod doesn't read, fill in or submit your schoolwork, and doesn't automate anything.</li>
+        <li>SchoolMod never fills in, submits or changes anything, and doesn't automate any task.</li>
+        <li>To show Home and the class countdown, it reads your timetable, assessments, grades and notices from your school's SEQTA, the same way SEQTA's own pages do. That stays in the SEQTA tab: it's held for a few minutes, then dropped when you close the tab.</li>
         <li>No tracking and no analytics. Nothing about you is sent anywhere. (Picking a preset Education Perfect wallpaper loads that picture from Unsplash.)</li>
         <li>Your settings stay in your browser (synced between your own devices if Chrome sync is on).</li>
       </ul>
+    </section>
+
+    <section class="notice-ai" role="note">
+      <span aria-hidden="true">✦</span>
+      <div>
+        <b>Made with AI.</b> Most of SchoolMod's code, design and documentation was written with the help of AI
+        (Anthropic's Claude), guided and tested by a student developer. It's checked against the real sites, but it
+        can still have mistakes. If something looks wrong, please
+        <a href="https://github.com/ZDStudios/SchoolMod/issues" target="_blank" rel="noopener">report it</a>.
+      </div>
     </section>
 
     <p class="muted" style="text-align:center;margin-top:24px">
