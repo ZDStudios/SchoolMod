@@ -13,22 +13,40 @@
 
 SchoolMod is a browser extension that makes the sites you use every school day nicer to look at and easier to use. One install covers **SEQTA Learn**, **Mathspace** and **Education Perfect**.
 
-It only changes how pages look. It never reads or touches your schoolwork, and it doesn't track you.
+It never fills in, submits or changes anything, doesn't automate tasks, and doesn't track you.
+
+> [!NOTE]
+> **Made with AI.** Most of SchoolMod's code, design and documentation was written with the help of AI (Anthropic's Claude), guided and tested by a student developer. It's checked against the real sites, but it can still have mistakes, so please [report anything that looks wrong](../../issues).
+
+## A new SEQTA
+
+<img src="brand/screenshots/seqta-home.png" alt="SchoolMod Home inside SEQTA: a live countdown to the next class, today's lessons in subject colours, assessments due soon, a grade average ring, notices, shortcuts, and the navigation dock along the bottom">
+
+SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves to a **dock along the bottom of the screen**, you get a **Home page** with your whole day on one screen, and there's an **arcade** for your breaks. It's all built from your own SEQTA data, so it works at any school.
+
+<table>
+<tr>
+<td width="50%"><img src="brand/screenshots/seqta-games.png" alt="The SchoolMod arcade inside SEQTA, with six games"></td>
+<td width="50%"><img src="brand/screenshots/seqta-timetable.png" alt="SEQTA timetable with the SchoolMod dock and class countdown"></td>
+</tr>
+<tr>
+<td align="center"><sub>Games: six quick games, high scores saved</sub></td>
+<td align="center"><sub>Your timetable, full width, with the dock below</sub></td>
+</tr>
+</table>
 
 ## SEQTA Learn, before and after
 
 <table>
 <tr>
 <td width="50%"><img src="brand/screenshots/seqta-before.png" alt="SEQTA Learn dashboard as it normally looks"></td>
-<td width="50%"><img src="brand/screenshots/seqta-dashboard.png" alt="The same dashboard with SchoolMod's Mocha theme"></td>
+<td width="50%"><img src="brand/screenshots/seqta-dashboard.png" alt="The same dashboard with SchoolMod: dock along the bottom, glass cards over the Aurora background"></td>
 </tr>
 <tr>
 <td align="center"><sub>SEQTA as it comes</sub></td>
-<td align="center"><sub>With SchoolMod (Mocha theme)</sub></td>
+<td align="center"><sub>With SchoolMod (dock, Glass look, Aurora background)</sub></td>
 </tr>
 </table>
-
-<img src="brand/screenshots/seqta-timetable.png" alt="SEQTA timetable with SchoolMod: dark theme, subject colours unchanged, bell countdown in the header">
 
 <sub>Your subject colours stay exactly as you picked them. Names in these screenshots have been replaced.</sub>
 
@@ -36,11 +54,20 @@ It only changes how pages look. It never reads or touches your schoolwork, and i
 
 ### SEQTA Learn
 
-- **Five themes:** Mocha, Latte, AMOLED, Ocean, or SEQTA's own look. Plus ten accent colours.
-- **Bell countdown:** a live pill in the header showing the current period and time left (`Period 3 · 12:34`). Built in for Trinity College; [other schools can be added](extension/sites/seqta/bells.js).
-- **Compact menu** and **rounded cards**.
-- **Hide clutter:** turn off the Message of the Day and Sentence Generator cards.
-- Themes work by re-pointing SEQTA's own colour variables, so they keep working when SEQTA updates its pages.
+- **Dock navigation:** SEQTA's menu moves to a bar along the bottom of the screen, so pages get the full width. You pick which pages sit in the dock and in what order; the rest live under **More**. Pages with sub-pages (Assessments, Courses) open a list of your subjects in their colours. Prefer the old way? Switch back to the sidebar in settings.
+- **SchoolMod Home**, with six widgets you can hide and reorder right on the page ("Customise"):
+  - **Now & next:** your current lesson with a big live countdown, or how long until the next one
+  - **Today's lessons**, in the colours you picked in SEQTA
+  - **Due soon:** upcoming assessments across all your subjects
+  - **Grade average:** an overall ring plus a bar for every subject
+  - **Notices** for today, and your own **shortcuts**
+- **Games:** an arcade with six quick games (Snake, Merge, Bricks, Rally, Mines and Glide). High scores stay on your device, and everything stops the moment you leave the page.
+- **Class countdown:** a pill in the header (`Science · 12:34`), worked out from **your own timetable**. Breaks like recess and lunch come from the gaps between lessons, so there are no bell times to set up, at any school.
+- **Quick search:** press `Ctrl+K` or `/` to jump to any page, subject or assessment.
+- **Glass look:** see-through cards and dock over a background (Aurora, Dusk, Lagoon or your own picture), with a slow drift you can turn off.
+- **Five themes** (Mocha, Latte, AMOLED, Ocean or SEQTA's own) and ten accent colours.
+- **Tidy up:** hide pages you never use, a compact menu, and switches to hide the Message of the Day and Sentence Generator cards.
+- SchoolMod never changes SEQTA's own code or data. It re-points SEQTA's colour variables and moves its menu, so it keeps working when SEQTA updates.
 
 ### Mathspace
 
@@ -78,7 +105,8 @@ SchoolMod never asks for access to every website. It only works on the sites lis
 
 ## Privacy
 
-- **Visual changes only.** No reading, filling in or submitting answers, and no automation.
+- **Nothing is changed or automated.** SchoolMod never fills in, submits or changes anything.
+- **It reads your own SEQTA data, and keeps it in the tab.** To show Home and the countdown, it reads your timetable, assessments, grades and notices from your school's SEQTA, the same way SEQTA's own pages do. That's held in the SEQTA tab for a few minutes and dropped when you close it.
 - **No tracking.** No analytics, and nothing about you is sent anywhere. (The one thing that loads from the internet is a wallpaper you pick from Education Perfect's presets, which comes from Unsplash.)
 - **Your settings stay with you**, in your browser (synced between your own devices if Chrome sync is on).
 
@@ -99,7 +127,7 @@ Bug reports, school bell times and themes are all welcome. See [CONTRIBUTING.md]
 
 ## Credits
 
-- SEQTA theming inspired by [BetterSEQTA+](https://github.com/BetterSEQTA/BetterSEQTA-Plus) (MIT).
+- Several SEQTA features (a home page, quick search, grade averages, backgrounds, hiding menu items) follow ideas from [BetterSEQTA+](https://github.com/BetterSEQTA/BetterSEQTA-Plus) (MIT). SchoolMod's code and design are its own (the dock, the arcade and the timetable-driven countdown are SchoolMod originals). None of BetterSEQTA+'s code is used.
 - Colours from [Catppuccin](https://github.com/catppuccin/catppuccin) (MIT).
 - SchoolMod isn't affiliated with SEQTA Software, Mathspace or Education Perfect.
 
