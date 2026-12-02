@@ -1,0 +1,1341 @@
+/*
+ * SchoolMod skin: every SEQTA page restyled, not just recoloured.
+ *
+ * seqta.css re-points SEQTA's colour variables; look.css adds the glass panels
+ * and wallpaper. This file goes further and redesigns each page's own parts:
+ * Documents become cards, Messages a three-panel mail app, Assessments and
+ * Courses floating lists, Notices a card grid, Reports tiles, and so on.
+ *
+ * Applies only with data-sm-skin on <html> (set by seqta.js when SchoolMod is
+ * on, a SchoolMod theme is picked and "Restyle SEQTA's pages" is on).
+ *
+ * Selectors: SEQTA's newer pages are React with hashed CSS-module classes
+ * ("MessageList__subject___FtmdL"). The hash changes between SEQTA releases but
+ * the readable part doesn't, so those are matched with [class*="MessageList__subject"].
+ * Older pages use plain classes under #main; those rules include #main so they
+ * outrank SEQTA's own ID-based rules without !important.
+ *
+ * Layout rule kept from look.css: never move SEQTA's absolutely positioned
+ * frames (#menu, #content, #main). Spacing goes INSIDE them.
+ */
+
+html[data-sm-skin] {
+  --k-card: rgba(var(--sm-mantle), var(--sm-glass, 0.92));
+  --k-solid: rgb(var(--sm-mantle));
+  --k-raise: rgba(var(--sm-text), 0.045);
+  --k-hover: rgba(var(--sm-text), 0.08);
+  --k-line: rgba(var(--sm-text), 0.09);
+  --k-text: rgb(var(--sm-text));
+  --k-sub: rgb(var(--sm-sub));
+  --k-accent: var(--sm-accent, #89b4fa);
+  --k-accent-soft: color-mix(in srgb, var(--sm-accent, #89b4fa) 18%, transparent);
+  --k-on-accent: #11111b;
+  --k-r: var(--sm-radius, 16px);
+  --k-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 34px -22px rgba(0, 0, 0, 0.7);
+  --k-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===================================================================
+ * Shared controls: buttons, inputs, segmented pills, empty states
+ * =================================================================== */
+html[data-sm-skin] #content,
+html[data-sm-skin] #main {
+  font-family: var(--k-font);
+}
+
+/* SEQTA's classic buttons (toolbar, dashlets, file pickers) */
+html[data-sm-skin] #content .uiButton,
+html[data-sm-skin] #toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  min-height: 34px;
+  padding: 7px 14px;
+  border: 1px solid var(--k-line) !important;
+  border-radius: 999px !important;
+  background: var(--k-card) !important;
+  color: var(--k-text) !important;
+  font: 600 13px/1.2 var(--k-font);
+  text-transform: none;
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+html[data-sm-skin] #content .uiButton:hover,
+html[data-sm-skin] #toolbar button:hover {
+  border-color: color-mix(in srgb, var(--k-accent) 55%, transparent) !important;
+}
+html[data-sm-skin] #content .uiButton svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+/* Icon-only buttons (timetable zoom and arrows, message-of-the-day votes) */
+html[data-sm-skin] #content .uiButton:not(.labelled):has(> svg:only-child) {
+  justify-content: center;
+  width: 34px;
+  min-width: 34px;
+  padding: 0;
+}
+
+/* SEQTA's React buttons ("New message", Reply, the round expand buttons) */
+html[data-sm-skin] #main [class*='Button__Button___'] {
+  border: 1px solid var(--k-line);
+  border-radius: 999px;
+  background: var(--k-raise);
+  color: var(--k-text);
+  font-family: var(--k-font);
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+html[data-sm-skin] #main [class*='Button__Button___']:hover {
+  background: var(--k-hover);
+}
+html[data-sm-skin] #main [class*='Button__Button___'] svg {
+  fill: currentColor;
+}
+
+/* Toolbar under the page title */
+html[data-sm-skin] #toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px 8px 24px;
+  background: transparent !important;
+  border: 0;
+}
+html[data-sm-skin] #toolbar > span {
+  display: inline-flex;
+}
+
+/* Text inputs everywhere (search boxes, filters) */
+html[data-sm-skin] #content input.uiShortText,
+html[data-sm-skin] #content input[type='text'],
+html[data-sm-skin] #content input[type='search'],
+html[data-sm-skin] #main [class*='Input__Input___'] input,
+html[data-sm-skin] #content select.uiCombobox {
+  min-height: 34px;
+  padding: 7px 12px !important;
+  border: 1px solid var(--k-line) !important;
+  border-radius: 12px !important;
+  background: var(--k-raise) !important;
+  color: var(--k-text) !important;
+  font: 500 13px/1.2 var(--k-font);
+  box-shadow: none !important;
+  outline: none;
+}
+html[data-sm-skin] #content input.uiShortText:focus,
+html[data-sm-skin] #content input[type='text']:focus,
+html[data-sm-skin] #main [class*='Input__Input___'] input:focus {
+  border-color: var(--k-accent) !important;
+  box-shadow: 0 0 0 3px var(--k-accent-soft) !important;
+}
+html[data-sm-skin] #content input::placeholder {
+  color: var(--k-sub);
+  opacity: 0.8;
+}
+html[data-sm-skin] #main [class*='Input__Input___'] {
+  background: transparent;
+  border: 0;
+}
+
+/* Segmented "pillbox" switches (Noisy/Silent, Show done/Hide done) */
+html[data-sm-skin] #main .pillbox {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--k-line);
+  border-radius: 999px;
+  background: var(--k-raise);
+}
+html[data-sm-skin] #main .pillbox button {
+  padding: 6px 14px;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--k-sub) !important;
+  font: 600 12.5px/1.2 var(--k-font);
+  box-shadow: none !important;
+}
+html[data-sm-skin] #main .pillbox button.depressed {
+  background: var(--k-accent) !important;
+  color: var(--k-on-accent) !important;
+}
+
+/* "Select an assessment", "Select a message", empty lists */
+html[data-sm-skin] #main [class*='Empty__Empty___'] {
+  color: var(--k-sub);
+  background: transparent;
+}
+html[data-sm-skin] #main [class*='Empty__Empty___'] svg {
+  fill: currentColor;
+  opacity: 0.45;
+}
+html[data-sm-skin] #main [class*='Empty__title___'] {
+  color: var(--k-text);
+  font-weight: 700;
+}
+
+/* Breathing room inside the content frame, for every SEQTA page */
+html[data-sm-skin] #main > :is(.documents, .notices, .reports, .settings, .messages, .course, .assessmentsWrapper, .timetablepage, .portals) {
+  box-sizing: border-box;
+  padding: 4px 20px 20px;
+  background: transparent;
+}
+
+/* A panel: the building block most pages below are made of */
+html[data-sm-skin] :is(
+  #main [class*='Viewer__sidebar___'],
+  #main [class*='MessageList__MessageList___'],
+  #main [class*='ReadingPane__ReadingPane___'],
+  #main [class*='AssessmentList__AssessmentList___'],
+  #main [class*='SelectedAssessment__SelectedAssessment___'],
+  #main [class*='AssessmentsViewer__AssessmentsViewer___'] > [class*='Empty__Empty___'],
+  #main .course > .programmeNavigator,
+  #main .course > .content,
+  #main .timetablepage > .container,
+  #main .settings > div:not(:empty)
+) {
+  background: var(--k-card) !important;
+  border: 1px solid var(--k-line) !important;
+  border-radius: var(--k-r) !important;
+  box-shadow: var(--k-shadow);
+  backdrop-filter: blur(16px) saturate(1.15);
+  overflow: hidden;
+  color: var(--k-text);
+}
+
+/* ===================================================================
+ * Documents: a list of cards instead of a spreadsheet
+ * =================================================================== */
+html[data-sm-skin] #main .documents table.list {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  background: transparent;
+}
+html[data-sm-skin] #main .documents table.list thead th {
+  padding: 4px 16px;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--k-sub);
+  font: 700 11px/1 var(--k-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-sm-skin] #main .documents tr.document td {
+  height: auto;
+  padding: 10px 16px;
+  border: 0 !important;
+  background-color: var(--k-card);
+  color: var(--k-sub);
+  font: 500 13px/1.3 var(--k-font);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  transition: background-color 0.15s;
+}
+html[data-sm-skin] #main .documents tr.document:hover td:not(.colourBar) {
+  background-color: rgba(var(--sm-mantle), 1);
+}
+html[data-sm-skin] #main .documents tr.document td:last-child {
+  border-radius: 0 14px 14px 0;
+}
+/* The category keeps its colour, softened into a tag at the start of the card. */
+html[data-sm-skin] #main .documents tr.document td.colourBar {
+  width: 108px;
+  max-width: 108px;
+  border-radius: 14px 0 0 14px;
+  background-image: linear-gradient(rgba(var(--sm-mantle), 0.45), rgba(var(--sm-mantle), 0.45));
+  color: #fff;
+  font: 750 12px/1.2 var(--k-font);
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+html[data-sm-skin] #main .documents a.uiFile {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--k-text) !important;
+  font: 650 14px/1.3 var(--k-font);
+  text-decoration: none;
+}
+/* SEQTA draws each file as a 44px pill with a 40px-tall name: flatten both. */
+html[data-sm-skin] #main .documents a.uiFile {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+html[data-sm-skin] #main .documents a.uiFile .name {
+  height: auto !important;
+  padding: 0 !important;
+  line-height: 1.35 !important;
+}
+html[data-sm-skin] #main .documents a.uiFile:hover .name {
+  color: var(--k-accent);
+}
+html[data-sm-skin] #main .documents a.uiFile svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+html[data-sm-skin] #main .documents a.uiFile svg,
+html[data-sm-skin] #main .documents a.uiFile svg * {
+  fill: var(--k-accent) !important;
+}
+html[data-sm-skin] #main .documents a.uiFile .thumbnail {
+  display: none;
+}
+
+/* ===================================================================
+ * Notices: a card grid with each notice's colour as its accent
+ * =================================================================== */
+html[data-sm-skin] #main .notices.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+html[data-sm-skin] #main .notices .notice {
+  position: relative;
+  box-sizing: border-box;
+  width: auto;
+  margin: 0;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r);
+  background: var(--k-card);
+  box-shadow: var(--k-shadow);
+  backdrop-filter: blur(16px) saturate(1.15);
+  color: var(--k-text);
+  overflow: hidden;
+}
+html[data-sm-skin] #main .notices .notice::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--colour, var(--k-accent));
+}
+html[data-sm-skin] #main .notices .notice h2 {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--k-text);
+  font: 750 17px/1.3 var(--k-font);
+  letter-spacing: -0.01em;
+}
+html[data-sm-skin] #main .notices .notice .label {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--colour, var(--k-accent)) 24%, transparent);
+  color: var(--k-text);
+  font: 700 11.5px/1.3 var(--k-font);
+}
+html[data-sm-skin] #main .notices .notice .staff {
+  display: block;
+  width: auto;
+  margin: 8px 0 0;
+  padding: 0;
+  text-transform: none;
+  color: var(--k-sub);
+  font: 500 12.5px/1.3 var(--k-font);
+}
+html[data-sm-skin] #main .notices .notice .contents {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--k-line);
+  background: transparent;
+}
+
+/* ===================================================================
+ * Reports: tiles
+ * =================================================================== */
+html[data-sm-skin] #main .reports {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+html[data-sm-skin] #main .reports .item {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+html[data-sm-skin] #main .reports a.report {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 10px;
+  width: auto;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r);
+  background: var(--k-card);
+  box-shadow: var(--k-shadow);
+  backdrop-filter: blur(16px);
+  color: var(--k-text);
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s;
+}
+html[data-sm-skin] #main .reports a.report:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--k-accent) 55%, transparent);
+}
+/* SEQTA draws the year and term as big half-pill shapes with fixed padding. */
+html[data-sm-skin] #main .reports a.report > div {
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none;
+  border-radius: 0;
+  background: none !important;
+  color: inherit;
+  line-height: 1.3;
+  text-align: left;
+  text-transform: none !important;
+}
+html[data-sm-skin] #main .reports a.report > :is(.year, .term) {
+  display: inline-block;
+  height: auto !important;
+  min-height: 0 !important;
+  width: auto !important;
+}
+html[data-sm-skin] #main .reports a.report > .year {
+  justify-self: start;
+  padding: 4px 10px !important;
+  border-radius: 999px;
+  background: var(--k-accent) !important;
+  color: var(--k-on-accent);
+  font: 800 11.5px/1.2 var(--k-font);
+}
+html[data-sm-skin] #main .reports a.report > .term {
+  justify-self: start;
+  padding: 4px 10px !important;
+  border-radius: 999px;
+  background: var(--k-raise) !important;
+  color: var(--k-sub);
+  font: 700 11.5px/1.2 var(--k-font);
+}
+html[data-sm-skin] #main .reports a.report > .type {
+  grid-column: 1 / -1;
+  margin-top: 8px !important;
+  font: 750 19px/1.25 var(--k-font);
+  letter-spacing: -0.01em;
+}
+html[data-sm-skin] #main .reports a.report > .date {
+  grid-column: 1 / -1;
+  color: var(--k-sub);
+  font: 500 13px/1.3 var(--k-font);
+}
+html[data-sm-skin] #main .reports a.report::after {
+  content: 'Open PDF';
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 10px;
+  color: var(--k-accent);
+  font: 700 12.5px/1 var(--k-font);
+}
+
+/* ===================================================================
+ * Direqt Messages: three floating panels, like a mail app
+ * =================================================================== */
+html[data-sm-skin] #main .messages > div,
+html[data-sm-skin] #main [class*='Viewer__Viewer___'],
+html[data-sm-skin] #main [class*='Viewer__organisation___'] {
+  gap: 12px;
+  background: transparent !important;
+}
+html[data-sm-skin] #main [class*='Viewer__sidebar___'] > header {
+  padding: 12px;
+  background: transparent;
+  border: 0;
+}
+html[data-sm-skin] #main [class*='Viewer__newMessage___'] {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 0 !important;
+  background: var(--k-accent) !important;
+  color: var(--k-on-accent) !important;
+  font-weight: 700;
+}
+html[data-sm-skin] #main [class*='LabelList__LabelList___'] {
+  padding: 0 8px 8px;
+}
+html[data-sm-skin] #main [class*='LabelList__LabelList___'] > li {
+  margin: 2px 0;
+  border-radius: 10px;
+  background: transparent !important;
+  color: var(--k-sub) !important;
+  font: 600 13.5px/1.3 var(--k-font);
+  transition: background-color 0.15s;
+}
+html[data-sm-skin] #main [class*='LabelList__LabelList___'] > li:hover {
+  background: var(--k-raise) !important;
+  color: var(--k-text) !important;
+}
+html[data-sm-skin] #main [class*='LabelList__LabelList___'] > li[class*='LabelList__selected___'] {
+  background: var(--k-accent-soft) !important;
+  color: var(--k-accent) !important;
+}
+html[data-sm-skin] #main [class*='LabelList__LabelList___'] > li * {
+  color: inherit !important;
+  background: transparent !important;
+}
+html[data-sm-skin] #main [class*='MessageList__MessageList___'] > header {
+  padding: 10px;
+  background: transparent;
+  border-bottom: 1px solid var(--k-line);
+}
+html[data-sm-skin] #main [class*='MessageList__MessageList___'] ol > li {
+  margin: 4px 8px;
+  padding: 10px 12px;
+  border: 0 !important;
+  border-radius: 12px;
+  background: transparent !important;
+  color: var(--k-text);
+  transition: background-color 0.15s;
+}
+html[data-sm-skin] #main [class*='MessageList__MessageList___'] ol > li:hover {
+  background: var(--k-raise) !important;
+}
+html[data-sm-skin] #main [class*='MessageList__MessageList___'] ol > li[class*='MessageList__selected___'] {
+  background: var(--k-accent-soft) !important;
+  box-shadow: inset 3px 0 0 var(--k-accent);
+}
+html[data-sm-skin] #main [class*='MessageList__subject___'] {
+  color: var(--k-text) !important;
+  font: 700 14px/1.3 var(--k-font);
+}
+/* Unread: SEQTA marks READ items, so anything without that class is new. */
+html[data-sm-skin] #main [class*='MessageList__MessageList___'] ol > li:not([class*='MessageList__read___']) [class*='MessageList__subject___'] {
+  color: var(--k-accent) !important;
+}
+html[data-sm-skin] #main [class*='MessageList__MessageList___'] ol > li:not([class*='MessageList__read___']) [class*='MessageList__subject___']::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 7px 2px 0;
+  border-radius: 50%;
+  background: var(--k-accent);
+}
+html[data-sm-skin] #main [class*='MessageList__MessageList___'] ol > li [class*='Avatar__Avatar___'] {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+}
+html[data-sm-skin] #main :is([class*='MessageList__sender___'], [class*='MessageList__recipients___']) {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  color: var(--k-sub);
+  font: 500 12px/1.35 var(--k-font);
+}
+html[data-sm-skin] #main [class*='MessageList__label___'] {
+  color: var(--k-sub) !important;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+html[data-sm-skin] #main [class*='MessageList__value___'] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--k-text) !important;
+  text-transform: none !important;
+  font-weight: 550;
+}
+html[data-sm-skin] #main [class*='MessageList__date___'] {
+  color: var(--k-sub) !important;
+  font: 600 11.5px/1.3 var(--k-font);
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+/* Sender avatars: SEQTA's bright cyan circle, in the theme's accent instead */
+html[data-sm-skin] #main [class*='Avatar__Avatar___'] {
+  background: var(--k-accent-soft) !important;
+  color: var(--k-accent) !important;
+  border: 0 !important;
+}
+html[data-sm-skin] #main [class*='Avatar__Avatar___'] svg {
+  fill: currentColor !important;
+}
+html[data-sm-skin] #main [class*='MessageList__MessageList___'] > :last-child:not(ol) {
+  border-top: 1px solid var(--k-line);
+  background: transparent;
+}
+/* Reading pane */
+html[data-sm-skin] #main [class*='Message__Message___'] > header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--k-line);
+  background: transparent;
+}
+html[data-sm-skin] #main [class*='Message__subject___'] {
+  color: var(--k-text);
+  font: 750 21px/1.3 var(--k-font);
+  letter-spacing: -0.015em;
+}
+html[data-sm-skin] #main :is([class*='Message__sender___'], [class*='Message__date___']) {
+  color: var(--k-sub);
+  font: 500 13px/1.4 var(--k-font);
+}
+html[data-sm-skin] #main [class*='Message__recipients___'] {
+  padding: 8px 20px;
+  background: transparent;
+  border-bottom: 1px solid var(--k-line);
+}
+html[data-sm-skin] #main [class*='Message__recipients___'] > li {
+  border-radius: 999px;
+  background: var(--k-raise);
+  color: var(--k-text);
+}
+html[data-sm-skin] #main [class*='Message__Message___'] .uiFrameWrapper {
+  padding: 8px 20px 20px;
+}
+
+/* ===================================================================
+ * Assessments: subject groups and a detail panel
+ * =================================================================== */
+html[data-sm-skin] #main [class*='AssessmentsViewer__AssessmentsViewer___'] {
+  gap: 12px;
+  background: transparent !important;
+}
+html[data-sm-skin] #main [class*='AssessmentList__searchFilter___'] {
+  padding: 10px;
+  gap: 8px;
+  background: transparent;
+  border-bottom: 1px solid var(--k-line);
+}
+html[data-sm-skin] #main [class*='AssessmentList__items___'] {
+  padding: 4px 0 10px;
+  background: transparent;
+}
+html[data-sm-skin] #main [class*='Collapsible__Collapsible___'] {
+  margin: 0;
+  border: 0 !important;
+  background: transparent !important;
+}
+html[data-sm-skin] #main [class*='Collapsible__header___'] {
+  padding: 10px 14px 4px;
+  border: 0 !important;
+  background: transparent !important;
+}
+html[data-sm-skin] #main [class*='Collapsible__label___'] {
+  color: var(--k-text) !important;
+  font: 750 12px/1.3 var(--k-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html[data-sm-skin] #main [class*='Collapsible__label___'] [class*='Label__innerText___']::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 8px 1px 0;
+  border-radius: 3px;
+  background: var(--collapsible-accent, var(--k-accent));
+}
+html[data-sm-skin] #main [class*='Collapsible__content___'] {
+  background: transparent !important;
+}
+html[data-sm-skin] #main [class*='AssessmentItem__AssessmentItem___'] {
+  margin: 3px 8px;
+  border: 0 !important;
+  border-radius: 12px;
+  background: transparent !important;
+  box-shadow: inset 3px 0 0 var(--collapsible-accent, var(--k-accent));
+  color: var(--k-text);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+html[data-sm-skin] #main [class*='AssessmentItem__AssessmentItem___']:hover {
+  background: var(--k-raise) !important;
+}
+html[data-sm-skin] #main [class*='AssessmentItem__AssessmentItem___'][class*='AssessmentItem__selected___'] {
+  background: color-mix(in srgb, var(--collapsible-accent, var(--k-accent)) 20%, transparent) !important;
+}
+html[data-sm-skin] #main [class*='AssessmentItem__title___'] {
+  color: var(--k-text) !important;
+  font: 650 13.5px/1.35 var(--k-font);
+}
+html[data-sm-skin] #main [class*='AssessmentItem__due___'] {
+  color: var(--k-sub) !important;
+  font: 600 12px/1.3 var(--k-font);
+}
+html[data-sm-skin] #main [class*='AssessmentItem__due___'] * {
+  color: inherit !important;
+}
+html[data-sm-skin] #main [class*='SelectedAssessment__meta___'] {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--k-line);
+  background: linear-gradient(135deg, rgba(var(--container-accent-parts, 137, 180, 250), 0.22), transparent 70%) !important;
+}
+html[data-sm-skin] #main [class*='SelectedAssessment__title___'] {
+  color: var(--k-text) !important;
+  font: 780 24px/1.25 var(--k-font);
+  letter-spacing: -0.02em;
+}
+html[data-sm-skin] #main [class*='SelectedAssessment__due___'] {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--k-raise);
+  color: var(--k-text) !important;
+  font: 650 12.5px/1.3 var(--k-font);
+}
+/* Details / Submissions tabs as a segmented pill */
+html[data-sm-skin] #main [class*='TabSet__tabs___'] {
+  display: inline-flex;
+  gap: 2px;
+  margin: 14px 22px 4px;
+  padding: 3px;
+  border: 1px solid var(--k-line);
+  border-radius: 999px;
+  background: var(--k-raise) !important;
+}
+html[data-sm-skin] #main [class*='TabSet__tabs___'] > li {
+  padding: 6px 16px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: transparent !important;
+  color: var(--k-sub) !important;
+  font: 650 13px/1.2 var(--k-font);
+  cursor: pointer;
+}
+html[data-sm-skin] #main [class*='TabSet__tabs___'] > li[class*='TabSet__selected___'] {
+  background: var(--k-accent) !important;
+  color: var(--k-on-accent) !important;
+}
+html[data-sm-skin] #main [class*='TabSet__tabContainer___'] {
+  background: transparent !important;
+  border: 0 !important;
+}
+html[data-sm-skin] #main [class*='AssessmentDetails__AssessmentDetails___'] h2,
+html[data-sm-skin] #main [class*='Submissions__Submissions___'] h1 {
+  color: var(--k-text);
+  font: 750 15px/1.3 var(--k-font);
+}
+/* Marking rubric: each criterion a rounded row of cells */
+html[data-sm-skin] #main [class*='AssessableCriterion__header___'] h3 {
+  color: var(--k-sub);
+  font: 750 12px/1.3 var(--k-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html[data-sm-skin] #main [class*='Rubric__line___'] {
+  gap: 6px;
+  margin-bottom: 8px;
+  border: 0 !important;
+}
+html[data-sm-skin] #main [class*='Rubric__line___'] > li {
+  border: 1px solid var(--k-line) !important;
+  border-radius: 12px;
+  background: var(--k-raise) !important;
+  color: var(--k-text) !important;
+}
+html[data-sm-skin] #main [class*='Rubric__meta___'] {
+  background: transparent !important;
+}
+html[data-sm-skin] #main [class*='Rubric__label___'] {
+  color: var(--k-text);
+  font-weight: 700;
+}
+html[data-sm-skin] #main :is([class*='Rubric__weight___'], [class*='Rubric__description___']) {
+  color: var(--k-sub);
+}
+html[data-sm-skin] #main [class*='Rubric__line___'] > li:is([class*='Rubric__selected___'], [class*='Rubric__achieved___'], [class*='Rubric__awarded___']) {
+  border-color: var(--k-accent) !important;
+  background: var(--k-accent-soft) !important;
+}
+html[data-sm-skin] #main [class*='Rubric__line___'] > li:is([class*='Rubric__selected___'], [class*='Rubric__achieved___'], [class*='Rubric__awarded___']) * {
+  color: var(--k-text) !important;
+}
+
+/* ===================================================================
+ * Courses: lesson list and the lesson itself
+ * =================================================================== */
+html[data-sm-skin] #main .course {
+  background: transparent !important;
+}
+html[data-sm-skin] #main .course .programmeNavigator ul.navigator {
+  padding: 6px 8px 12px;
+  background: transparent !important;
+}
+html[data-sm-skin] #main .course .programmeNavigator .bar {
+  background: transparent !important;
+  border: 0;
+}
+html[data-sm-skin] #main .course .programmeNavigator input.search {
+  width: calc(100% - 4px);
+  margin: 4px 2px 8px;
+}
+html[data-sm-skin] #main .course .programmeNavigator li.cover {
+  margin: 2px 0 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--k-raise) !important;
+  color: var(--k-text) !important;
+  font: 650 13.5px/1.3 var(--k-font);
+}
+html[data-sm-skin] #main .course .programmeNavigator li.week {
+  margin: 0 0 6px;
+  border: 0;
+  background: transparent !important;
+}
+/* Week header: "38  T4  W8" as a number badge and two chips */
+html[data-sm-skin] #main .course .programmeNavigator li.week > .meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 4px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent !important;
+  color: var(--k-sub) !important;
+  font: 750 11.5px/1 var(--k-font);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+html[data-sm-skin] #main .course .programmeNavigator li.week > .meta > div {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--k-raise);
+  color: var(--k-sub);
+}
+html[data-sm-skin] #main .course .programmeNavigator li.week > .meta > .number {
+  background: var(--k-accent-soft);
+  color: var(--k-accent);
+}
+html[data-sm-skin] #main .course .programmeNavigator ul.lessons {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+}
+html[data-sm-skin] #main .course .programmeNavigator li.lesson {
+  margin: 2px 0;
+  padding: 8px 12px;
+  border: 0 !important;
+  border-radius: 12px;
+  background: transparent !important;
+  color: var(--k-text) !important;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+html[data-sm-skin] #main .course .programmeNavigator li.lesson:hover {
+  background: var(--k-raise) !important;
+}
+html[data-sm-skin] #main .course .programmeNavigator li.lesson.selected,
+html[data-sm-skin] #main .course .programmeNavigator li.cover.selected {
+  background: var(--k-accent-soft) !important;
+  box-shadow: inset 3px 0 0 var(--k-accent);
+}
+html[data-sm-skin] #main .course .programmeNavigator li.lesson .sequence {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  color: var(--k-sub);
+  font: 700 11.5px/1 var(--k-font);
+}
+html[data-sm-skin] #main .course .programmeNavigator li.lesson .sequence .number {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--k-raise);
+  color: var(--k-sub);
+}
+html[data-sm-skin] #main .course .programmeNavigator li.lesson .topic {
+  color: var(--k-text) !important;
+  font: 600 13.5px/1.3 var(--k-font);
+}
+html[data-sm-skin] #main .course .programmeNavigator svg.resource {
+  fill: var(--k-accent);
+}
+html[data-sm-skin] #main .course > .content .header h1 {
+  font-family: var(--k-font);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* ===================================================================
+ * Timetable (the page and the dashboard card)
+ * =================================================================== */
+html[data-sm-skin] #main .timetablepage > .note {
+  margin: 0 0 8px;
+  color: var(--k-sub);
+  font: 500 12.5px/1.3 var(--k-font);
+  background: transparent;
+}
+html[data-sm-skin] .dailycal,
+html[data-sm-skin] .dailycal .header,
+html[data-sm-skin] .dailycal .times,
+html[data-sm-skin] .dailycal .content,
+html[data-sm-skin] .dailycal table.days,
+html[data-sm-skin] .dailycal table.days td {
+  background-color: transparent !important;
+  border-color: var(--k-line) !important;
+}
+html[data-sm-skin] .dailycal .header .title {
+  color: var(--k-text) !important;
+  font: 750 13px/1.3 var(--k-font);
+  letter-spacing: 0.01em;
+}
+html[data-sm-skin] .dailycal .times .time {
+  color: var(--k-sub) !important;
+  font: 600 11px/1 var(--k-font);
+  font-variant-numeric: tabular-nums;
+}
+html[data-sm-skin] .dailycal .times .now {
+  background: var(--k-accent) !important;
+  height: 2px;
+  box-shadow: 0 0 10px var(--k-accent);
+}
+html[data-sm-skin] .dailycal .entry {
+  box-sizing: border-box;
+  padding: 6px 9px;
+  border: 0 !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 18px -12px rgba(0, 0, 0, 0.7);
+  font-family: var(--k-font);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+html[data-sm-skin] .dailycal .entry:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 12px 22px -12px rgba(0, 0, 0, 0.8);
+}
+html[data-sm-skin] .dailycal .entry .title {
+  font-weight: 750;
+  font-size: 12.5px;
+}
+html[data-sm-skin] .dailycal .entry :is(.times, .room, .teacher) {
+  font-size: 11.5px;
+  font-weight: 550;
+  opacity: 0.85;
+}
+html[data-sm-skin] .dailycal button.uiButton {
+  min-height: 30px;
+  padding: 5px 10px;
+}
+
+/* ===================================================================
+ * Settings page: each section a card
+ * =================================================================== */
+html[data-sm-skin] #main .settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+html[data-sm-skin] #main .settings > div:not(:empty) {
+  margin: 0;
+  padding: 18px 22px;
+}
+html[data-sm-skin] #main .settings > div:empty {
+  display: none;
+}
+html[data-sm-skin] #main .settings h2 {
+  margin: 0 0 12px;
+  border: 0;
+  background: none;
+  color: var(--k-sub);
+  font: 750 12px/1.3 var(--k-font);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+html[data-sm-skin] #main .settings h2.preSpaced {
+  margin-top: 22px;
+}
+html[data-sm-skin] #main .settings label,
+html[data-sm-skin] #main .settings .label {
+  color: var(--k-text);
+}
+html[data-sm-skin] #main .settings .apps > a:not(:has(img)) {
+  display: inline-block;
+  margin: 10px 0 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--k-accent);
+  color: var(--k-on-accent) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+html[data-sm-skin] #main [class*='ThemeCard__ThemeCard___'] {
+  border-radius: 12px;
+  overflow: hidden;
+}
+html[data-sm-skin] #main [class*='ThemeCard__selected___'] {
+  outline: 2px solid var(--k-accent);
+  outline-offset: 2px;
+}
+
+/* ===================================================================
+ * Dashboard extras (the cards themselves are in look.css)
+ * =================================================================== */
+html[data-sm-skin] #main .dashlet > .header {
+  padding: 12px 16px 8px;
+  background: transparent !important;
+}
+html[data-sm-skin] #main .dashlet > .header > .title {
+  font: 750 12px/1.3 var(--k-font);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+html[data-sm-skin] #main .dashlet-motd .message {
+  color: var(--k-text);
+  font: 600 15px/1.45 var(--k-font);
+}
+html[data-sm-skin] #main .dashlet-pastoral .note,
+html[data-sm-skin] #main .dashlet .note {
+  color: var(--k-sub);
+}
+
+/* Notices, messages and portal pages are iframes; SEQTA gives them a white
+   box. brand.js styles their insides to match. */
+html[data-sm-skin] #main :is(.notices, .messages) :is(.iframeWrapper, .uiFrameWrapper),
+html[data-sm-skin] #main iframe.userHTML {
+  background: transparent !important;
+}
+
+/* ===================================================================
+ * Portals and other embedded pages
+ * =================================================================== */
+/* Welcome and Portal pages are the school's own designs: kept as they are,
+   framed as a rounded card so they sit in the layout. */
+html[data-sm-skin] #main > .welcome {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 4px 20px 20px;
+}
+html[data-sm-skin] #main :is(.portals, .welcome) .iframeWrapper {
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: var(--k-r);
+  overflow: hidden;
+  box-shadow: var(--k-shadow);
+}
+
+/* ===================================================================
+ * SchoolMod's notification bell (replaces SEQTA's; see notify.js)
+ * =================================================================== */
+html[data-sm-notify] .connectedNotificationsWrapper {
+  display: none !important;
+}
+.sm-notif-btn {
+  position: fixed;
+  top: 12px;
+  right: 18px;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(var(--sm-text, 30, 30, 46), 0.12);
+  border-radius: 14px;
+  background: rgba(var(--sm-mantle, 255, 255, 255), 0.78);
+  color: rgb(var(--sm-text, 30, 30, 46));
+  box-shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px) saturate(1.2);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.sm-notif-btn:hover,
+.sm-notif-btn[aria-expanded='true'] {
+  border-color: var(--sm-accent, #1e66f5);
+}
+.sm-notif-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.sm-notif-btn.has-new svg {
+  animation: sm-ring 1.2s ease-in-out 1;
+  transform-origin: 50% 10%;
+}
+@keyframes sm-ring {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-12deg); }
+  45% { transform: rotate(8deg); }
+  60% { transform: rotate(-5deg); }
+}
+.sm-notif-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--sm-accent, #1e66f5);
+  color: #11111b;
+  font: 800 11px/19px system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 0 0 2px rgb(var(--sm-mantle, 255, 255, 255));
+}
+.sm-notif-count[hidden] {
+  display: none;
+}
+.sm-notif-panel {
+  --n-text: rgb(var(--sm-text, 30, 30, 46));
+  --n-sub: rgb(var(--sm-sub, 108, 111, 133));
+  --n-line: rgba(var(--sm-text, 30, 30, 46), 0.09);
+  --n-accent: var(--sm-accent, #1e66f5);
+  position: fixed;
+  top: 60px;
+  right: 18px;
+  z-index: 2147483001;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 36px));
+  max-height: min(560px, calc(100vh - 170px));
+  box-sizing: border-box;
+  border: 1px solid var(--n-line);
+  border-radius: 20px;
+  background: rgba(var(--sm-mantle, 255, 255, 255), 0.9);
+  color: var(--n-text);
+  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(24px) saturate(1.3);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  animation: sm-notif-in 0.16s ease-out;
+}
+.sm-notif-panel[hidden] {
+  display: none;
+}
+@keyframes sm-notif-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+.sm-notif-panel * {
+  box-sizing: border-box;
+}
+.sm-notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 10px 18px;
+  border-bottom: 1px solid var(--n-line);
+}
+.sm-notif-head h2 {
+  margin: 0;
+  font: 750 15px/1.2 inherit;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  color: var(--n-text);
+}
+.sm-notif-head small {
+  margin-left: 6px;
+  color: var(--n-sub);
+  font-weight: 600;
+}
+.sm-notif-tools {
+  display: flex;
+  gap: 4px;
+}
+.sm-notif-tools button,
+.sm-notif-foot button {
+  padding: 6px 10px;
+  border: 1px solid var(--n-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--n-sub);
+  font: 600 12px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.sm-notif-tools button:hover,
+.sm-notif-foot button:hover {
+  color: var(--n-text);
+  border-color: var(--n-accent);
+}
+.sm-notif-list {
+  flex: 1;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow: auto;
+}
+.sm-notif-group {
+  padding: 10px 12px 4px;
+  color: var(--n-sub);
+  font: 750 11px/1 inherit;
+  font-family: inherit;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.sm-notif-item {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: start;
+  gap: 10px;
+  padding: 10px 10px 10px 8px;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.sm-notif-item:hover {
+  background: rgba(var(--sm-text, 30, 30, 46), 0.06);
+}
+.sm-notif-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--n-accent) 18%, transparent);
+  color: var(--n-accent);
+}
+.sm-notif-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.sm-notif-body {
+  min-width: 0;
+}
+.sm-notif-title {
+  display: block;
+  overflow: hidden;
+  color: var(--n-text);
+  font: 650 13.5px/1.3 inherit;
+  font-family: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sm-notif-sub {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--n-sub);
+  font: 500 12px/1.3 inherit;
+  font-family: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sm-notif-time {
+  color: var(--n-sub);
+  font: 600 11px/1.3 inherit;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.sm-notif-x {
+  display: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--n-sub);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sm-notif-item:hover .sm-notif-x {
+  display: block;
+}
+.sm-notif-item:hover .sm-notif-time {
+  display: none;
+}
+.sm-notif-x:hover {
+  background: rgba(var(--sm-text, 30, 30, 46), 0.1);
+  color: var(--n-text);
+}
+.sm-notif-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 34px 20px 38px;
+  color: var(--n-sub);
+  font-size: 13px;
+  text-align: center;
+}
+.sm-notif-empty b {
+  color: var(--n-text);
+  font-size: 14.5px;
+}
+.sm-notif-empty svg {
+  width: 34px;
+  height: 34px;
+  color: var(--n-accent);
+  opacity: 0.8;
+}
+.sm-notif-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--n-line);
+}
+/* The countdown pill moves left to make room for the bigger bell. */
+html[data-sm-notify] .sm-bell {
+  right: 70px;
+}
+
+/* ===================================================================
+ * SchoolMod branding: the logo in SEQTA's sidebar and header (see brand.js)
+ * =================================================================== */
+html[data-sm-brand] #menu ul.logo-link::before {
+  background-image: var(--sm-logo-img) !important;
+  background-size: 34px 34px !important;
+  background-position: 22px center !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+}
+html[data-sm-brand] #menu ul.logo-link::after {
+  content: 'SchoolMod';
+  position: absolute;
+  top: 0;
+  left: 66px;
+  height: var(--sm-logo-h, 72px);
+  display: flex;
+  align-items: center;
+  color: rgb(var(--sm-text, 30, 30, 46));
+  font: 800 21px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+/* Dock layout has no sidebar, so the mark sits beside the page title. */
+html[data-sm-brand][data-sm-nav='dock'] h1#title {
+  padding-left: 66px !important;
+  background-image: var(--sm-logo-img) !important;
+  background-size: 28px 28px !important;
+  background-position: 26px center !important;
+  background-repeat: no-repeat !important;
+}

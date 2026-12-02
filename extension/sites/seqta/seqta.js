@@ -35,6 +35,7 @@
     html.toggleAttribute('data-sm-rounded', on && s.roundedCards);
     html.toggleAttribute('data-sm-hide-sentence', on && s.hideSentenceGenerator);
     html.toggleAttribute('data-sm-hide-motd', on && s.hideMessageOfTheDay);
+    html.toggleAttribute('data-sm-skin', on && s.skin && s.theme !== 'native');
     html.style.setProperty('--sm-accent', s.accent || '#89b4fa');
     hideMenuItems(on ? s.hiddenMenu : []);
     if (on && s.wallpaper === 'image') loadWallpaperImage();
@@ -44,6 +45,8 @@
     SM.pages.apply(s); // Home and Games
     SM.home.apply(s); // "open Home first"
     SM.dock.apply(s); // bottom navigation (or none, for the sidebar layout)
+    SM.notify.apply(s); // SchoolMod's notification bell
+    SM.brand.apply(s); // tab icon/title, logo, themed notice and message text
     try { localStorage.setItem(CACHE, JSON.stringify(s)); } catch { /* storage blocked: fine */ }
   }
 

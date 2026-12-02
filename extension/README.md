@@ -26,6 +26,9 @@ sites/seqta/
   games.js           the arcade (#?page=/schoolmod-games)
   settings-page.js   every setting inside SEQTA (#?page=/schoolmod-settings), in a shadow root using shared/ui.css
   dock.js            bottom navigation, built from SEQTA's own menu
+  notify.js          SchoolMod's notification bell (reads SEQTA's heartbeat; dismiss/clear go through SEQTA's own bell)
+  brand.js           tab icon and title, sidebar logo, theme colours inside notice/message iframes
+  skin.css           every SEQTA page restyled (data-sm-skin); React classes matched as [class*='Name__part___']
   search.js          Ctrl+K quick search
   seqta.js           applies settings to the page; the countdown pill
   seqta.css          themes (SEQTA's colour variables)   look.css   glass look, backgrounds

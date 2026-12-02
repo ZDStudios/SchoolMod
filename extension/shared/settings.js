@@ -129,6 +129,9 @@
       { name: 'Teams', url: 'https://teams.microsoft.com/' },
     ],
     search: true, // Ctrl+K / "/" quick search
+    skin: true, // restyle SEQTA's own pages (Documents, Messages, Courses...), not just recolour them
+    notifications: true, // SchoolMod's notification bell instead of SEQTA's
+    brand: true, // SchoolMod logo and name in the browser tab and sidebar
     nav: 'dock', // dock: navigation in a bar along the bottom | side: SEQTA's sidebar
     dock: null, // keys shown in the dock, in order; null = chosen automatically (SM.dockOrder)
     dockLabels: {}, // key -> your own name for it

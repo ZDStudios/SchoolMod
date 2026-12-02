@@ -133,7 +133,20 @@ html[data-sm-theme]:not([data-sm-theme='latte']) #menu ul.logo-link::before {
 /* Fly-out submenus (Assessments, Courses, Portal) */
 html[data-sm-theme] #menu div.sub {
   background-color: rgb(var(--sm-crust)) !important;
-  color: rgb(var(--sm-text));
+  color: rgb(var(--sm-text)) !important; /* SEQTA sets black inline */
+}
+/* The flyout's "< Courses" back bar is a hardcoded light grey. */
+html[data-sm-theme] #menu div.sub > .nav {
+  background-color: rgba(var(--sm-text), 0.05) !important;
+  color: rgb(var(--sm-sub)) !important;
+  border-bottom: 1px solid rgba(var(--sm-text), 0.08);
+}
+html[data-sm-theme] #menu div.sub > .nav .backLabel {
+  color: rgb(var(--sm-sub)) !important;
+}
+html[data-sm-theme] #menu div.sub > .nav svg {
+  fill: var(--sm-accent);
+  color: var(--sm-accent);
 }
 
 /* Task list + Notes dashlets: their list and editor areas hardcode white. */

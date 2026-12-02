@@ -55,6 +55,9 @@ SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves
 ### SEQTA Learn
 
 - **Dock navigation:** SEQTA's menu moves to a bar along the bottom of the screen, so pages get the full width. The dock is built from **your school's own menu**, so a school without Direqt Messages never sees it and extra pages your school adds show up by themselves. Drag items to reorder them, rename them, switch them off (they move under **More**) or add your own links. Pages with sub-pages (Assessments, Courses) open a list of your subjects in their colours. Prefer the old way? Switch back to the sidebar.
+- **Every SEQTA page redesigned**, not just recoloured: Direqt Messages as three floating panels like a mail app, Assessments with subject groups and a tidy marking rubric, Courses with a lesson list of chips and cards, Documents as cards, Notices as a card grid (teacher-written text follows your theme), Reports as tiles, plus the Timetable, Dashboard and Settings pages. Turn it off to keep SEQTA's own layout with SchoolMod's colours.
+- **SchoolMod notifications:** a new bell and panel in place of SEQTA's, grouped by day, with dismiss and clear all.
+- **SchoolMod logo** in the browser tab, the sidebar and next to the page title.
 - **Settings inside SEQTA:** the **SchoolMod** button in the dock opens every setting right there in SEQTA. Pick a theme and SEQTA changes behind it as you click.
 - **Profile picture:** show your initials, your SEQTA photo, or a picture of your own in the dock. Your picture stays on your computer.
 - **SchoolMod Home**, with six widgets you can hide and reorder right on the page ("Customise"):
