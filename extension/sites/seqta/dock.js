@@ -161,7 +161,7 @@
   }
 
   /**
-   * Your student IDs, as SEQTA shows them under your name ("33855 // 36951990").
+   * Your student IDs, as SEQTA shows them under your name ("12345 // 67890123").
    * SEQTA's sidebar (where they normally are) is hidden in the dock layout.
    */
   function readIds() {
