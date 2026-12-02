@@ -26,11 +26,11 @@ SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves
 
 <table>
 <tr>
-<td width="50%"><img src="brand/screenshots/seqta-games.png" alt="The SchoolMod arcade inside SEQTA, with six games"></td>
+<td width="50%"><img src="brand/screenshots/seqta-games.png" alt="The SchoolMod arcade inside SEQTA"></td>
 <td width="50%"><img src="brand/screenshots/seqta-timetable.png" alt="SEQTA timetable with the SchoolMod dock and class countdown"></td>
 </tr>
 <tr>
-<td align="center"><sub>Games: six quick games, high scores saved</sub></td>
+<td align="center"><sub>Games: 14 quick games, high scores saved</sub></td>
 <td align="center"><sub>Your timetable, full width, with the dock below</sub></td>
 </tr>
 </table>
@@ -67,7 +67,7 @@ SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves
   - **Due soon:** upcoming assessments across all your subjects
   - **Grade average:** an overall ring plus a bar for every subject
   - **Notices** for today, and your own **shortcuts**
-- **Games:** an arcade with six quick games (Snake, Merge, Bricks, Rally, Mines and Glide). High scores stay on your device, and everything stops the moment you leave the page.
+- **Games:** an arcade with 14 quick games: Snake, Merge, Bricks, Rally, Mines, Glide, Stack, Pairs, Echo, Dodge, Climb, Switch, Type Rain and Sprint. High scores stay on your device, and everything stops the moment you leave the page.
 - **Class countdown:** a pill in the header (`Science · ends 11:50 am  12:34`), worked out from **your own timetable**, with each lesson's period and start and end times on Home. Breaks like recess and lunch come from the gaps between lessons, so there are no bell times to set up, at any school.
 - **Quick search:** press `Ctrl+K` or `/` to jump to any page, subject or assessment.
 - **Glass look:** see-through cards and dock over a background (Aurora, Dusk, Lagoon or your own picture), with a slow drift you can turn off.
@@ -139,4 +139,6 @@ Bug reports, school bell times and themes are all welcome. See [CONTRIBUTING.md]
 
 ## License
 
-[MIT](LICENSE) © ZDStudios
+SchoolMod's code is under the [MIT License](LICENSE) © ZDStudios. Colours, fonts and other outside material are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the [privacy policy](PRIVACY.md) explains what SchoolMod does with your information (in short: nothing leaves your browser).
+
+SchoolMod is an independent student project. It isn't affiliated with or endorsed by SEQTA (Education Horizons), Mathspace or Education Perfect.

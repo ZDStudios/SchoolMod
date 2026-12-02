@@ -11,3 +11,6 @@ userData/
 
 # Packaged extension (CI builds these; see .github/workflows/extension.yml)
 /schoolmod-extension-*.zip
+
+# Chrome Web Store packages (build with: python store/pack.py)
+store/*.zip

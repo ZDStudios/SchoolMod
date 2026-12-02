@@ -706,5 +706,6 @@
     render,
   });
 
-  SM.games = { list: GAMES };
+  // The kit lets games-more.js add games with the same helpers.
+  SM.games = { list: GAMES, kit: { canvas, palette, loop, rrect, rand, clamp } };
 })();

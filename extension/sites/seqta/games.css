@@ -253,3 +253,166 @@
 #sm-games .sm-mine[data-n='3'] { color: #f38ba8; }
 #sm-games .sm-mine[data-n='4'] { color: #cba6f7; }
 #sm-games .sm-mine[data-n='5'] { color: #fab387; }
+
+/* ---------- games-more.js: Pairs, Echo, Switch, Sprint ---------- */
+#sm-games .sm-game-status {
+  margin: 12px 0 0;
+  color: var(--g-sub);
+  font-weight: 650;
+  text-align: center;
+}
+#sm-games .sm-echo-wrap {
+  display: grid;
+  justify-items: center;
+}
+
+/* Pairs */
+#sm-games .sm-pairs {
+  display: grid;
+  grid-template-columns: repeat(4, 84px);
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgb(var(--sm-crust, 230, 233, 239));
+}
+#sm-games .sm-pair {
+  width: 84px;
+  height: 84px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--g-accent), color-mix(in srgb, var(--g-accent) 45%, #cba6f7));
+  font-size: 38px;
+  cursor: pointer;
+  transition: transform 0.18s, background 0.18s;
+}
+#sm-games .sm-pair span {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#sm-games .sm-pair:hover:not(.open) {
+  transform: translateY(-2px);
+}
+#sm-games .sm-pair.open {
+  background: rgba(var(--sm-text, 30, 30, 46), 0.1);
+  transform: rotateY(180deg) scaleX(-1);
+}
+#sm-games .sm-pair.open span {
+  opacity: 1;
+}
+#sm-games .sm-pair.done {
+  background: color-mix(in srgb, #a6e3a1 30%, transparent);
+  cursor: default;
+}
+
+/* Echo */
+#sm-games .sm-echo {
+  display: grid;
+  grid-template-columns: repeat(2, 140px);
+  gap: 14px;
+}
+#sm-games .sm-echo-pad {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  border: 0;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--c) 35%, rgb(var(--sm-crust, 230, 233, 239)));
+  color: rgba(17, 17, 27, 0.45);
+  font: 800 22px/1 system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.12s, box-shadow 0.12s;
+}
+#sm-games .sm-echo-pad.lit {
+  background: var(--c);
+  transform: scale(1.04);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+/* Switch */
+#sm-games .sm-switch {
+  display: grid;
+  grid-template-columns: repeat(5, 62px);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgb(var(--sm-crust, 230, 233, 239));
+}
+#sm-games .sm-switch-cell {
+  width: 62px;
+  height: 62px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(var(--sm-text, 30, 30, 46), 0.1);
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+#sm-games .sm-switch-cell.on {
+  background: #f9e2af;
+  box-shadow: 0 0 22px rgba(249, 226, 175, 0.55);
+}
+
+/* Sprint */
+#sm-games .sm-sprint {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: min(420px, 100%);
+  padding: 24px;
+  border-radius: 20px;
+  background: rgb(var(--sm-crust, 230, 233, 239));
+}
+#sm-games .sm-sprint-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(var(--sm-text, 30, 30, 46), 0.1);
+  overflow: hidden;
+}
+#sm-games .sm-sprint-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--g-accent);
+  transition: width 1s linear;
+}
+#sm-games .sm-sprint-q {
+  margin: 14px 0 6px;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+#sm-games .sm-sprint-in {
+  width: 160px;
+  padding: 12px;
+  border: 2px solid var(--g-line);
+  border-radius: 14px;
+  background: rgba(var(--sm-text, 30, 30, 46), 0.05);
+  color: var(--g-text);
+  font: 800 26px/1 system-ui, sans-serif;
+  text-align: center;
+  outline: none;
+}
+#sm-games .sm-sprint-in:focus {
+  border-color: var(--g-accent);
+}
+#sm-games .sm-sprint-in.good {
+  animation: sm-good 0.35s;
+}
+#sm-games .sm-sprint-in.bad {
+  animation: sm-bad 0.35s;
+}
+@keyframes sm-good {
+  from { border-color: #a6e3a1; background: rgba(166, 227, 161, 0.25); }
+}
+@keyframes sm-bad {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); border-color: #f38ba8; }
+  75% { transform: translateX(6px); }
+}
+#sm-games .sm-sprint-hint {
+  margin: 6px 0 0;
+  color: var(--g-sub);
+  font-size: 12.5px;
+}

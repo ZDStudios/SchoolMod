@@ -290,7 +290,7 @@
           el('div', { class: 'seg', role: 'group', 'aria-label': 'Navigation layout' },
             [['dock', 'Dock'], ['side', 'Sidebar']].map(([id, name]) =>
               el('button', { 'aria-pressed': String(s.nav === id), onclick: () => save({ nav: id }) }, name)))),
-        toggleRow(s, save, 'games', 'Games', 'An arcade page with six quick games'),
+        toggleRow(s, save, 'games', 'Games', 'An arcade page with 14 quick games'),
         el('h3', { class: 'sub-h' }, 'In the dock'),
         el('p', { class: 'muted' }, 'Drag to reorder, or use the arrows. Click a name to rename it. Switched-off pages are one click away under "More".'),
         el('ul', { class: 'dock-list' }, order.map((k) => cat.find((i) => i.key === k)).filter(Boolean).map((i) => row(i, true))),

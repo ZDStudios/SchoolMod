@@ -24,6 +24,7 @@ sites/seqta/
   pages.js           router for SchoolMod's own pages + shared DOM helpers
   home.js            SchoolMod Home (#?page=/schoolmod)
   games.js           the arcade (#?page=/schoolmod-games)
+  games-more.js      eight more arcade games, using games.js's shared kit (SM.games.kit)
   settings-page.js   every setting inside SEQTA (#?page=/schoolmod-settings), in a shadow root using shared/ui.css
   dock.js            bottom navigation, built from SEQTA's own menu
   notify.js          SchoolMod's notification bell (reads SEQTA's heartbeat; dismiss/clear go through SEQTA's own bell)
