@@ -1,7 +1,8 @@
 """Build the Chrome Web Store zip: store/schoolmod-extension-<version>.zip.
 
 Packs the extension/ folder (manifest.json at the top of the zip), leaving out
-README files and the Mathspace dev pages, the same set CI packages.
+README files, the Mathspace dev pages and the held-back Education Perfect
+module: the same set CI packages.
 Run from anywhere:  python store/pack.py
 """
 import json
@@ -13,7 +14,9 @@ ext = root / 'extension'
 version = json.loads((ext / 'manifest.json').read_text(encoding='utf-8'))['version']
 out = root / 'store' / f'schoolmod-extension-{version}.zip'
 
-skip_dirs = {ext / 'sites' / 'mathspace' / 'dev'}
+# Mathspace dev pages never ship. Education Perfect (BetterEP+) is held back
+# until it's ready (SM.FEATURES.educationPerfect in shared/settings.js).
+skip_dirs = {ext / 'sites' / 'mathspace' / 'dev', ext / 'sites' / 'educationperfect'}
 files = sorted(
     p for p in ext.rglob('*')
     if p.is_file()

@@ -5,7 +5,7 @@
 **Name**: SchoolMod (taken from the manifest)
 
 **Summary** (taken from the manifest, 132 characters max):
-A home page, themes and upgrades for SEQTA Learn, Mathspace and Education Perfect. No automation, no tracking.
+A home page, a new look and upgrades for SEQTA Learn and Mathspace. No automation, no tracking.
 
 **Category**: Productivity › Education
 
@@ -14,7 +14,7 @@ A home page, themes and upgrades for SEQTA Learn, Mathspace and Education Perfec
 **Description**:
 
 ```
-SchoolMod gives SEQTA Learn a whole new look and a home page that's actually useful, and adds themes to Mathspace and Education Perfect.
+SchoolMod gives SEQTA Learn a whole new look and a home page that's actually useful, and adds themes to Mathspace.
 
 SEQTA LEARN
 • Home page: your current lesson with a live countdown, today's lessons (step back and forward through the days), assessments due soon, your grade average, notices and your own shortcuts. Rearrange or hide any of it.
@@ -26,12 +26,11 @@ SEQTA LEARN
 • All settings are inside SEQTA. Pick a theme and watch it change.
 • Arcade: 14 quick games for a break (Snake, Merge, Bricks, Rally, Mines, Glide, Stack, Pairs, Echo, Dodge, Climb, Switch, Type Rain and Sprint). High scores stay on your device.
 
-MATHSPACE AND EDUCATION PERFECT
-• Themes, dark mode, custom accent colours and backgrounds.
-• Education Perfect task summary, focus timer and optional reminders.
+MATHSPACE
+• Eight themes, background fades, top bar styles and your own characters.
 
-ANY SCHOOL
-SchoolMod works with Trinity College's SEQTA out of the box. At any other school, open SchoolMod's settings and add your school's SEQTA address. Chrome asks you to allow that one site, and nothing else.
+WORKS AT ANY SCHOOL
+Open your school's SEQTA, click the SchoolMod icon and press "Use SchoolMod on this site". Chrome asks you to allow that one site, and nothing else. SchoolMod never asks for access to every website.
 
 PRIVATE BY DESIGN
 • No tracking, no analytics, no ads, no accounts.
@@ -39,7 +38,7 @@ PRIVATE BY DESIGN
 • SchoolMod only changes how pages look. It never answers questions, automates work or changes anything in your school's systems.
 
 SchoolMod is an independent student project, open source on GitHub: https://github.com/ZDStudios/SchoolMod
-It isn't affiliated with or endorsed by SEQTA (Education Horizons), Mathspace or Education Perfect.
+It isn't affiliated with or endorsed by SEQTA (Education Horizons) or Mathspace.
 Much of SchoolMod was written with the help of AI tools.
 ```
 
@@ -48,19 +47,17 @@ Much of SchoolMod was written with the help of AI tools.
 ## Privacy practices tab
 
 **Single purpose**:
-SchoolMod improves the look and usability of the learning websites students use at school (SEQTA Learn, Mathspace and Education Perfect) with themes, a redesigned layout, a home page and a class countdown.
+SchoolMod improves the look and usability of the learning websites students use at school (SEQTA Learn and Mathspace) with themes, a redesigned layout, a home page and a class countdown.
 
 **Permission justifications**:
 
 - **storage**: Saves the student's SchoolMod settings (theme, layout, home page widgets) and game high scores.
-- **scripting**: Each school hosts SEQTA Learn on its own domain. When a student adds their school's SEQTA address in settings, SchoolMod registers its content scripts for that one domain with chrome.scripting.registerContentScripts.
-- **activeTab**: The toolbar popup reads the current tab's address so it opens the right settings panel (SEQTA, Mathspace or Education Perfect).
-- **alarms**: Schedules the optional Education Perfect task reminders.
-- **notifications**: Shows those optional Education Perfect reminders.
-- **Host permissions** (students.trinity.wa.edu.au, *.mathspace.co, *.educationperfect.com): The content scripts restyle these three learning sites.
-- **Optional host permission https://*/***: Never granted all at once. When a student adds their own school's SEQTA address, SchoolMod requests access to that single origin only (chrome.permissions.request), so it can work at any school without asking for every website.
+- **scripting**: Each school hosts SEQTA Learn on its own domain, so no school is built in. When a student turns SchoolMod on for their school, it registers its content scripts for that one domain with chrome.scripting.registerContentScripts.
+- **activeTab**: When the student opens the popup on their school's SEQTA, it reads that tab's address and title to offer "Use SchoolMod on this site", and to open the right settings panel (SEQTA or Mathspace).
+- **Host permission** (*.mathspace.co): The content script restyles Mathspace.
+- **Optional host permission https://*/***: Never granted all at once. When a student turns SchoolMod on for their school's SEQTA, it requests access to that single origin only (chrome.permissions.request), so it can work at any school without asking for every website.
 
-**Remote code**: No, I am not using remote code. (All JavaScript is in the package. The only remote things are optional fonts and wallpaper images in the Education Perfect module, which are not code.)
+**Remote code**: No, I am not using remote code. (All JavaScript and CSS is in the package, and it loads nothing from other servers.)
 
 **Data usage**. Tick what the extension handles:
 - ☑ Personally identifiable information (name and student ID, read from SEQTA and shown only in the page)

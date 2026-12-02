@@ -20,6 +20,10 @@
 * {
   box-sizing: border-box;
 }
+/* `hidden` must win over the display rules below (.site, .card...). */
+[hidden] {
+  display: none !important;
+}
 html,
 body {
   margin: 0;

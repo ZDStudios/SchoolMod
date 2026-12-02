@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="brand/png/banner.png" alt="SchoolMod — themes and upgrades for SEQTA Learn, Mathspace and Education Perfect" width="100%">
+<img src="brand/png/banner.png" alt="SchoolMod: themes and upgrades for SEQTA Learn and Mathspace" width="100%">
 
 <br>
 
@@ -11,7 +11,7 @@
 
 </div>
 
-SchoolMod is a browser extension that makes the sites you use every school day nicer to look at and easier to use. One install covers **SEQTA Learn**, **Mathspace** and **Education Perfect**.
+SchoolMod is a browser extension that makes the sites you use every school day nicer to look at and easier to use. One install covers **SEQTA Learn** and **Mathspace**, at any school. (Education Perfect support is in the code but switched off until it's ready.)
 
 It never fills in, submits or changes anything, doesn't automate tasks, and doesn't track you.
 
@@ -48,7 +48,7 @@ SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves
 </tr>
 </table>
 
-<sub>Your subject colours stay exactly as you picked them. Names in these screenshots have been replaced.</sub>
+<sub>Your subject colours stay exactly as you picked them. The screenshots show a made-up student and school.</sub>
 
 ## What it does
 
@@ -84,9 +84,9 @@ Powered by **MathspaceMod**:
 - up to 12 characters of your own that replace your avatar on the page (only you see them)
 - confetti when you get a question right
 
-### Education Perfect
+### Education Perfect (coming later)
 
-Powered by **BetterEP+**:
+Powered by **BetterEP+**. It's in the code, but switched off in the published extension until it's ready (`SM.FEATURES` in `extension/shared/settings.js`):
 
 - dark mode, themes and wallpapers
 - a focus timer and task summary panel
@@ -103,17 +103,17 @@ SchoolMod isn't on the Chrome Web Store yet, so for now you load it yourself. It
 4. Click **Load unpacked** and choose the `extension` folder.
 5. Pin SchoolMod from the puzzle-piece menu, then open SEQTA.
 
-### Using SEQTA at a different school?
+### Turning it on for your school
 
-Every school runs SEQTA on its own web address. Open SchoolMod's settings, type your school's SEQTA address (for example `learn.myschool.edu.au`) and click **Add**. Chrome asks you to allow that one site.
+Every school runs SEQTA on its own web address, so SchoolMod starts switched off everywhere. Open your school's SEQTA, click the SchoolMod icon and press **Use SchoolMod on this site**. Chrome asks you to allow that one site, and SEQTA reloads with SchoolMod. (You can also type the address in SchoolMod's settings, for example `learn.myschool.edu.au`.)
 
-SchoolMod never asks for access to every website. It only works on the sites listed in its settings.
+SchoolMod never asks for access to every website. It only works on the sites you turn it on for.
 
 ## Privacy
 
 - **Nothing is changed or automated.** SchoolMod never fills in, submits or changes anything.
 - **It reads your own SEQTA data, and keeps it in the tab.** To show Home and the countdown, it reads your timetable, assessments, grades and notices from your school's SEQTA, the same way SEQTA's own pages do. That's held in the SEQTA tab for a few minutes and dropped when you close it.
-- **No tracking.** No analytics, and nothing about you is sent anywhere. (The one thing that loads from the internet is a wallpaper you pick from Education Perfect's presets, which comes from Unsplash.)
+- **No tracking.** No analytics, and nothing about you is sent anywhere. The [privacy policy](PRIVACY.md) has the details.
 - **Your settings stay with you**, in your browser (synced between your own devices if Chrome sync is on).
 
 ## What's in this repo

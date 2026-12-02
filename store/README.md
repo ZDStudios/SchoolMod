@@ -12,7 +12,7 @@ Everything the store asks for is in this folder:
 | Listing text and privacy answers | [`listing.md`](listing.md) | copy and paste |
 | Privacy policy URL | https://github.com/ZDStudios/SchoolMod/blob/v3-extension/PRIVACY.md | |
 
-Names and IDs are hidden in the screenshots ("Alex" is a stand-in).
+The screenshots show a made-up student ("Alex Taylor") at a made-up school: names, IDs, subjects, teachers, rooms, assessments, grades, notices and notifications are all fake. They're taken from real SEQTA with every response swapped for invented data in the test browser, so no real student or school data is in them.
 
 ## Build the zip
 
@@ -22,7 +22,7 @@ From the repository root (PowerShell):
 python store/pack.py
 ```
 
-This writes `store/schoolmod-extension-<version>.zip`. It contains only the `extension/` folder, without its README files or the Mathspace dev pages, which is the same set of files CI packages for GitHub releases. Each tag like `v3.5.0` also attaches the same zip to a GitHub release.
+This writes `store/schoolmod-extension-<version>.zip`. It contains only the `extension/` folder, without its README files, the Mathspace dev pages or the held-back Education Perfect module, which is the same set of files CI packages for GitHub releases. Each tag like `v3.5.0` also attaches the same zip to a GitHub release.
 
 ## Every later update
 

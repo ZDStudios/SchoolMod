@@ -3,7 +3,7 @@
 // @namespace    MythicOverlay.MSCustomizer
 // @version      1.9
 // @description  Replace avatars, background thumbnail, applied background, UI text, and summon a monkey every 20 minutes
-// @author       Zayn
+// @author       ZDStudios
 // @match        https://*.mathspace.co/*
 // @grant        none
 // ==/UserScript==

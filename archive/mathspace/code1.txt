@@ -7,18 +7,18 @@
                     "accessory": {
                         "systemId": "accessory_octopus",
                         "riveFile": "OCTOPUS",
-                        "id": "AccessoryItem-{\"item_id\": 3, \"user_id\": 8278606}",
+                        "id": "AccessoryItem-{\"item_id\": 3, \"user_id\": 1000001}",
                         "isEquipped": true
                     },
-                    "id": "Gamification-8278606",
+                    "id": "Gamification-1000001",
                     "coinsBalance": 6741,
                     "background": {
-                        "id": "BackgroundItem-{\"item_id\": 71, \"user_id\": 8278606}",
+                        "id": "BackgroundItem-{\"item_id\": 71, \"user_id\": 1000001}",
                         "fullSizeUrl": "https://mathspace-production-static.mathspace.co/permalink/backgrounds/new/default.svg",
                         "dashboardTheme": "LIGHT"
                     },
                     "avatar": {
-                        "id": "AvatarItem-{\"item_id\": 20, \"user_id\": 8278606}",
+                        "id": "AvatarItem-{\"item_id\": 20, \"user_id\": 1000001}",
                         "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/robot.png"
                     },
                     "userShopView": {
@@ -26,7 +26,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 17, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 17, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/avatar_placeholder.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -41,7 +41,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 115, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 115, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Elf-01__ed3bee35.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -56,7 +56,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 116, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 116, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Elf-02__3bb3ac77.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -71,7 +71,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 121, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 121, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Xmas-child-01__bd044fc5.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -86,7 +86,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 122, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 122, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Xmas-child-02__41840970.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -101,7 +101,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 117, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 117, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Gingerbread-person__0c9c5e20.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -116,7 +116,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 124, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 124, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/XmasTree__b54d7034.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -131,7 +131,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 123, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 123, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Xmas-Fox__365aff65.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -146,7 +146,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 119, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 119, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Snowperson-01__d05c05ed.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -161,7 +161,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 118, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 118, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Polar-bear__47da357a.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -176,7 +176,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 120, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 120, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-au-production-media.mathspace.co/media/shop_items/avatars/Winter-Bunny__217886ac.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -191,7 +191,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 18, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 18, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/spacecat.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -206,7 +206,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 19, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 19, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/corgi.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -221,7 +221,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 20, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 20, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/robot.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -236,7 +236,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 21, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 21, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/artist.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -251,7 +251,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 22, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 22, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/girl.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -266,7 +266,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 23, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 23, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/f1racer.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -281,7 +281,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 24, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 24, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/construction02.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -296,7 +296,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 25, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 25, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/teacher.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -311,7 +311,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 26, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 26, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/ladyglasses_point.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -326,7 +326,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 27, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 27, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/artist02.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -341,7 +341,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 28, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 28, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/constructor.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -356,7 +356,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 29, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 29, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/softwareengineer.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -371,7 +371,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 30, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 30, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/computer02.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -386,7 +386,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 31, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 31, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/pilot.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -401,7 +401,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 32, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 32, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/astronaut.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -416,7 +416,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 33, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 33, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/scientist_green.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -431,7 +431,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 34, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 34, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/scientist.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -446,7 +446,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 35, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 35, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/musician_rock.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -461,7 +461,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 36, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 36, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/doctorbear.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -476,7 +476,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 37, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 37, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/robot_red.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -491,7 +491,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 38, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 38, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/musician.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -506,7 +506,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 39, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 39, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/bear_inspector.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -521,7 +521,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 40, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 40, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/redpanda_woods.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -536,7 +536,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 41, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 41, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/wolf_formal.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -551,7 +551,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 42, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 42, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/cake.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -566,7 +566,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 43, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 43, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/deer_formal.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -581,7 +581,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 44, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 44, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/deer_winter.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -596,7 +596,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 45, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 45, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/footballplayer.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -611,7 +611,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 46, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 46, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/americanfootballplayer_red.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -626,7 +626,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 47, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 47, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/dino_grad.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -641,7 +641,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 48, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 48, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/tiger.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -656,7 +656,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 49, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 49, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/dino_music.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -671,7 +671,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 50, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 50, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/basketball.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -686,7 +686,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 51, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 51, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/dog_shihtzu.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -701,7 +701,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 52, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 52, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/seal.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -716,7 +716,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 53, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 53, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/cat_party.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -731,7 +731,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 54, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 54, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/bunny.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -746,7 +746,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 55, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 55, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/bunny_magic.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -761,7 +761,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 56, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 56, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/penguin.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -776,7 +776,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 57, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 57, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/penguin_winter.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -791,7 +791,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 58, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 58, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/penguin_royal.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -806,7 +806,7 @@
                             {
                                 "node": {
                                     "__typename": "AvatarItem",
-                                    "id": "AvatarItem-{\"item_id\": 59, \"user_id\": 8278606}",
+                                    "id": "AvatarItem-{\"item_id\": 59, \"user_id\": 1000001}",
                                     "type": "AVATAR",
                                     "thumbnailImageUrl": "https://mathspace-production-avatars.mathspace.co/img/avatars/pictures/penguin_tophat.png",
                                     "__isShopItemInterface": "AvatarItem",
@@ -829,7 +829,7 @@
                 },
                 "user": {
                     "avatar": "https://mathspace-au-production-avatars.mathspace.co/img/avatars/pictures/robot.png",
-                    "id": "User-8278606"
+                    "id": "User-1000001"
                 },
                 "leaderboard": {
                     "currentWeek": [
@@ -901,7 +901,7 @@
                         }
                     ]
                 },
-                "id": "Student-8278606"
+                "id": "Student-1000001"
             }
         }
     }

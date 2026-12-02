@@ -77,7 +77,7 @@
     const res = await chrome.runtime.sendMessage({ type: 'SM_SYNC_SEQTA_SITES' });
     if (!res?.ok) return msg(`Added, but couldn't switch it on: ${res?.error || 'unknown error'}`, 'err');
     await renderSites();
-    msg(`Added ${host}. Reload your SEQTA tab to see it.`, 'ok');
+    msg(`Added ${host}. Any open SEQTA tabs for it reload with SchoolMod.`, 'ok');
   }
 
   async function removeSite(host) {
@@ -97,4 +97,13 @@
   });
 
   await renderSites();
+
+  // Education Perfect is held back in this build (SM.FEATURES).
+  if (SM.FEATURES?.educationPerfect) $('epCard').hidden = false;
+
+  // First install opens options.html#school: start the student right there.
+  if (location.hash === '#school') {
+    $('school').scrollIntoView({ block: 'center' });
+    $('siteInput').focus();
+  }
 })();

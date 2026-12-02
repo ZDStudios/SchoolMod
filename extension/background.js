@@ -8,6 +8,7 @@
  *     ONE school's site at a time (chrome.permissions.request) and this worker
  *     registers the SEQTA scripts for just that host.
  *  2. Education Perfect reminders, carried over from BetterEP+ (opt-in).
+ *     Switched off while SM.FEATURES.educationPerfect is false.
  */
 importScripts('shared/settings.js');
 
@@ -48,12 +49,36 @@ async function syncSeqtaSites() {
   return [...wantedIds];
 }
 
+const EP_ON = !!SM.FEATURES?.educationPerfect;
+
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
-  chrome.alarms?.create('bep-task-reminder', { periodInMinutes: 60 });
+  if (EP_ON) chrome.alarms?.create('bep-task-reminder', { periodInMinutes: 60 });
   await syncSeqtaSites();
-  // First install: open the welcome/settings page, where a student at a school
-  // other than the built-in ones can add their SEQTA site.
-  if (reason === 'install') chrome.runtime.openOptionsPage();
+  // First install: open settings at "Your school's SEQTA", where the student
+  // switches SchoolMod on for their school.
+  if (reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html#school') });
+});
+
+/**
+ * A school's SEQTA site was allowed (from the popup's "Use SchoolMod on this
+ * site" button or the options page): remember it, register the scripts, and
+ * reload its open tabs so SchoolMod appears straight away. Done here, not in
+ * the popup, because Chrome may close the popup while its permission prompt is
+ * showing.
+ */
+chrome.permissions?.onAdded?.addListener(async ({ origins = [] }) => {
+  const hosts = origins
+    .map((o) => { try { return new URL(o.replace(/\*$/, '')).hostname; } catch { return ''; } })
+    .filter((h) => h && !h.includes('*') && !/(^|\.)mathspace\.co$/.test(h));
+  if (!hosts.length) return;
+  const sites = await SM.getSites();
+  const next = [...new Set([...sites, ...hosts])];
+  if (next.length !== sites.length) await SM.setSites(next);
+  await syncSeqtaSites();
+  for (const host of hosts) {
+    const tabs = await chrome.tabs.query({ url: `https://${host}/*` }).catch(() => []);
+    for (const t of tabs) chrome.tabs.reload(t.id);
+  }
 });
 
 chrome.runtime.onStartup.addListener(syncSeqtaSites);
@@ -74,7 +99,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   }
 
   // From BetterEP+'s focus timer.
-  if (msg?.type === 'BEP_NOTIFICATION') {
+  if (EP_ON && msg?.type === 'BEP_NOTIFICATION') {
     chrome.notifications?.create(`bep-${Date.now()}`, {
       type: 'basic',
       iconUrl: 'icons/icon128.png',
@@ -88,7 +113,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
 
 /* ---------- Education Perfect reminders (opt-in, off by default) ---------- */
 chrome.alarms?.onAlarm?.addListener(async (alarm) => {
-  if (alarm.name !== 'bep-task-reminder') return;
+  if (!EP_ON || alarm.name !== 'bep-task-reminder') return;
   const { bepSettings } = await chrome.storage.sync.get('bepSettings').catch(() => ({}));
   if (!bepSettings?.taskNotifications) return;
   chrome.notifications?.create(`bep-reminder-${Date.now()}`, {

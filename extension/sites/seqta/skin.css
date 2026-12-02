@@ -297,18 +297,26 @@ html[data-sm-skin] #main .documents a.uiFile .thumbnail {
 /* ===================================================================
  * Notices: a card grid with each notice's colour as its accent
  * =================================================================== */
+/* SEQTA pins notices into two fixed columns (odd/even) and cuts every card off
+   at ~470px, so long notices scroll inside the card and half the page sits
+   empty. Instead: a masonry flow across the full width, each notice shown in
+   full. */
 html[data-sm-skin] #main .notices.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  align-items: start;
-  gap: 14px;
+  display: block !important;
+  columns: 340px auto;
+  column-gap: 14px;
 }
 html[data-sm-skin] #main .notices .notice {
   position: relative;
   box-sizing: border-box;
-  width: auto;
-  margin: 0;
+  width: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 0 14px !important;
   padding: 18px 20px 16px;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  break-inside: avoid;
   border: 1px solid var(--k-line);
   border-radius: var(--k-r);
   background: var(--k-card);
@@ -316,6 +324,12 @@ html[data-sm-skin] #main .notices .notice {
   backdrop-filter: blur(16px) saturate(1.15);
   color: var(--k-text);
   overflow: hidden;
+}
+html[data-sm-skin] #main .notices .notice .contents,
+html[data-sm-skin] #main .notices .notice .iframeWrapper {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 html[data-sm-skin] #main .notices .notice::before {
   content: '';

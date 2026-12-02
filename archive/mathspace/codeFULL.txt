@@ -2,7 +2,7 @@
   "SunflowerUserMenuStudentQuery": {
     "data": {
       "viewer": {
-        "id": "Student-8278606",
+        "id": "Student-1000001",
         "profile": {
           "gamification": {
             "coinsBalance": 999
@@ -16,7 +16,7 @@
       "equipItems": {
         "errors": [],
         "student": {
-          "id": "Student-8278606",
+          "id": "Student-1000001",
           "gamification": {
             "coinsBalance": 777
           }

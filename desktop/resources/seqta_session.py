@@ -9,7 +9,7 @@ Usage:
 
 Prints ONE line of JSON to stdout:
     {"ok": true, "jsessionid": "...", "personUUID": "...", "id": 4284,
-     "name": "Zayn de Lobel", "code": "33855", "base_url": "..."}
+     "name": "Alex Taylor", "code": "12345", "base_url": "..."}
 All diagnostics go to stderr.
 """
 

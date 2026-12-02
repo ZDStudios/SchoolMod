@@ -38,7 +38,14 @@ jobs:
               ...Object.values(m.icons), ...Object.values(m.action.default_icon),
               m.action.default_popup, m.options_ui.page, m.background.service_worker,
               ...m.content_scripts.flatMap((c) => [...(c.js || []), ...(c.css || [])]),
+              ...(m.web_accessible_resources || []).flatMap((w) => w.resources),
             ];
+            // SEQTA's scripts are registered per school by background.js, not listed in the manifest.
+            const bg = fs.readFileSync('background.js', 'utf8');
+            for (const name of ['SEQTA_JS', 'SEQTA_CSS']) {
+              const at = bg.indexOf('const ' + name + ' = ');
+              files.push(...JSON.parse(bg.slice(bg.indexOf('[', at), bg.indexOf(';', at))));
+            }
             const missing = files.filter((f) => !fs.existsSync(f));
             if (missing.length) { console.error('Missing files:', missing); process.exit(1); }
             console.log('manifest OK:', m.name, m.version, '-', files.length, 'files present');
@@ -58,7 +65,7 @@ jobs:
         working-directory: extension
         run: |
           version=$(node -p "require('./manifest.json').version")
-          zip -r -q "../schoolmod-extension-$version.zip" . -x 'sites/mathspace/dev/*' -x '*.md'
+          zip -r -q "../schoolmod-extension-$version.zip" . -x 'sites/mathspace/dev/*' -x 'sites/educationperfect/*' -x '*.md'
           ls -l ../schoolmod-extension-*.zip
 
       - uses: actions/upload-artifact@v4

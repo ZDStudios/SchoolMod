@@ -89,7 +89,7 @@
 
     const more = h('section', { class: 'card', id: 's-more' },
       h('h2', {}, 'More'),
-      h('p', { class: 'lead' }, 'Adding another school, Mathspace and Education Perfect settings live on the full settings page.'),
+      h('p', { class: 'lead' }, 'Adding another school and the Mathspace settings live on the full settings page.'),
       h('div', { class: 'more' },
         h('button', { class: 'btn', onclick: () => chrome.runtime.sendMessage({ type: 'SM_OPEN_OPTIONS' }).catch(() => {}) }, 'Open full settings'),
         h('button', { class: 'btn', onclick: () => SM.pages.go('/schoolmod') }, 'Back to Home')),

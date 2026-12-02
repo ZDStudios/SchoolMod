@@ -4,7 +4,7 @@
   "description": "SchoolMod — the all-in-one student productivity hub. SEQTA, Microsoft 365, AI notebooks, flashcards and Claude, in one beautiful desktop app.",
   "author": {
     "name": "ZDStudios",
-    "email": "zayndelobel37@gmail.com"
+    "email": "zdstudios@users.noreply.github.com"
   },
   "license": "MIT",
   "main": "./out/main/index.js",

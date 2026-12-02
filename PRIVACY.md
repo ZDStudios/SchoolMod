@@ -2,7 +2,7 @@
 
 _Last updated: 2 December 2026_
 
-SchoolMod is a browser extension that changes how SEQTA Learn, Mathspace and Education Perfect look, and adds a home page, a class countdown and games to SEQTA. This page explains what it does with your information. Short version: **everything stays in your browser. SchoolMod has no server, no accounts, no analytics and no ads.**
+SchoolMod is a browser extension that changes how SEQTA Learn and Mathspace look, and adds a home page, a class countdown and games to SEQTA. This page explains what it does with your information. Short version: **everything stays in your browser. SchoolMod has no server, no accounts, no analytics and no ads.**
 
 ## What SchoolMod reads
 
@@ -15,7 +15,7 @@ On your school's SEQTA Learn site, while you're signed in, SchoolMod reads some 
 
 It reads this with the same requests SEQTA's own pages make, using the session you're already signed in with. It only ever reads. It never changes or submits anything in SEQTA.
 
-On Mathspace and Education Perfect, SchoolMod only changes how the pages look and reads what it needs to show its own panels (for example, your Education Perfect task list).
+On Mathspace, SchoolMod only changes how the pages look.
 
 ## Where that information goes
 
@@ -28,14 +28,13 @@ On Mathspace and Education Perfect, SchoolMod only changes how the pages look an
 
 ## Other websites
 
-SchoolMod makes no network requests of its own apart from those to your school's SEQTA site. The one exception is the Education Perfect module. If you choose a custom font or a preset wallpaper there, your browser downloads it from Google Fonts or Unsplash. Those services see a normal web request from your browser, like any website that uses them.
+SchoolMod makes no network requests of its own apart from those to your school's SEQTA site. It loads nothing from anywhere else.
 
 ## Permissions
 
 - **Storage:** saves your settings.
-- **Scripting and optional site access:** if your school's SEQTA isn't built in, you can add its address. Chrome then asks you to allow SchoolMod on that one site, and nothing else.
-- **Active tab:** lets the toolbar popup see which site you're on, so it opens the right settings.
-- **Alarms and notifications:** the optional Education Perfect task reminders.
+- **Scripting and optional site access:** you turn SchoolMod on for your school's SEQTA site. Chrome then asks you to allow SchoolMod on that one site, and nothing else.
+- **Active tab:** lets the toolbar popup see which site you're on, so it can offer to turn SchoolMod on for your school's SEQTA and open the right settings.
 
 ## Children
 

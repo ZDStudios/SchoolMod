@@ -8,9 +8,9 @@
                 "__typename": "Student",
                 "activitySummary": {
                     "totalTimeSpent": 170,
-                    "id": "StudentActivitySummary-8278606-1763222400000000-1763372114000000"
+                    "id": "StudentActivitySummary-1000001-1763222400000000-1763372114000000"
                 },
-                "id": "Student-8278606",
+                "id": "Student-1000001",
                 "leaderboard": {
                     "currentWeek": [
                         {
@@ -37,9 +37,9 @@
                         {
                             "points": 90,
                             "rank": 4,
-                            "name": "Zayn de Lobel",
+                            "name": "Alex Taylor",
                             "avatarUrl": "https://mathspace-au-production-avatars.mathspace.co/img/avatars/pictures/robot.png",
-                            "studentId": "Student-8278606"
+                            "studentId": "Student-1000001"
                         },
                         {
                             "points": 0,
@@ -305,9 +305,9 @@
                         {
                             "points": 769,
                             "rank": 20,
-                            "name": "Zayn de Lobel",
+                            "name": "Alex Taylor",
                             "avatarUrl": "https://mathspace-au-production-avatars.mathspace.co/img/avatars/pictures/robot.png",
-                            "studentId": "Student-8278606"
+                            "studentId": "Student-1000001"
                         },
                         {
                             "points": 234,
@@ -346,7 +346,7 @@
                     "edges": [
                         {
                             "node": {
-                                "id": "AssignedTask-8278606-TopicCustomTask-823541",
+                                "id": "AssignedTask-1000001-TopicCustomTask-823541",
                                 "type": "CUSTOM_TASK",
                                 "workout": {
                                     "__typename": "CustomWorkout",
@@ -358,7 +358,7 @@
                 },
                 "__isNode": "Student"
             },
-            "id": "User-8278606"
+            "id": "User-1000001"
         }
     }
 }

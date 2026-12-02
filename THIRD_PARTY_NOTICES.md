@@ -10,7 +10,7 @@ SchoolMod uses the palette's colour values. No Catppuccin code is included.
 
 ## Loaded from the internet by the Education Perfect module
 
-These are only fetched when you turn on the matching option in the Education Perfect settings. They're downloaded by your browser from their own servers, not bundled in the extension.
+The Education Perfect module (BetterEP+) is in the source code but not in the published extension yet. When it's switched on, these are only fetched if you turn on the matching option in its settings. They're downloaded by your browser from their own servers, not bundled.
 
 - **Fonts from Google Fonts** (Geist, Inter, Plus Jakarta Sans, DM Sans, Nunito, Poppins, Outfit, Sora), under the SIL Open Font License 1.1. https://fonts.google.com
 - **Wallpaper photos from Unsplash** (six preset backgrounds), under the Unsplash License. https://unsplash.com/license

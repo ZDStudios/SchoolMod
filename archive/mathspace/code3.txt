@@ -12,13 +12,13 @@
                 },
                 "gamification": {
                     "coinsBalance": 130,
-                    "id": "Gamification-8278606",
+                    "id": "Gamification-1000001",
                     "hasClaimedStartingCoins": true
                 },
                 "__isNode": "Student",
-                "id": "Student-8278606"
+                "id": "Student-1000001"
             },
-            "id": "User-8278606"
+            "id": "User-1000001"
         }
     }
 }

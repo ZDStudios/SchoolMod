@@ -21,9 +21,20 @@
     menu: 'smSeqtaMenu', // this school's SEQTA menu, as last seen: [{ key, label }]
   };
 
-  // Schools whose SEQTA host is built into the manifest. Anything else is added
-  // from the options page and only gets access once the student approves it.
-  SM.BUILTIN_SEQTA_HOSTS = ['students.trinity.wa.edu.au'];
+  // No school is built in: every student switches SchoolMod on for their own
+  // school's SEQTA (popup button or options page), and Chrome asks them to
+  // allow that one site.
+  SM.BUILTIN_SEQTA_HOSTS = [];
+
+  /**
+   * Parts that are in the code but switched off in the published build.
+   * educationPerfect: the BetterEP+ module (sites/educationperfect/) is held back
+   * until it's ready. To turn it back on: set this to true, add its content
+   * script entry back to manifest.json (see sites/educationperfect/README.md),
+   * re-add the "alarms" and "notifications" permissions, and stop pack.py and
+   * CI leaving the folder out of the zip.
+   */
+  SM.FEATURES = { educationPerfect: false };
 
   /** Home page widgets, in their default order. */
   SM.HOME_WIDGETS = [

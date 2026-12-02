@@ -1,7 +1,7 @@
 /*
  * SchoolMod: where you are in the school day, worked out from YOUR timetable.
  *
- * Replaces the old fixed bell profiles (which only knew Trinity's bells). The
+ * Replaces the old fixed bell profiles (which only knew one school's bells). The
  * lessons come straight from SEQTA's timetable, so this works at any school,
  * knows your actual subjects and rooms, and treats any gap between lessons as
  * a break — recess and lunch fall out of that without anyone typing them in.

@@ -3,7 +3,7 @@
 // @namespace    MythicOverlay.MSCustomizer
 // @version      1.7
 // @description  Replace avatars, background thumbnail, applied background, and UI text on Mathspace
-// @author       Zayn
+// @author       ZDStudios
 // @match        https://*.mathspace.co/*
 // @grant        none
 // ==/UserScript==

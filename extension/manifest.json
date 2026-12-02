@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "SchoolMod",
   "short_name": "SchoolMod",
-  "version": "3.5.0",
-  "description": "A home page, themes and upgrades for SEQTA Learn, Mathspace and Education Perfect. No automation, no tracking.",
+  "version": "3.6.0",
+  "description": "A home page, a new look and upgrades for SEQTA Learn and Mathspace. No automation, no tracking.",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon16.png",
@@ -30,44 +30,12 @@
   "permissions": [
     "storage",
     "scripting",
-    "activeTab",
-    "alarms",
-    "notifications"
+    "activeTab"
   ],
   "optional_host_permissions": [
     "https://*/*"
   ],
   "content_scripts": [
-    {
-      "matches": [
-        "https://students.trinity.wa.edu.au/*"
-      ],
-      "js": [
-        "shared/settings.js",
-        "shared/seqta-controls.js",
-        "sites/seqta/schedule.js",
-        "sites/seqta/api.js",
-        "sites/seqta/pages.js",
-        "sites/seqta/home.js",
-        "sites/seqta/games.js",
-        "sites/seqta/games-more.js",
-        "sites/seqta/settings-page.js",
-        "sites/seqta/dock.js",
-        "sites/seqta/notify.js",
-        "sites/seqta/brand.js",
-        "sites/seqta/search.js",
-        "sites/seqta/seqta.js"
-      ],
-      "css": [
-        "sites/seqta/seqta.css",
-        "sites/seqta/look.css",
-        "sites/seqta/home.css",
-        "sites/seqta/games.css",
-        "sites/seqta/dock.css",
-        "sites/seqta/skin.css"
-      ],
-      "run_at": "document_start"
-    },
     {
       "matches": [
         "https://*.mathspace.co/*"
@@ -81,26 +49,6 @@
       ],
       "run_at": "document_start",
       "all_frames": true
-    },
-    {
-      "matches": [
-        "https://*.educationperfect.com/*"
-      ],
-      "js": [
-        "sites/educationperfect/modules/storage.js",
-        "sites/educationperfect/modules/dark-mode.js",
-        "sites/educationperfect/modules/profile-pic.js",
-        "sites/educationperfect/modules/sidebar.js",
-        "sites/educationperfect/modules/summary.js",
-        "sites/educationperfect/modules/timer.js",
-        "sites/educationperfect/modules/settings-panel.js",
-        "sites/educationperfect/modules/notifications.js",
-        "sites/educationperfect/content.js"
-      ],
-      "css": [
-        "sites/educationperfect/betterep.css"
-      ],
-      "run_at": "document_start"
     }
   ],
   "web_accessible_resources": [

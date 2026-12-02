@@ -327,7 +327,7 @@ export interface NotebookContent {
  * sections are .one files inside it. Class Notebooks additionally nest their
  * sections one level down, inside section-group folders (_Content Library,
  * _Collaboration Space, and each student's own name). Confirmed against a real
- * class notebook: Homework.one (2.3MB) under "Zayn de Lobel", plus the two
+ * class notebook: Homework.one (2.3MB) under the student's own name, plus the two
  * standard group sections.
  */
 async function readNotebookViaSharePoint(
