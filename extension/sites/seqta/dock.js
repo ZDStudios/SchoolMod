@@ -118,7 +118,7 @@
     const seqtaMenu = all.filter((i) => !i.key.startsWith('schoolmod-')).map(({ key, label }) => ({ key, label }));
     const order = SM.dockOrder(seqtaMenu, settings);
 
-    const sig = JSON.stringify([items.map((i) => [i.key, i.label, i.subs.length]), order, settings.dockLabels, settings.dockLinks, settings.avatar]);
+    const sig = JSON.stringify([items.map((i) => [i.key, i.label, i.subs.length]), order, settings.dockLabels, settings.dockLinks, settings.avatar, readIds()]);
     if (dock?.isConnected && sig === signature) return syncActive();
     signature = sig;
 
@@ -137,6 +137,7 @@
       ]));
 
     const settingsBtn = h('button', { class: 'sm-dock-item', 'data-key': 'schoolmod-settings', title: 'SchoolMod settings' }, svg(ICON.gear), h('span', {}, 'SchoolMod'));
+    const ids = idChip(readIds());
     settingsBtn.addEventListener('click', () => go('/schoolmod-settings'));
 
     const me = h('button', { class: 'sm-dock-me', title: 'You', 'aria-haspopup': 'menu' }, h('span', { class: 'sm-dock-avatar' }, '·'));
@@ -154,10 +155,60 @@
 
     dock = h('nav', { class: 'sm-dock', 'aria-label': 'SEQTA' },
       h('div', { class: 'sm-dock-items' }, pinned.map(button), moreBtn),
-      h('div', { class: 'sm-dock-end' }, settingsBtn, me));
+      h('div', { class: 'sm-dock-end' }, ids, settingsBtn, me));
     html.appendChild(dock); // <html>, not <body>: SEQTA rebuilds body
     syncActive();
   }
+
+  /**
+   * Your student IDs, as SEQTA shows them under your name ("33855 // 36951990").
+   * SEQTA's sidebar (where they normally are) is hidden in the dock layout.
+   */
+  function readIds() {
+    const text = document.querySelector('#userActions .code')?.textContent || '';
+    return text.split(/\s*(?:\/\/|\||,)\s*/).map((t) => t.trim()).filter(Boolean).slice(0, 4);
+  }
+
+  /**
+   * The IDs stay blurred until the mouse comes close (or the chip gets keyboard
+   * focus), so they aren't on show when your screen is shared or projected.
+   * Click one to copy it.
+   */
+  function idChip(list) {
+    if (!list.length) return null;
+    const chip = h('div', { class: 'sm-dock-ids', title: 'Your student IDs. Click one to copy it.' },
+      h('span', { class: 'sm-dock-ids-label' }, list.length > 1 ? 'IDs' : 'ID'),
+      list.map((id) => {
+        const b = h('button', { class: 'sm-dock-id', type: 'button', 'aria-label': `Copy student ID ${id}` }, id);
+        b.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(id);
+            b.textContent = 'Copied';
+            setTimeout(() => { b.textContent = id; }, 1100);
+          } catch { /* clipboard blocked: nothing to do */ }
+        });
+        return b;
+      }));
+    return chip;
+  }
+
+  // Reveal the IDs when the pointer is within REVEAL px of them.
+  const REVEAL = 70;
+  let pointerQueued = false;
+  addEventListener('mousemove', (e) => {
+    if (pointerQueued) return;
+    pointerQueued = true;
+    requestAnimationFrame(() => {
+      pointerQueued = false;
+      const chip = dock?.querySelector('.sm-dock-ids');
+      if (!chip) return;
+      const r = chip.getBoundingClientRect();
+      const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+      const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+      chip.classList.toggle('near', Math.hypot(dx, dy) < REVEAL);
+    });
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => dock?.querySelector('.sm-dock-ids')?.classList.remove('near'));
 
   /** Initials, the SEQTA photo, or the student's own picture. */
   async function paintAvatar(el, holder) {

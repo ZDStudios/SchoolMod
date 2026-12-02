@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SchoolMod",
   "short_name": "SchoolMod",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "A home page, themes and upgrades for SEQTA Learn, Mathspace and Education Perfect. No automation, no tracking.",
   "minimum_chrome_version": "111",
   "icons": {

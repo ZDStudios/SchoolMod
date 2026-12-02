@@ -59,10 +59,11 @@ SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves
 - **SchoolMod notifications:** a new bell and panel in place of SEQTA's, grouped by day, with dismiss and clear all.
 - **SchoolMod logo** in the browser tab, the sidebar and next to the page title.
 - **Settings inside SEQTA:** the **SchoolMod** button in the dock opens every setting right there in SEQTA. Pick a theme and SEQTA changes behind it as you click.
+- **Student IDs in the dock**, blurred until your mouse comes close, so they aren't on show when your screen is shared. Click one to copy it.
 - **Profile picture:** show your initials, your SEQTA photo, or a picture of your own in the dock. Your picture stays on your computer.
 - **SchoolMod Home**, with six widgets you can hide and reorder right on the page ("Customise"):
   - **Now & next:** your current lesson with a big live countdown, or how long until the next one
-  - **Today's lessons**, in the colours you picked in SEQTA
+  - **Today's lessons**, in the colours you picked in SEQTA, with arrows to step back to yesterday or forward to tomorrow and beyond
   - **Due soon:** upcoming assessments across all your subjects
   - **Grade average:** an overall ring plus a bar for every subject
   - **Notices** for today, and your own **shortcuts**

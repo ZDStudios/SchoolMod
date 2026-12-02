@@ -185,7 +185,7 @@ html[data-sm-route-page] #main > :not(#sm-page) {
 @keyframes sm-shimmer { to { background-position: -200% 0; } }
 
 /* Customise mode */
-#sm-home.editing .sm-card-link {
+#sm-home.editing :is(.sm-card-link, .sm-day-nav) {
   visibility: hidden; /* the edit buttons sit where these links are */
 }
 #sm-home.editing .sm-card {
@@ -654,4 +654,59 @@ html[data-sm-theme]:not([data-sm-theme='latte']) #sm-home .sm-chip.late { color:
 .sm-bell[data-phase='none'] .sm-bell-dot {
   background: #6c7086;
   box-shadow: none;
+}
+
+/* ---------- Today's lessons: day arrows ---------- */
+#sm-home .sm-day-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#sm-home .sm-day-btn,
+#sm-home .sm-day-nav .sm-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+#sm-home .sm-day-btn:hover,
+#sm-home .sm-day-nav .sm-card-link:hover {
+  border-color: color-mix(in srgb, var(--c-accent) 55%, transparent);
+}
+#sm-home .sm-day-btn svg,
+#sm-home .sm-day-nav .sm-card-link svg {
+  display: block;
+  margin: 0 !important;
+}
+#sm-home .sm-day-today {
+  height: 30px;
+  margin-right: 2px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-accent);
+  color: rgb(var(--sm-crust, 255, 255, 255));
+  font: 700 12px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#sm-home .sm-day-today[hidden] {
+  display: none;
+}
+/* Another day than today: the title takes the accent so it's clear you've moved. */
+#sm-home .sm-w-today:not([data-day='today']) .sm-card-head h2 {
+  color: var(--c-accent);
+}
+#sm-home .sm-today-body {
+  animation: sm-day-in 0.18s ease-out;
+}
+@keyframes sm-day-in {
+  from { opacity: 0.4; }
 }

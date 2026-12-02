@@ -25,6 +25,8 @@
     down: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
     hide: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
     link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+    next: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
   };
 
   const relDays = (iso) => {
@@ -117,40 +119,86 @@
       return { el: card('now', 'Now & next', body), tick };
     },
 
+    // Today's lessons, with arrows to step to yesterday, tomorrow and beyond.
     today() {
-      const body = h('div', {});
+      const body = h('div', { class: 'sm-today-body' });
+      let offset = 0; // days from today
       let rows = []; // [li, lesson]
-      fill(body, 'your timetable', async () => {
-        const S = sch();
-        const st = S.dayState(await api().lessons());
-        if (!st.today.length) return h('p', { class: 'sm-empty' }, 'No lessons today.');
-        rows = st.today.map((l) => [
-          h('li', { style: { '--sm-subject': l.colour || 'var(--sm-accent)' } },
-            h('span', { class: 'sm-today-time' },
-              h('b', {}, S.clock(l.start)),
-              h('small', {}, `– ${S.clock(l.end)}`)),
-            h('span', { class: 'sm-today-name' },
-              l.short,
-              l.period ? h('small', {}, S.periodTag(l.period)) : null),
-            h('span', { class: 'sm-today-room' }, l.room || '')),
-          l,
-        ]);
-        mark();
-        return h('ol', { class: 'sm-today' }, rows.map(([li]) => li));
+      let seq = 0; // the newest load wins if you click quickly
+
+      const prev = h('button', { class: 'sm-day-btn', type: 'button', title: 'Previous day', 'aria-label': 'Previous day', onclick: () => step(-1) }, svg(ICONS.prev));
+      const next = h('button', { class: 'sm-day-btn', type: 'button', title: 'Next day', 'aria-label': 'Next day', onclick: () => step(1) }, svg(ICONS.next));
+      const back = h('button', { class: 'sm-day-today', type: 'button', hidden: true, onclick: () => { offset = 0; load(); } }, 'Today');
+      const el = card('today', "Today's lessons", body,
+        h('div', { class: 'sm-day-nav' }, back, prev, next,
+          h('a', { class: 'sm-card-link', href: '#?page=/timetable', title: 'Open the timetable' }, svg(ICONS.link))));
+      const title = el.querySelector('.sm-card-head h2');
+      // Left/right arrow keys step days while the card has focus.
+      el.addEventListener('keydown', (e) => {
+        if (e.target.closest('input, textarea')) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       });
-      // Past lessons fade and the current one lights up as the day goes on.
+
+      const dateAt = (o) => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate() + o); };
+      function label(o) {
+        const d = dateAt(o);
+        const short = d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+        if (o === 0) return "Today's lessons";
+        if (o === 1) return `Tomorrow · ${short}`;
+        if (o === -1) return `Yesterday · ${short}`;
+        return d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' });
+      }
+      function step(by) { offset += by; load(); }
+
+      async function load() {
+        const n = ++seq;
+        const S = sch();
+        const d = dateAt(offset);
+        title.textContent = label(offset);
+        back.hidden = offset === 0;
+        el.dataset.day = offset < 0 ? 'past' : offset > 0 ? 'future' : 'today';
+        body.replaceChildren(loading());
+        try {
+          const list = offset === 0 ? S.dayState(await api().lessons()).today : await api().day(S.ymd(d));
+          if (n !== seq) return;
+          if (!list.length) {
+            rows = [];
+            const weekday = d.toLocaleDateString(undefined, { weekday: 'long' });
+            return body.replaceChildren(h('p', { class: 'sm-empty' }, offset === 0 ? 'No lessons today.' : `No lessons on ${weekday}.`));
+          }
+          rows = list.map((l) => [
+            h('li', { style: { '--sm-subject': l.colour || 'var(--sm-accent)' } },
+              h('span', { class: 'sm-today-time' },
+                h('b', {}, S.clock(l.start)),
+                h('small', {}, `– ${S.clock(l.end)}`)),
+              h('span', { class: 'sm-today-name' },
+                l.short,
+                l.period ? h('small', {}, S.periodTag(l.period)) : null),
+              h('span', { class: 'sm-today-room' }, l.room || '')),
+            l,
+          ]);
+          mark();
+          body.replaceChildren(h('ol', { class: 'sm-today' }, rows.map(([li]) => li)));
+        } catch (e) {
+          console.warn('[SchoolMod] timetable', e);
+          if (n === seq) body.replaceChildren(failed('your timetable'));
+        }
+      }
+      // Today only: past lessons fade and the current one lights up as the day goes on.
       function mark() {
         const S = sch();
         const n = new Date();
         const t = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds();
         for (const [li, l] of rows) {
-          li.classList.toggle('past', S.toSecs(l.end) <= t);
-          li.classList.toggle('now', S.toSecs(l.start) <= t && t < S.toSecs(l.end));
+          li.classList.toggle('past', offset === 0 && S.toSecs(l.end) <= t);
+          li.classList.toggle('now', offset === 0 && S.toSecs(l.start) <= t && t < S.toSecs(l.end));
         }
       }
+      load();
       let last = 0;
       const tick = () => { if (Date.now() - last > 15000) { last = Date.now(); mark(); } };
-      return { el: card('today', "Today's lessons", body, h('a', { class: 'sm-card-link', href: '#?page=/timetable' }, 'Timetable', svg(ICONS.link))), tick };
+      return { el, tick };
     },
 
     due() {

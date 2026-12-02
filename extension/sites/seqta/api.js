@@ -72,6 +72,14 @@
       return URL.createObjectURL(await res.blob());
     })().catch(() => ''));
 
+  /** Lessons on one day ("2026-12-03"), for stepping through days on Home. */
+  const day = (date) =>
+    cached('day:' + date, 10 * MIN, async () => {
+      const [{ id }, cols] = await Promise.all([me(), colours().catch(() => ({}))]);
+      const tt = await post('/seqta/student/load/timetable', { from: date, until: date, student: id });
+      return SM.schedule.lessonsFrom(tt?.items || [], cols).filter((l) => l.date === date);
+    });
+
   /** Subject code -> the colour you picked in SEQTA's timetable ("timetable.subject.colour.8SCI2"). */
   const colours = () =>
     cached('colours', 60 * MIN, async () => {
@@ -185,5 +193,5 @@
     } catch { /* fine */ }
   }
 
-  SM.seqtaApi = { me, photo, colours, lessons, subjects, upcoming, grades, notices, clear };
+  SM.seqtaApi = { me, photo, colours, lessons, day, subjects, upcoming, grades, notices, clear };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
