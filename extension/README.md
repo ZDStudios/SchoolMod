@@ -16,7 +16,7 @@ background.js        registers SEQTA scripts for schools added in settings; open
 popup/               the toolbar popup (jumps to the Mathspace/EP panel when you're on those sites)
 options/             full settings, including "add your school's SEQTA"
 shared/settings.js   SEQTA settings: defaults, load/save, change events
-shared/seqta-controls.js   settings UI used by popup and options (theme, look, navigation, Home, pages)
+shared/seqta-controls.js   settings UI used by the popup, the options page and the in-SEQTA settings page (theme, look, dock, profile, Home, pages)
 shared/ui.css        Catppuccin Mocha styles for popup + options
 sites/seqta/
   schedule.js        where you are in the day, from your timetable (pure logic: no DOM, no network)
@@ -24,6 +24,7 @@ sites/seqta/
   pages.js           router for SchoolMod's own pages + shared DOM helpers
   home.js            SchoolMod Home (#?page=/schoolmod)
   games.js           the arcade (#?page=/schoolmod-games)
+  settings-page.js   every setting inside SEQTA (#?page=/schoolmod-settings), in a shadow root using shared/ui.css
   dock.js            bottom navigation, built from SEQTA's own menu
   search.js          Ctrl+K quick search
   seqta.js           applies settings to the page; the countdown pill

@@ -73,13 +73,15 @@
     h('button', { class: 'sm-dock-pop-item' + (active ? ' active' : ''), role: 'menuitem', style: colour ? { '--sm-subject': colour } : null, onclick }, text);
 
   function button(item) {
-    const b = h('button', { class: 'sm-dock-item', 'data-key': item.key, title: item.label, 'aria-haspopup': item.subs.length ? 'menu' : null },
-      item.icon || svg(ICON.more),
-      h('span', {}, shortLabel(item.label)));
+    const name = labelFor(item);
+    const b = h('button', { class: 'sm-dock-item', 'data-key': item.key, title: name, 'aria-haspopup': item.subs.length ? 'menu' : null },
+      item.icon || (item.url ? h('span', { class: 'sm-dock-letter' }, name.charAt(0).toUpperCase()) : svg(ICON.more)),
+      h('span', {}, name));
     b.addEventListener('click', () => {
+      if (item.url) return void open(item.url, '_blank', 'noopener');
       if (!item.subs.length) return go(item.path);
       openPop(b, [
-        popItem(`All ${item.label}`, () => go(item.path), null, routeNow() === item.path),
+        popItem(`All ${name}`, () => go(item.path), null, routeNow() === item.path),
         h('hr'),
         ...item.subs.map((s) => popItem(SM.schedule.subjectName(s.label), () => go(s.path), s.colour, routeNow() === s.path)),
       ]);
@@ -87,41 +89,62 @@
     return b;
   }
 
-  /** "Direqt Messages" -> "Messages": the dock has room for a word, not a phrase. */
-  const shortLabel = (l) => (l === 'Direqt Messages' ? 'Messages' : l);
+  /** The student's own name for an item, else a dock-sized one ("Direqt Messages" -> "Messages"). */
+  const labelFor = (item) =>
+    (settings.dockLabels || {})[item.key] || (item.label === 'Direqt Messages' ? 'Messages' : item.label);
+
+  /**
+   * Remember this school's menu (key + label) so the settings page can list
+   * the pages THIS school actually has. Only SEQTA's own items: SchoolMod's
+   * pages are listed separately. Saved only when it changes.
+   */
+  let savedMenu = '';
+  function rememberMenu(items) {
+    const menu = items.filter((i) => !i.key.startsWith('schoolmod-')).map(({ key, label }) => ({ key, label }));
+    const json = JSON.stringify(menu);
+    if (!menu.length || json === savedMenu) return;
+    savedMenu = json;
+    chrome.storage.local.set({ [SM.KEYS.menu]: menu }).catch(() => {});
+  }
 
   function build() {
     if (!settings?.enabled || settings.nav !== 'dock') return remove();
-    const items = readMenu().filter((i) => !settings.hiddenMenu.includes(i.key));
-    if (!items.length) return; // SEQTA hasn't built its menu yet
-    const sig = JSON.stringify([items.map((i) => [i.key, i.label, i.subs.length]), settings.dock]);
+    const all = readMenu();
+    if (!all.length) return; // SEQTA hasn't built its menu yet
+    rememberMenu(all);
+    // The settings page has its own button at the end of the dock.
+    const items = all.filter((i) => i.key !== 'schoolmod-settings' && !settings.hiddenMenu.includes(i.key));
+    const links = (settings.dockLinks || []).map((l) => ({ key: 'link:' + l.id, label: l.name || l.url, url: l.url, subs: [] }));
+    const seqtaMenu = all.filter((i) => !i.key.startsWith('schoolmod-')).map(({ key, label }) => ({ key, label }));
+    const order = SM.dockOrder(seqtaMenu, settings);
+
+    const sig = JSON.stringify([items.map((i) => [i.key, i.label, i.subs.length]), order, settings.dockLabels, settings.dockLinks, settings.avatar]);
     if (dock?.isConnected && sig === signature) return syncActive();
     signature = sig;
 
-    const byKey = new Map(items.map((i) => [i.key, i]));
-    const pinned = settings.dock.map((k) => byKey.get(k)).filter(Boolean);
-    const rest = items.filter((i) => !settings.dock.includes(i.key));
+    const byKey = new Map([...items, ...links].map((i) => [i.key, i]));
+    const pinned = order.map((k) => byKey.get(k)).filter(Boolean);
+    const rest = items.filter((i) => !order.includes(i.key));
 
     dock?.remove();
     closePop();
     const moreBtn = h('button', { class: 'sm-dock-item', title: 'More', 'aria-haspopup': 'menu' }, svg(ICON.more), h('span', {}, 'More'));
     moreBtn.addEventListener('click', () =>
-      openPop(moreBtn, rest.length
-        ? rest.map((i) => popItem(i.label, () => go(i.path), null, isActive(i)))
-        : [h('p', { class: 'sm-dock-pop-note' }, 'Everything is already in the dock.')]));
+      openPop(moreBtn, [
+        ...rest.map((i) => popItem(labelFor(i), () => go(i.path), null, isActive(i))),
+        rest.length ? h('hr') : null,
+        popItem('Customise the dock…', () => go('/schoolmod-settings')),
+      ]));
 
-    const settingsBtn = h('button', { class: 'sm-dock-item', title: 'SchoolMod settings' }, svg(ICON.gear), h('span', {}, 'SchoolMod'));
-    settingsBtn.addEventListener('click', () => chrome.runtime.sendMessage({ type: 'SM_OPEN_OPTIONS' }));
+    const settingsBtn = h('button', { class: 'sm-dock-item', 'data-key': 'schoolmod-settings', title: 'SchoolMod settings' }, svg(ICON.gear), h('span', {}, 'SchoolMod'));
+    settingsBtn.addEventListener('click', () => go('/schoolmod-settings'));
 
     const me = h('button', { class: 'sm-dock-me', title: 'You', 'aria-haspopup': 'menu' }, h('span', { class: 'sm-dock-avatar' }, '·'));
-    SM.seqtaApi.me().then((m) => {
-      const initials = (m.name || '').split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-      me.querySelector('.sm-dock-avatar').textContent = initials || '·';
-      me.dataset.name = m.name || '';
-    }, () => {});
+    paintAvatar(me.querySelector('.sm-dock-avatar'), me);
     me.addEventListener('click', () =>
       openPop(me, [
         h('p', { class: 'sm-dock-pop-note' }, me.dataset.name || 'Signed in'),
+        popItem('Change profile picture…', () => go('/schoolmod-settings')),
         popItem('Log out', () => {
           closePop();
           // SEQTA's own log-out button is in the hidden sidebar: press it.
@@ -130,10 +153,30 @@
       ]));
 
     dock = h('nav', { class: 'sm-dock', 'aria-label': 'SEQTA' },
-      h('div', { class: 'sm-dock-items' }, pinned.map(button), rest.length ? moreBtn : null),
+      h('div', { class: 'sm-dock-items' }, pinned.map(button), moreBtn),
       h('div', { class: 'sm-dock-end' }, settingsBtn, me));
     html.appendChild(dock); // <html>, not <body>: SEQTA rebuilds body
     syncActive();
+  }
+
+  /** Initials, the SEQTA photo, or the student's own picture. */
+  async function paintAvatar(el, holder) {
+    const m = await SM.seqtaApi.me().catch(() => ({}));
+    holder.dataset.name = m.name || '';
+    el.textContent = (m.name || '').split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase() || '·';
+    el.style.backgroundImage = '';
+    el.classList.remove('has-picture');
+    let url = '';
+    if (settings.avatar === 'custom') {
+      url = (await chrome.storage.local.get(SM.KEYS.avatarImage).catch(() => ({})))[SM.KEYS.avatarImage] || '';
+    } else if (settings.avatar === 'photo') {
+      url = await SM.seqtaApi.photo().catch(() => '');
+    }
+    if (url) {
+      el.textContent = '';
+      el.style.backgroundImage = `url("${url}")`;
+      el.classList.add('has-picture');
+    }
   }
 
   function remove() {
@@ -147,7 +190,7 @@
     if (!dock) return;
     const items = readMenu();
     for (const b of dock.querySelectorAll('.sm-dock-item[data-key]')) {
-      const item = items.find((i) => i.key === b.dataset.key);
+      const item = items.find((i) => i.key === b.dataset.key) || (b.dataset.key === 'schoolmod-settings' ? { path: '/schoolmod-settings' } : null);
       b.classList.toggle('active', !!item && isActive(item));
     }
   }
@@ -158,6 +201,9 @@
   }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
   addEventListener('hashchange', () => { closePop(); syncActive(); });
+  chrome.storage.onChanged.addListener((c) => {
+    if (c[SM.KEYS.avatarImage] && dock) { signature = ''; build(); }
+  });
 
   let started = false;
   SM.dock = {

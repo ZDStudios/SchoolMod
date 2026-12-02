@@ -11,7 +11,7 @@
  */
 importScripts('shared/settings.js');
 
-const SEQTA_JS = ["shared/settings.js", "sites/seqta/schedule.js", "sites/seqta/api.js", "sites/seqta/pages.js", "sites/seqta/home.js", "sites/seqta/games.js", "sites/seqta/dock.js", "sites/seqta/search.js", "sites/seqta/seqta.js"];
+const SEQTA_JS = ["shared/settings.js", "shared/seqta-controls.js", "sites/seqta/schedule.js", "sites/seqta/api.js", "sites/seqta/pages.js", "sites/seqta/home.js", "sites/seqta/games.js", "sites/seqta/settings-page.js", "sites/seqta/dock.js", "sites/seqta/search.js", "sites/seqta/seqta.js"];
 const SEQTA_CSS = ["sites/seqta/seqta.css", "sites/seqta/look.css", "sites/seqta/home.css", "sites/seqta/games.css", "sites/seqta/dock.css"];
 const scriptId = (host) => `seqta:${host}`;
 
@@ -23,6 +23,8 @@ async function syncSeqtaSites() {
   const sites = await SM.getSites();
   const registered = await chrome.scripting.getRegisteredContentScripts();
   const registeredIds = new Set(registered.map((r) => r.id));
+  const byId = new Map(registered.map((r) => [r.id, r]));
+  const sameFiles = (r) => String(r.js) === String(SEQTA_JS) && String(r.css) === String(SEQTA_CSS);
   const wantedIds = new Set();
 
   for (const host of sites) {
@@ -31,7 +33,11 @@ async function syncSeqtaSites() {
     if (!(await chrome.permissions.contains({ origins: [origin] }))) continue;
     const id = scriptId(host);
     wantedIds.add(id);
-    if (registeredIds.has(id)) continue;
+    if (registeredIds.has(id)) {
+      // An update can add files: bring older registrations up to date.
+      if (!sameFiles(byId.get(id))) await chrome.scripting.updateContentScripts([{ id, js: SEQTA_JS, css: SEQTA_CSS }]);
+      continue;
+    }
     await chrome.scripting.registerContentScripts([
       { id, matches: [origin], js: SEQTA_JS, css: SEQTA_CSS, runAt: 'document_start', persistAcrossSessions: true },
     ]);

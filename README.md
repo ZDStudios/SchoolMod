@@ -54,7 +54,9 @@ SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves
 
 ### SEQTA Learn
 
-- **Dock navigation:** SEQTA's menu moves to a bar along the bottom of the screen, so pages get the full width. You pick which pages sit in the dock and in what order; the rest live under **More**. Pages with sub-pages (Assessments, Courses) open a list of your subjects in their colours. Prefer the old way? Switch back to the sidebar in settings.
+- **Dock navigation:** SEQTA's menu moves to a bar along the bottom of the screen, so pages get the full width. The dock is built from **your school's own menu**, so a school without Direqt Messages never sees it and extra pages your school adds show up by themselves. Drag items to reorder them, rename them, switch them off (they move under **More**) or add your own links. Pages with sub-pages (Assessments, Courses) open a list of your subjects in their colours. Prefer the old way? Switch back to the sidebar.
+- **Settings inside SEQTA:** the **SchoolMod** button in the dock opens every setting right there in SEQTA. Pick a theme and SEQTA changes behind it as you click.
+- **Profile picture:** show your initials, your SEQTA photo, or a picture of your own in the dock. Your picture stays on your computer.
 - **SchoolMod Home**, with six widgets you can hide and reorder right on the page ("Customise"):
   - **Now & next:** your current lesson with a big live countdown, or how long until the next one
   - **Today's lessons**, in the colours you picked in SEQTA
@@ -62,7 +64,7 @@ SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves
   - **Grade average:** an overall ring plus a bar for every subject
   - **Notices** for today, and your own **shortcuts**
 - **Games:** an arcade with six quick games (Snake, Merge, Bricks, Rally, Mines and Glide). High scores stay on your device, and everything stops the moment you leave the page.
-- **Class countdown:** a pill in the header (`Science · 12:34`), worked out from **your own timetable**. Breaks like recess and lunch come from the gaps between lessons, so there are no bell times to set up, at any school.
+- **Class countdown:** a pill in the header (`Science · ends 11:50 am  12:34`), worked out from **your own timetable**, with each lesson's period and start and end times on Home. Breaks like recess and lunch come from the gaps between lessons, so there are no bell times to set up, at any school.
 - **Quick search:** press `Ctrl+K` or `/` to jump to any page, subject or assessment.
 - **Glass look:** see-through cards and dock over a background (Aurora, Dusk, Lagoon or your own picture), with a slow drift you can turn off.
 - **Five themes** (Mocha, Latte, AMOLED, Ocean or SEQTA's own) and ten accent colours.

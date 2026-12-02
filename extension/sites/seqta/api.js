@@ -49,13 +49,28 @@
   const ymd = (d) => SM.schedule.ymd(d);
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 
-  /** { id, name, firstName } for the signed-in student. */
+  /** { id, uuid, name, firstName } for the signed-in student. */
   const me = () =>
-    cached('me', 6 * 60 * MIN, async () => {
+    cached('me2', 6 * 60 * MIN, async () => {
       const p = await post('/seqta/student/login', { mode: 'normal', query: null, redirect_url: location.origin + '/' });
       const name = p?.userDesc || '';
-      return { id: p?.id, name, firstName: name.split(/\s+/)[0] || '' };
+      return { id: p?.id, uuid: p?.personUUID || '', name, firstName: name.split(/\s+/)[0] || '' };
     });
+
+  /**
+   * Your SEQTA photo as an object URL (or '' if the school has none). Kept
+   * for the life of the tab: it's the same picture SEQTA shows you.
+   */
+  let photoUrl = null;
+  const photo = () =>
+    (photoUrl ??= (async () => {
+      const { uuid } = await me();
+      if (!uuid) return '';
+      const res = await fetch(`/seqta/student/photo/get?format=low&uuid=${encodeURIComponent(uuid)}`, { credentials: 'same-origin' });
+      const type = res.headers.get('content-type') || '';
+      if (!res.ok || !type.startsWith('image/')) return '';
+      return URL.createObjectURL(await res.blob());
+    })().catch(() => ''));
 
   /** Subject code -> the colour you picked in SEQTA's timetable ("timetable.subject.colour.8SCI2"). */
   const colours = () =>
@@ -170,5 +185,5 @@
     } catch { /* fine */ }
   }
 
-  SM.seqtaApi = { me, colours, lessons, subjects, upcoming, grades, notices, clear };
+  SM.seqtaApi = { me, photo, colours, lessons, subjects, upcoming, grades, notices, clear };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -17,6 +17,8 @@
     seqta: 'smSeqta',
     sites: 'smSeqtaSites', // extra SEQTA hosts the student added, e.g. ["learn.myschool.edu.au"]
     wallpaperImage: 'smSeqtaWallpaperImage', // your own background picture (local only: too big for sync)
+    avatarImage: 'smAvatarImage', // your own profile picture (local only)
+    menu: 'smSeqtaMenu', // this school's SEQTA menu, as last seen: [{ key, label }]
   };
 
   // Schools whose SEQTA host is built into the manifest. Anything else is added
@@ -33,7 +35,12 @@
     { id: 'shortcuts', name: 'Shortcuts', hint: 'Your own links' },
   ];
 
-  /** SEQTA's own sidebar items (their data-key), for "hide menu items". */
+  /**
+   * A typical SEQTA menu, used only until SchoolMod has seen this school's
+   * real one (schools differ: some have no Direqt Messages, some add pages).
+   * Once a SEQTA page has loaded, the real list is saved under KEYS.menu and
+   * everything that lists pages uses that instead.
+   */
   SM.SEQTA_MENU = [
     ['welcome', 'Welcome'],
     ['assessments', 'Assessments'],
@@ -48,11 +55,49 @@
     ['timetable', 'Timetable'],
   ];
 
-  /** Everything that can sit in the dock: SEQTA's pages plus SchoolMod's own. */
-  SM.DOCK_ITEMS = [
-    ['schoolmod-home', 'Home (SchoolMod)'],
-    ...SM.SEQTA_MENU,
-    ['schoolmod-games', 'Games (SchoolMod)'],
+  /** SchoolMod's own pages, which can sit in the dock like any SEQTA page. */
+  SM.OWN_PAGES = [
+    { key: 'schoolmod-home', label: 'Home', route: '/schoolmod' },
+    { key: 'schoolmod-games', label: 'Games', route: '/schoolmod-games' },
+  ];
+
+  /** This school's SEQTA menu: the real one once seen, else the typical one. */
+  SM.getMenu = async function () {
+    try {
+      const got = (await chrome.storage.local.get(SM.KEYS.menu))[SM.KEYS.menu];
+      if (Array.isArray(got) && got.length) return got;
+    } catch { /* fall through */ }
+    return SM.SEQTA_MENU.map(([key, label]) => ({ key, label }));
+  };
+
+  /**
+   * Everything that can go in the dock, in a stable order: SchoolMod's pages,
+   * this school's SEQTA pages, then the student's own links.
+   */
+  SM.dockCatalogue = function (menu, s) {
+    return [
+      ...SM.OWN_PAGES.filter((p) => (p.key === 'schoolmod-games' ? s.games : s.home)).map((p) => ({ key: p.key, label: p.label, kind: 'schoolmod' })),
+      ...menu.map((m) => ({ key: m.key, label: m.label, kind: 'seqta' })),
+      ...(s.dockLinks || []).map((l) => ({ key: 'link:' + l.id, label: l.name || l.url, kind: 'link', url: l.url })),
+    ];
+  };
+
+  /**
+   * The dock's items in order. `dock: null` (the default) means "pick for me":
+   * Home, the first pages of this school's own menu, then Games, so a fresh
+   * install looks right at any school without setting anything.
+   */
+  SM.dockOrder = function (menu, s) {
+    const all = SM.dockCatalogue(menu, s).map((i) => i.key);
+    if (Array.isArray(s.dock)) return s.dock.filter((k) => all.includes(k));
+    const seqta = menu.map((m) => m.key).filter((k) => k !== 'welcome').slice(0, 8);
+    return [...(s.home ? ['schoolmod-home'] : []), ...seqta, ...(s.games ? ['schoolmod-games'] : [])];
+  };
+
+  SM.AVATARS = [
+    { id: 'initials', name: 'Initials' },
+    { id: 'photo', name: 'My SEQTA photo' },
+    { id: 'custom', name: 'My own picture' },
   ];
 
   SM.WALLPAPERS = [
@@ -85,8 +130,10 @@
     ],
     search: true, // Ctrl+K / "/" quick search
     nav: 'dock', // dock: navigation in a bar along the bottom | side: SEQTA's sidebar
-    // Shown in the dock, in this order. Anything else goes under "More".
-    dock: ['schoolmod-home', 'timetable', 'assessments', 'courses', 'messages', 'notices', 'dashboard', 'reports', 'schoolmod-games', 'settings'],
+    dock: null, // keys shown in the dock, in order; null = chosen automatically (SM.dockOrder)
+    dockLabels: {}, // key -> your own name for it
+    dockLinks: [], // your own dock items: [{ id, name, url }]
+    avatar: 'initials', // see SM.AVATARS
     games: true, // the Games page (arcade)
     hiddenMenu: [], // SEQTA sidebar data-keys to hide
     hideSentenceGenerator: false,
@@ -128,10 +175,13 @@
     return next;
   };
 
+  /** Calls cb with the new settings on every change. Returns a function that stops it. */
   SM.onSeqtaChange = function (cb) {
-    chrome.storage.onChanged.addListener((changes) => {
+    const fn = (changes) => {
       if (changes[SM.KEYS.seqta]) cb({ ...SM.SEQTA_DEFAULTS, ...(changes[SM.KEYS.seqta].newValue || {}) });
-    });
+    };
+    chrome.storage.onChanged.addListener(fn);
+    return () => chrome.storage.onChanged.removeListener(fn);
   };
 
   // Extra SEQTA sites always live in local storage: they pair with a host

@@ -54,6 +54,19 @@
     return `${h % 12 || 12}:${pad(m)} ${h >= 12 ? 'pm' : 'am'}`;
   }
 
+  /** "11:00" + "11:50" -> "11:00 – 11:50 am"; "11:50" + "12:45" -> "11:50 am – 12:45 pm". */
+  function range(start, end) {
+    const a = clock(start);
+    const b = clock(end);
+    return a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)} – ${b}` : `${a} – ${b}`;
+  }
+
+  /** "Period 3" -> "P3"; anything else ("PCG", "Homeroom") stays as it is. */
+  function periodTag(period) {
+    const m = /^period\s*(\d+)$/i.exec(String(period || '').trim());
+    return m ? `P${m[1]}` : String(period || '').trim();
+  }
+
   const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
   /**
@@ -80,6 +93,7 @@
         code: it.code || '',
         room: it.room || '',
         staff: it.staff || '',
+        period: String(it.period || '').trim(), // "Period 3", "PCG": the school's own name for the slot
         colour: colours[it.code] || null,
       });
     }
@@ -151,5 +165,5 @@
     return d.toLocaleDateString(undefined, { weekday: 'long' });
   }
 
-  SM.schedule = { lessonsFrom, dayState, shortName, subjectName, countdown, clock, dayLabel, ymd, toSecs };
+  SM.schedule = { lessonsFrom, dayState, shortName, subjectName, countdown, clock, range, periodTag, dayLabel, ymd, toSecs };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

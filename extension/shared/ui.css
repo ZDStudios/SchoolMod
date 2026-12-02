@@ -14,6 +14,7 @@
   --red: #f38ba8;
   --accent: var(--blue);
   --radius: 12px;
+  --line-rgb: 205, 214, 244;
   color-scheme: dark;
 }
 * {
@@ -62,7 +63,7 @@ button {
 /* cards + rows */
 .card {
   background: var(--mantle);
-  border: 1px solid rgba(205, 214, 244, 0.07);
+  border: 1px solid rgba(var(--line-rgb), 0.07);
   border-radius: var(--radius);
   padding: 14px;
 }
@@ -88,7 +89,7 @@ button {
   padding: 7px 0;
 }
 .row + .row {
-  border-top: 1px solid rgba(205, 214, 244, 0.05);
+  border-top: 1px solid rgba(var(--line-rgb), 0.05);
 }
 .row .label small {
   display: block;
@@ -148,7 +149,7 @@ button {
   display: block;
   height: 34px;
   border-radius: 8px;
-  border: 1px solid rgba(205, 214, 244, 0.12);
+  border: 1px solid rgba(var(--line-rgb), 0.12);
 }
 .theme span {
   display: block;
@@ -189,7 +190,7 @@ button {
   gap: 10px;
   width: 100%;
   padding: 10px;
-  border: 1px solid rgba(205, 214, 244, 0.07);
+  border: 1px solid rgba(var(--line-rgb), 0.07);
   border-radius: 10px;
   background: var(--base);
   cursor: pointer;
@@ -199,7 +200,7 @@ button {
   margin-top: 6px;
 }
 .site:hover {
-  border-color: rgba(205, 214, 244, 0.18);
+  border-color: rgba(var(--line-rgb), 0.18);
 }
 .site .dot {
   width: 10px;
@@ -228,7 +229,7 @@ button {
   align-items: center;
   gap: 6px;
   padding: 8px 12px;
-  border: 1px solid rgba(205, 214, 244, 0.12);
+  border: 1px solid rgba(var(--line-rgb), 0.12);
   border-radius: 9px;
   background: var(--surface);
   cursor: pointer;
@@ -245,7 +246,7 @@ button {
 .input {
   width: 100%;
   padding: 9px 11px;
-  border: 1px solid rgba(205, 214, 244, 0.14);
+  border: 1px solid rgba(var(--line-rgb), 0.14);
   border-radius: 9px;
   background: var(--base);
   color: var(--text);
@@ -267,7 +268,7 @@ button {
   padding: 3px;
   border-radius: 10px;
   background: var(--base);
-  border: 1px solid rgba(205, 214, 244, 0.1);
+  border: 1px solid rgba(var(--line-rgb), 0.1);
 }
 .seg button {
   padding: 6px 14px;
@@ -339,7 +340,7 @@ button {
   padding: 8px 0;
 }
 .widgets li + li {
-  border-top: 1px solid rgba(205, 214, 244, 0.05);
+  border-top: 1px solid rgba(var(--line-rgb), 0.05);
 }
 .widgets .label small {
   display: block;
@@ -415,4 +416,114 @@ button {
 }
 .notice-ai b {
   color: var(--text);
+}
+
+/* ---------- dock list (drag to reorder) ---------- */
+.dock-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.dock-row {
+  display: grid;
+  grid-template-columns: 16px auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--base);
+  border: 1px solid transparent;
+  transition: border-color 0.12s, opacity 0.12s;
+}
+.dock-row[draggable='true'] {
+  cursor: grab;
+}
+.dock-row.dragging {
+  opacity: 0.4;
+}
+.dock-row.drop {
+  border-color: var(--accent);
+}
+.dock-row.off .label {
+  opacity: 0.65;
+}
+.dock-row .grip {
+  color: var(--overlay);
+  font-size: 15px;
+  line-height: 1;
+  user-select: none;
+}
+.dock-row .label {
+  min-width: 0;
+}
+.dock-row .input.name {
+  width: 100%;
+  padding: 5px 8px;
+  background: transparent;
+  border-color: transparent;
+  font-weight: 600;
+}
+.dock-row .input.name:hover,
+.dock-row .input.name:focus {
+  border-color: rgba(var(--line-rgb), 0.2);
+  background: var(--mantle);
+}
+.dock-row .label small {
+  display: block;
+  padding-left: 9px;
+  color: var(--overlay);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- profile picture ---------- */
+.avatars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.avatar-choice {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  min-width: 110px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--line-rgb), 0.1);
+  background: var(--base);
+  cursor: pointer;
+  font-size: 12.5px;
+}
+.avatar-choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.avatar-preview {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #cba6f7)) center / cover;
+  color: #11111b;
+  font: 800 16px/1 system-ui, sans-serif;
+}
+.avatar-preview.av-photo {
+  background: var(--surface);
+  font-size: 20px;
+}
+.avatar-preview.av-custom {
+  background-color: var(--surface);
+  background-size: cover;
+  background-position: center;
+  color: var(--sub);
+  font-size: 22px;
+}
+.sc-row .btn.primary {
+  justify-content: center;
 }

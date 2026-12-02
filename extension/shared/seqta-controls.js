@@ -45,12 +45,20 @@
       s = await SM.setSeqta(patch);
       paint();
     };
-    function paint() {
-      document.documentElement.style.setProperty('--accent', s.accent);
-      container.replaceChildren(...[].concat(draw(s, save)));
+    let painting = 0;
+    let painted = false;
+    async function paint() {
+      const n = ++painting;
+      if (location.protocol === 'chrome-extension:') document.documentElement.style.setProperty('--accent', s.accent);
+      const out = await draw(s, save);
+      if (n === painting) container.replaceChildren(...[].concat(out).filter(Boolean)); // a newer paint wins
+      painted = true;
     }
     paint();
-    SM.onSeqtaChange((next) => {
+    const stop = SM.onSeqtaChange((next) => {
+      // Inside SEQTA these controls live on a page that comes and goes: once
+      // it's gone, stop listening.
+      if (!container.isConnected && painted) return stop();
       if (JSON.stringify(next) === JSON.stringify(s)) return;
       s = next;
       paint();
@@ -119,16 +127,24 @@
         file));
   }
 
-  /** Resize a photo to at most 1920px wide as a JPEG data URL, so it stays small in storage. */
-  function shrink(fileObj) {
+  /**
+   * Resize a picture to at most `max` px as a JPEG data URL, so it stays small
+   * in storage. `square` centre-crops it first (profile pictures).
+   */
+  function shrink(fileObj, max = 1920, square = false) {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => {
-        const scale = Math.min(1, 1920 / img.width);
+        const side = Math.min(img.width, img.height);
+        const sx = square ? (img.width - side) / 2 : 0;
+        const sy = square ? (img.height - side) / 2 : 0;
+        const sw = square ? side : img.width;
+        const sh = square ? side : img.height;
+        const scale = Math.min(1, max / sw);
         const c = document.createElement('canvas');
-        c.width = Math.round(img.width * scale);
-        c.height = Math.round(img.height * scale);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.width = Math.round(sw * scale);
+        c.height = Math.round(sh * scale);
+        c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
         URL.revokeObjectURL(img.src);
         resolve(c.toDataURL('image/jpeg', 0.82));
       };
@@ -193,55 +209,140 @@
       ];
     });
 
-  /* ---------- navigation: dock or sidebar, and what's in the dock ---------- */
+  /* ---------- navigation: dock or sidebar, and everything in the dock ----------
+   * Built from THIS school's SEQTA menu (SM.getMenu), so a school without
+   * Direqt Messages never sees it, and pages a school adds show up here. */
   SM.mountNavControls = (container) =>
-    bind(container, (s, save) => {
-      const order = s.dock.filter((k) => SM.DOCK_ITEMS.some(([key]) => key === k));
-      const all = [...order, ...SM.DOCK_ITEMS.map(([k]) => k).filter((k) => !order.includes(k))];
-      const name = (k) => SM.DOCK_ITEMS.find(([key]) => key === k)?.[1] || k;
-      const move = (k, d) => {
-        const o = [...order];
-        const i = o.indexOf(k);
-        if (i + d < 0 || i + d >= o.length) return;
-        [o[i], o[i + d]] = [o[i + d], o[i]];
-        save({ dock: o });
+    bind(container, async (s, save) => {
+      const menu = await SM.getMenu();
+      const cat = SM.dockCatalogue(menu, s);
+      const order = SM.dockOrder(menu, s);
+      const rest = cat.filter((i) => !order.includes(i.key));
+      const label = (i) => (s.dockLabels || {})[i.key] || i.label;
+      const setOrder = (o) => save({ dock: o });
+
+      // Drag to reorder. Rows carry their key; dropping onto a row puts the
+      // dragged item before it (or after it, in the lower half).
+      let dragKey = null;
+      const row = (i, inDock) => {
+        const at = order.indexOf(i.key);
+        const li = el('li', {
+          class: 'dock-row' + (inDock ? '' : ' off'),
+          draggable: inDock ? 'true' : null,
+          'data-key': i.key,
+          ondragstart: (e) => { dragKey = i.key; e.dataTransfer.effectAllowed = 'move'; li.classList.add('dragging'); },
+          ondragend: () => { dragKey = null; li.classList.remove('dragging'); },
+          ondragover: (e) => { if (dragKey && inDock) { e.preventDefault(); li.classList.add('drop'); } },
+          ondragleave: () => li.classList.remove('drop'),
+          ondrop: (e) => {
+            e.preventDefault();
+            li.classList.remove('drop');
+            if (!dragKey || dragKey === i.key) return;
+            const o = order.filter((k) => k !== dragKey);
+            const r = li.getBoundingClientRect();
+            const after = e.clientY > r.top + r.height / 2;
+            o.splice(o.indexOf(i.key) + (after ? 1 : 0), 0, dragKey);
+            setOrder(o);
+          },
+        },
+        el('span', { class: 'grip', 'aria-hidden': 'true' }, inDock ? '⠿' : ''),
+        el('button', { class: 'switch', role: 'switch', 'aria-checked': String(inDock), 'aria-label': `Show ${label(i)} in the dock`,
+          onclick: () => setOrder(inDock ? order.filter((k) => k !== i.key) : [...order, i.key]) }),
+        el('div', { class: 'label' },
+          el('input', { class: 'input name', value: label(i), placeholder: i.label, 'aria-label': `Name for ${i.label}`,
+            onchange: (e) => {
+              const v = e.target.value.trim();
+              const labels = { ...(s.dockLabels || {}) };
+              if (!v || v === i.label) delete labels[i.key]; else labels[i.key] = v.slice(0, 24);
+              save({ dockLabels: labels });
+            } }),
+          el('small', {}, i.kind === 'link' ? i.url : i.kind === 'schoolmod' ? 'SchoolMod page' : `SEQTA page${label(i) !== i.label ? ` (was "${i.label}")` : ''}`)),
+        el('div', { class: 'updown' },
+          inDock ? el('button', { class: 'btn icon', 'aria-label': `Move ${label(i)} earlier`, disabled: at === 0, onclick: () => { const o = [...order]; [o[at - 1], o[at]] = [o[at], o[at - 1]]; setOrder(o); } }, '←') : null,
+          inDock ? el('button', { class: 'btn icon', 'aria-label': `Move ${label(i)} later`, disabled: at === order.length - 1, onclick: () => { const o = [...order]; [o[at + 1], o[at]] = [o[at], o[at + 1]]; setOrder(o); } }, '→') : null,
+          i.kind === 'link'
+            ? el('button', { class: 'btn icon', 'aria-label': `Delete ${label(i)}`, onclick: () => save({
+                dockLinks: s.dockLinks.filter((l) => 'link:' + l.id !== i.key),
+                dock: order.filter((k) => k !== i.key),
+              }) }, '×')
+            : null));
+        return li;
       };
-      const dockList = el('ul', { class: 'widgets' + (s.nav === 'dock' ? '' : ' muted-row') }, all.map((k) => {
-        const on = order.includes(k);
-        const i = order.indexOf(k);
-        return el('li', { class: on ? '' : 'off' },
-          el('button', { class: 'switch', role: 'switch', 'aria-checked': String(on), 'aria-label': `Show ${name(k)} in the dock`,
-            onclick: () => save({ dock: on ? order.filter((x) => x !== k) : [...order, k] }) }),
-          el('div', { class: 'label' }, name(k), el('small', {}, on ? `Dock position ${i + 1}` : 'Under "More"')),
-          el('div', { class: 'updown' },
-            el('button', { class: 'btn icon', 'aria-label': `Move ${name(k)} earlier`, disabled: !on || i === 0, onclick: () => move(k, -1) }, '←'),
-            el('button', { class: 'btn icon', 'aria-label': `Move ${name(k)} later`, disabled: !on || i === order.length - 1, onclick: () => move(k, 1) }, '→')));
-      }));
+
+      const newName = el('input', { class: 'input', placeholder: 'Name, e.g. Clickview', 'aria-label': 'New link name' });
+      const newUrl = el('input', { class: 'input', placeholder: 'https://…', 'aria-label': 'New link address' });
+      const addLink = () => {
+        const url = newUrl.value.trim();
+        if (!/^https:\/\/\S+$/i.test(url)) { newUrl.setCustomValidity('Use an https:// address'); newUrl.reportValidity(); return; }
+        const id = Date.now().toString(36);
+        save({
+          dockLinks: [...(s.dockLinks || []), { id, name: newName.value.trim().slice(0, 24) || new URL(url).hostname, url }],
+          dock: [...order, 'link:' + id],
+        });
+      };
+
       return [
         el('div', { class: 'row' },
           el('div', { class: 'label' }, 'Layout', el('small', {}, "Dock puts SEQTA's menu in a bar along the bottom of the screen. Sidebar keeps it on the left.")),
           el('div', { class: 'seg', role: 'group', 'aria-label': 'Navigation layout' },
-            [['dock', 'Dock'], ['side', 'Sidebar']].map(([id, label]) =>
-              el('button', { 'aria-pressed': String(s.nav === id), onclick: () => save({ nav: id }) }, label)))),
+            [['dock', 'Dock'], ['side', 'Sidebar']].map(([id, name]) =>
+              el('button', { 'aria-pressed': String(s.nav === id), onclick: () => save({ nav: id }) }, name)))),
         toggleRow(s, save, 'games', 'Games', 'An arcade page with six quick games'),
         el('h3', { class: 'sub-h' }, 'In the dock'),
-        el('p', { class: 'muted' }, s.nav === 'dock'
-          ? 'Choose what sits in the dock and in what order. Everything else is one click away under "More".'
-          : 'Switch the layout to Dock to use these.'),
-        dockList,
+        el('p', { class: 'muted' }, 'Drag to reorder, or use the arrows. Click a name to rename it. Switched-off pages are one click away under "More".'),
+        el('ul', { class: 'dock-list' }, order.map((k) => cat.find((i) => i.key === k)).filter(Boolean).map((i) => row(i, true))),
+        rest.length ? el('h3', { class: 'sub-h' }, 'Not in the dock') : null,
+        rest.length ? el('ul', { class: 'dock-list' }, rest.map((i) => row(i, false))) : null,
+        el('h3', { class: 'sub-h' }, 'Add your own link'),
+        el('div', { class: 'sc-row' }, newName, newUrl, el('button', { class: 'btn primary', onclick: addLink }, 'Add')),
+        el('div', { class: 'row' },
+          el('div', { class: 'label' }, 'Start again', el('small', {}, "Put the dock back to SchoolMod's choice for your school")),
+          el('button', { class: 'btn', onclick: () => save({ dock: null, dockLabels: {} }) }, 'Reset dock')),
       ];
     });
 
-  /* ---------- sidebar ---------- */
+  /* ---------- hide pages (applies to the dock and the sidebar) ---------- */
   SM.mountSidebarControls = (container) =>
-    bind(container, (s, save) => [
-      el('p', { class: 'muted', style: 'margin-top:0' }, "Hide SEQTA pages you never use, from the dock and the sidebar. They're only hidden, not removed: turn them back on any time."),
-      el('div', { class: 'checks' }, SM.SEQTA_MENU.map(([key, name]) => {
-        const hidden = s.hiddenMenu.includes(key);
-        return el('label', { class: 'check' },
-          el('input', { type: 'checkbox', checked: !hidden,
-            onchange: () => save({ hiddenMenu: hidden ? s.hiddenMenu.filter((k) => k !== key) : [...s.hiddenMenu, key] }) }),
-          name);
-      })),
-    ]);
+    bind(container, async (s, save) => {
+      const menu = await SM.getMenu();
+      return [
+        el('p', { class: 'muted', style: 'margin-top:0' }, "Hide SEQTA pages you never use. They're only hidden, not removed: turn them back on any time."),
+        el('div', { class: 'checks' }, menu.map(({ key, label }) => {
+          const hidden = s.hiddenMenu.includes(key);
+          return el('label', { class: 'check' },
+            el('input', { type: 'checkbox', checked: !hidden,
+              onchange: () => save({ hiddenMenu: hidden ? s.hiddenMenu.filter((k) => k !== key) : [...s.hiddenMenu, key] }) }),
+            label);
+        })),
+      ];
+    });
+
+  /* ---------- profile picture ---------- */
+  SM.mountProfileControls = (container) =>
+    bind(container, async (s, save) => {
+      const local = await chrome.storage.local.get(SM.KEYS.avatarImage).catch(() => ({}));
+      const custom = local[SM.KEYS.avatarImage] || '';
+      const file = el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          await chrome.storage.local.set({ [SM.KEYS.avatarImage]: await shrink(f, 256, true) });
+          save({ avatar: 'custom' });
+        } catch {
+          alert("Couldn't use that picture. Try a JPG or PNG.");
+        }
+      } });
+      return [
+        el('p', { class: 'muted', style: 'margin-top:0' }, 'Shown in the dock. Your picture stays on this computer.'),
+        el('div', { class: 'avatars' },
+          SM.AVATARS.map((a) =>
+            el('button', { class: 'avatar-choice', 'aria-pressed': String(s.avatar === a.id),
+              onclick: () => (a.id === 'custom' && !custom ? file.click() : save({ avatar: a.id })) },
+              el('span', { class: `avatar-preview av-${a.id}`, style: a.id === 'custom' && custom ? `background-image:url("${custom}")` : null },
+                a.id === 'initials' ? 'AB' : a.id === 'photo' ? '📷' : custom ? '' : '+'),
+              el('span', {}, a.name)))),
+        el('button', { class: 'btn', onclick: () => file.click() }, custom ? 'Choose a different picture' : 'Upload a picture'),
+        file,
+      ];
+    });
 })(globalThis);

@@ -68,8 +68,14 @@
     now() {
       const body = h('div', { class: 'sm-now' }, loading());
       let lessons = null;
-      api().lessons().then((l) => { lessons = l; tick(); }, () => body.replaceChildren(failed('your timetable')));
+      let reloadAt = 0;
+      const reload = () => {
+        reloadAt = Date.now() + 5 * 60 * 1000;
+        api().lessons().then((l) => { lessons = l; tick(); }, () => { if (!lessons) body.replaceChildren(failed('your timetable')); });
+      };
+      reload();
       function tick() {
+        if (Date.now() > reloadAt) reload(); // cached by day, so this is cheap and picks up tomorrow at midnight
         if (!lessons) return;
         const S = sch();
         const st = S.dayState(lessons);
@@ -78,32 +84,34 @@
           const c = st.current;
           body.replaceChildren(
             h('div', { class: 'sm-now-main', style: accent(c) },
-              h('span', { class: 'sm-now-kicker' }, 'Now'),
+              h('span', { class: 'sm-now-kicker' }, ['Now', c.period].filter(Boolean).join(' · ')),
               h('strong', { class: 'sm-now-title' }, c.short),
-              h('span', { class: 'sm-now-meta' }, [`${S.clock(c.start)} – ${S.clock(c.end)}`, c.room].filter(Boolean).join(' · '))),
+              h('span', { class: 'sm-now-meta' }, [S.range(c.start, c.end), c.room].filter(Boolean).join(' · '))),
             h('div', { class: 'sm-now-clock' },
               h('span', { class: 'sm-now-count' }, S.countdown(st.secondsLeft)),
-              h('span', { class: 'sm-now-count-label' }, 'left')),
+              h('span', { class: 'sm-now-count-label' }, `left · ends ${S.clock(c.end)}`)),
             h('div', { class: 'sm-now-bar', style: accent(c) }, h('i', { style: { width: `${Math.min(100, st.progress * 100)}%` } })),
-            st.next ? h('p', { class: 'sm-now-next' }, 'Next: ', h('b', {}, st.next.short), ` at ${S.clock(st.next.start)}`, st.next.room ? ` in ${st.next.room}` : '') : h('p', { class: 'sm-now-next' }, 'Last class of the day'));
+            st.next
+              ? h('p', { class: 'sm-now-next' }, 'Next: ', h('b', {}, st.next.short), ` ${S.range(st.next.start, st.next.end)}`, st.next.room ? ` in ${st.next.room}` : '')
+              : h('p', { class: 'sm-now-next' }, `Last class of the day. School's out at ${S.clock(c.end)}.`));
         } else if (st.phase === 'before' || st.phase === 'break') {
           const n = st.next;
           body.replaceChildren(
             h('div', { class: 'sm-now-main', style: accent(n) },
-              h('span', { class: 'sm-now-kicker' }, st.phase === 'break' ? 'Break' : 'Before school'),
+              h('span', { class: 'sm-now-kicker' }, [st.phase === 'break' ? 'Break' : 'Before school', n.period ? `${n.period} next` : ''].filter(Boolean).join(' · ')),
               h('strong', { class: 'sm-now-title' }, n.short),
-              h('span', { class: 'sm-now-meta' }, [`starts ${S.clock(n.start)}`, n.room].filter(Boolean).join(' · '))),
+              h('span', { class: 'sm-now-meta' }, [S.range(n.start, n.end), n.room].filter(Boolean).join(' · '))),
             h('div', { class: 'sm-now-clock' },
               h('span', { class: 'sm-now-count' }, S.countdown(st.secondsLeft)),
-              h('span', { class: 'sm-now-count-label' }, 'until it starts')),
+              h('span', { class: 'sm-now-count-label' }, `until ${S.clock(n.start)}`)),
             h('div', { class: 'sm-now-bar', style: accent(n) }, h('i', { style: { width: `${Math.min(100, st.progress * 100)}%` } })));
         } else {
           const n = st.next;
           body.replaceChildren(
             h('div', { class: 'sm-now-main' },
-              h('span', { class: 'sm-now-kicker' }, st.phase === 'after' ? 'Done for today' : 'No classes'),
-              h('strong', { class: 'sm-now-title' }, n ? `${S.dayLabel(n.date)}, ${S.clock(n.start)}` : 'Nothing on your timetable'),
-              h('span', { class: 'sm-now-meta' }, n ? `First up: ${n.short}` : 'Enjoy the break')));
+              h('span', { class: 'sm-now-kicker' }, st.phase === 'after' ? 'Done for today' : 'No classes today'),
+              h('strong', { class: 'sm-now-title' }, n ? `${S.dayLabel(n.date)}, ${S.clock(n.start)}` : st.phase === 'after' ? 'See you next time' : 'Nothing on your timetable'),
+              h('span', { class: 'sm-now-meta' }, n ? `First up: ${n.short}` : 'No more classes on your timetable this week')));
         }
       }
       return { el: card('now', 'Now & next', body), tick };
@@ -111,21 +119,38 @@
 
     today() {
       const body = h('div', {});
+      let rows = []; // [li, lesson]
       fill(body, 'your timetable', async () => {
         const S = sch();
         const st = S.dayState(await api().lessons());
         if (!st.today.length) return h('p', { class: 'sm-empty' }, 'No lessons today.');
-        const t = S.toSecs(`${new Date().getHours()}:${new Date().getMinutes()}`);
-        return h('ol', { class: 'sm-today' }, st.today.map((l) =>
-          h('li', {
-            class: [S.toSecs(l.end) <= t ? 'past' : '', st.current === l ? 'now' : ''].join(' ').trim(),
-            style: { '--sm-subject': l.colour || 'var(--sm-accent)' },
-          },
-          h('span', { class: 'sm-today-time' }, S.clock(l.start)),
-          h('span', { class: 'sm-today-name' }, l.short),
-          h('span', { class: 'sm-today-room' }, l.room || ''))));
+        rows = st.today.map((l) => [
+          h('li', { style: { '--sm-subject': l.colour || 'var(--sm-accent)' } },
+            h('span', { class: 'sm-today-time' },
+              h('b', {}, S.clock(l.start)),
+              h('small', {}, `– ${S.clock(l.end)}`)),
+            h('span', { class: 'sm-today-name' },
+              l.short,
+              l.period ? h('small', {}, S.periodTag(l.period)) : null),
+            h('span', { class: 'sm-today-room' }, l.room || '')),
+          l,
+        ]);
+        mark();
+        return h('ol', { class: 'sm-today' }, rows.map(([li]) => li));
       });
-      return { el: card('today', "Today's lessons", body, h('a', { class: 'sm-card-link', href: '#?page=/timetable' }, 'Timetable', svg(ICONS.link))) };
+      // Past lessons fade and the current one lights up as the day goes on.
+      function mark() {
+        const S = sch();
+        const n = new Date();
+        const t = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds();
+        for (const [li, l] of rows) {
+          li.classList.toggle('past', S.toSecs(l.end) <= t);
+          li.classList.toggle('now', S.toSecs(l.start) <= t && t < S.toSecs(l.end));
+        }
+      }
+      let last = 0;
+      const tick = () => { if (Date.now() - last > 15000) { last = Date.now(); mark(); } };
+      return { el: card('today', "Today's lessons", body, h('a', { class: 'sm-card-link', href: '#?page=/timetable' }, 'Timetable', svg(ICONS.link))), tick };
     },
 
     due() {

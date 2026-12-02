@@ -221,3 +221,23 @@ html[data-sm-animate] .sm-dock-pop {
   color: var(--d-sub);
   font-size: 13px;
 }
+
+/* Your profile picture (SEQTA photo or your own) instead of initials. */
+.sm-dock-avatar.has-picture {
+  background-size: cover;
+  background-position: center;
+  background-color: var(--d-accent);
+}
+
+/* Your own links have no SEQTA icon: show their first letter in a tile. */
+.sm-dock-item span.sm-dock-letter {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  max-width: none;
+  border-radius: 7px;
+  background: var(--d-accent);
+  color: #11111b;
+  font: 800 12px/1 system-ui, sans-serif;
+}

@@ -89,8 +89,12 @@ html[data-sm-route-page] #main > :not(#sm-page) {
   border-color: transparent;
 }
 #sm-home .sm-icon-btn {
-  display: inline-grid;
-  place-items: center;
+  /* Flex, centred both ways. (Grid with place-items left the 16px icon in a
+     16px column pinned to the left edge: 8px off centre.) */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
   width: 34px;
   height: 34px;
   padding: 0;
@@ -99,6 +103,10 @@ html[data-sm-route-page] #main > :not(#sm-page) {
   background: var(--c-card);
   color: var(--c-sub);
   cursor: pointer;
+}
+#sm-home .sm-icon-btn svg {
+  display: block;
+  margin: 0 !important;
 }
 #sm-home .sm-icon-btn:hover:not(:disabled) {
   color: var(--c-text);
@@ -289,7 +297,7 @@ html[data-sm-route-page] #main > :not(#sm-page) {
 }
 #sm-home .sm-today li {
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: 76px 1fr auto;
   align-items: center;
   gap: 10px;
   padding: 7px 10px;
@@ -305,9 +313,28 @@ html[data-sm-route-page] #main > :not(#sm-page) {
   background: color-mix(in srgb, var(--sm-subject) 16%, transparent);
 }
 #sm-home .sm-today-time {
+  display: grid;
   color: var(--c-sub);
   font-variant-numeric: tabular-nums;
   font-size: 13px;
+  line-height: 1.25;
+}
+#sm-home .sm-today-time b {
+  color: var(--c-text);
+  font-weight: 650;
+}
+#sm-home .sm-today-time small {
+  font-size: 11.5px;
+}
+#sm-home .sm-today-name small {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--c-surface);
+  color: var(--c-sub);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 1px;
 }
 #sm-home .sm-today-name {
   font-weight: 600;

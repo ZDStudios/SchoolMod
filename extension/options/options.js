@@ -7,6 +7,7 @@
   $('ver').textContent = 'v' + chrome.runtime.getManifest().version;
   await SM.mountSeqtaControls($('seqta'));
   await SM.mountNavControls($('nav'));
+  await SM.mountProfileControls($('profile'));
   await SM.mountHomeControls($('home'));
   await SM.mountSidebarControls($('sidebar'));
 

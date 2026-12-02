@@ -94,21 +94,22 @@
       const st = S.dayState(lessons);
       let label, time = '', title = '';
       const subject = st.current || st.next;
+      const slot = (l) => [l.period, S.range(l.start, l.end)].filter(Boolean).join(', ');
       if (st.phase === 'lesson') {
-        label = st.current.short;
+        label = `${st.current.short} · ends ${S.clock(st.current.end)}`;
         time = S.countdown(st.secondsLeft);
-        title = `${st.current.name} until ${S.clock(st.current.end)}` + (st.next ? `\nNext: ${st.next.name} at ${S.clock(st.next.start)}` : '\nLast class today');
+        title = `${st.current.name} (${slot(st.current)})` + (st.next ? `\nNext: ${st.next.name} at ${S.clock(st.next.start)}` : '\nLast class today');
       } else if (st.phase === 'break') {
-        label = `Break · ${st.next.short}`;
+        label = `Break · ${st.next.short} at ${S.clock(st.next.start)}`;
         time = S.countdown(st.secondsLeft);
-        title = `${st.next.name} starts at ${S.clock(st.next.start)}`;
+        title = `Next: ${st.next.name} (${slot(st.next)})`;
       } else if (st.phase === 'before') {
-        label = `School starts · ${st.next.short}`;
+        label = `${st.next.short} at ${S.clock(st.next.start)}`;
         time = S.countdown(st.secondsLeft);
-        title = `${st.next.name} at ${S.clock(st.next.start)}`;
-      } else if (st.phase === 'after' && st.next) {
-        label = `Done · ${S.dayLabel(st.next.date)} ${S.clock(st.next.start)}`;
-        title = `First up: ${st.next.name}`;
+        title = `First class: ${st.next.name} (${slot(st.next)})`;
+      } else if (st.phase === 'after') {
+        label = st.next ? `Done · ${S.dayLabel(st.next.date)} ${S.clock(st.next.start)}` : 'Done for today';
+        title = st.next ? `First up: ${st.next.name} (${slot(st.next)})` : 'No more classes on your timetable this week';
       } else {
         label = 'No classes';
       }
