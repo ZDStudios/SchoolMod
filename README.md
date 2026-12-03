@@ -95,13 +95,14 @@ Powered by **BetterEP+**. It's in the code, but switched off in the published ex
 
 ## Install
 
-SchoolMod isn't on the Chrome Web Store yet, so for now you load it yourself. It takes a minute:
+**[Add SchoolMod from the Chrome Web Store](https://chromewebstore.google.com/detail/schoolmod/aoahflboekgagkeohcghjdlebinpnhib)**. It works in Chrome and Edge.
+
+To run the latest code instead (for testing changes), load it yourself:
 
 1. [Download this repository](https://github.com/ZDStudios/SchoolMod/archive/refs/heads/v3-extension.zip) and unzip it.
 2. Open `chrome://extensions` (in Edge: `edge://extensions`).
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the `extension` folder.
-5. Pin SchoolMod from the puzzle-piece menu, then open SEQTA.
 
 ### Turning it on for your school
 
