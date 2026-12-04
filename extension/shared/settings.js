@@ -70,7 +70,10 @@
   SM.OWN_PAGES = [
     { key: 'schoolmod-home', label: 'Home', route: '/schoolmod' },
     { key: 'schoolmod-games', label: 'Games', route: '/schoolmod-games' },
+    { key: 'schoolmod-people', label: 'People', route: '/schoolmod-people' },
   ];
+  /** The setting that switches each SchoolMod page on. */
+  const PAGE_SETTING = { 'schoolmod-home': 'home', 'schoolmod-games': 'games', 'schoolmod-people': 'people' };
 
   /** This school's SEQTA menu: the real one once seen, else the typical one. */
   SM.getMenu = async function () {
@@ -87,7 +90,7 @@
    */
   SM.dockCatalogue = function (menu, s) {
     return [
-      ...SM.OWN_PAGES.filter((p) => (p.key === 'schoolmod-games' ? s.games : s.home)).map((p) => ({ key: p.key, label: p.label, kind: 'schoolmod' })),
+      ...SM.OWN_PAGES.filter((p) => s[PAGE_SETTING[p.key]]).map((p) => ({ key: p.key, label: p.label, kind: 'schoolmod' })),
       ...menu.map((m) => ({ key: m.key, label: m.label, kind: 'seqta' })),
       ...(s.dockLinks || []).map((l) => ({ key: 'link:' + l.id, label: l.name || l.url, kind: 'link', url: l.url })),
     ];
@@ -102,7 +105,7 @@
     const all = SM.dockCatalogue(menu, s).map((i) => i.key);
     if (Array.isArray(s.dock)) return s.dock.filter((k) => all.includes(k));
     const seqta = menu.map((m) => m.key).filter((k) => k !== 'welcome').slice(0, 8);
-    return [...(s.home ? ['schoolmod-home'] : []), ...seqta, ...(s.games ? ['schoolmod-games'] : [])];
+    return [...(s.home ? ['schoolmod-home'] : []), ...seqta, ...(s.games ? ['schoolmod-games'] : []), ...(s.people ? ['schoolmod-people'] : [])];
   };
 
   SM.AVATARS = [
@@ -149,8 +152,9 @@
     dock: null, // keys shown in the dock, in order; null = chosen automatically (SM.dockOrder)
     dockLabels: {}, // key -> your own name for it
     dockLinks: [], // your own dock items: [{ id, name, url }]
-    avatar: 'initials', // see SM.AVATARS
+    avatar: 'photo', // see SM.AVATARS: your own SEQTA photo unless you pick otherwise (initials if there's none)
     games: true, // the Games page (arcade)
+    people: true, // the People page: everyone you can message
     hiddenMenu: [], // SEQTA sidebar data-keys to hide
     hideSentenceGenerator: false,
     hideMessageOfTheDay: false,

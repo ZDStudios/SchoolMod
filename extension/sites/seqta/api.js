@@ -256,6 +256,17 @@
       });
     });
 
+  /**
+   * Everyone you can message: mode "student", "staff" or "tutor". The same list
+   * SEQTA's "New message" window loads. Students carry firstname, surname,
+   * year, rollgroup, house; staff carry firstname, surname, xx_display.
+   */
+  const people = (mode) =>
+    cached('people:' + mode, 30 * MIN, async () => {
+      const list = await post('/seqta/student/load/message/people', { mode });
+      return Array.isArray(list) ? list : [];
+    });
+
   /** Drop everything cached, e.g. from the home page's refresh button. */
   function clear() {
     try {
@@ -263,5 +274,5 @@
     } catch { /* fine */ }
   }
 
-  SM.seqtaApi = { me, photo, colours, lessons, day, subjectMarks, findAssessment, subjects, upcoming, grades, notices, clear };
+  SM.seqtaApi = { me, photo, colours, lessons, day, subjectMarks, findAssessment, people, subjects, upcoming, grades, notices, clear };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

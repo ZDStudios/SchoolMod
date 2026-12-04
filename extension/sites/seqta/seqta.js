@@ -166,7 +166,12 @@
 
   // 2. Then load the real settings and keep in sync with the popup/options.
   const real = (s) => (looksLikeSeqta() ? apply(s) : apply({ ...s, enabled: false }));
-  SM.getSeqta().then((s) => {
+  SM.getSeqta().then(async (s) => {
+    // 3.8: the dock shows your SEQTA photo by default. Earlier versions saved
+    // "initials" into everyone's settings, so switch those over once.
+    if (!s.avatarPhotoDefault) {
+      s = await SM.setSeqta({ avatarPhotoDefault: true, ...(s.avatar === 'initials' ? { avatar: 'photo' } : {}) }).catch(() => s);
+    }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => real(s), { once: true });
     else real(s);
   });

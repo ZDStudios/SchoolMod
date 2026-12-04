@@ -22,7 +22,8 @@ SEQTA LEARN
 • Bottom dock: SEQTA's menu as a bar along the bottom. Reorder it, rename items, hide pages your school doesn't use, or add your own links.
 • Every SEQTA page redesigned: Messages, Assessments, Courses, Documents, Notices, Reports, Timetable and Dashboard.
 • Five themes (Mocha, Latte, AMOLED, Ocean or SEQTA's own), ten accent colours, glass panels and animated backgrounds, or your own picture.
-• A new notification bell, quick search (Ctrl+K), and your profile picture in the dock.
+• A new notification bell, quick search (Ctrl+K), and your SEQTA photo (or your own picture) in the dock.
+• People: everyone you can message, with your year first. Search by name, roll group or house.
 • All settings are inside SEQTA. Pick a theme and watch it change.
 • Arcade: 14 quick games for a break (Snake, Merge, Bricks, Rally, Mines, Glide, Stack, Pairs, Echo, Dodge, Climb, Switch, Type Rain and Sprint). High scores stay on your device.
 
@@ -60,7 +61,7 @@ SchoolMod improves the look and usability of the learning websites students use 
 **Remote code**: No, I am not using remote code. (All JavaScript and CSS is in the package, and it loads nothing from other servers.)
 
 **Data usage**. Tick what the extension handles:
-- ☑ Personally identifiable information (name and student ID, read from SEQTA and shown only in the page)
+- ☑ Personally identifiable information (the student's name and ID, and the names, years, roll groups and houses of the people they can message, read from SEQTA and shown only in the page)
 - ☑ Personal communications (titles of new SEQTA messages, shown in the notification bell)
 - ☑ Website content (reads the student's own timetable, assessments and notices from SEQTA to display them)
 - Leave everything else unticked.

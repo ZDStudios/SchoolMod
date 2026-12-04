@@ -1,6 +1,6 @@
 # SchoolMod privacy policy
 
-_Last updated: 2 December 2026_
+_Last updated: 4 December 2026_
 
 SchoolMod is a browser extension that changes how SEQTA Learn and Mathspace look, and adds a home page, a class countdown and games to SEQTA. This page explains what it does with your information. Short version: **everything stays in your browser. SchoolMod has no server, no accounts, no analytics and no ads.**
 
@@ -12,6 +12,7 @@ On your school's SEQTA Learn site, while you're signed in, SchoolMod reads some 
 - your timetable and subject colours (for the countdown and "Today's lessons")
 - your upcoming and marked assessments (for "Due soon" and "Grade average")
 - today's notices and your SEQTA notifications, such as new message titles (for Home and the notification bell)
+- the list of students and staff you can send messages to (names, year, roll group and house), the same list SEQTA's "New message" window loads (for the People page)
 
 It reads this with the same requests SEQTA's own pages make, using the session you're already signed in with. It only ever reads. It never changes or submits anything in SEQTA.
 
@@ -19,7 +20,7 @@ On Mathspace, SchoolMod only changes how the pages look.
 
 ## Where that information goes
 
-**Nowhere.** SchoolMod sends none of it to the developer or to anyone else.
+**Nowhere.** SchoolMod sends none of it to the developer or to anyone else, and it never loads other people's photos.
 
 - Information read from SEQTA is kept for a few minutes in the open tab's temporary storage (sessionStorage), so pages load faster. It's gone when you close the tab.
 - Your settings (theme, dock layout, widgets and so on) are saved with Chrome's storage. If Chrome sync is on, Chrome syncs them between your own devices, just like any other extension's settings.

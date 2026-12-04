@@ -1,0 +1,198 @@
+/* SchoolMod People page (people.js). Scoped under #sm-people, like Home and Games. */
+#sm-people {
+  --p-card: rgba(var(--sm-mantle, 255, 255, 255), var(--sm-glass, 1));
+  --p-text: rgb(var(--sm-text, 30, 30, 46));
+  --p-sub: rgb(var(--sm-sub, 108, 111, 133));
+  --p-line: rgba(var(--sm-text, 30, 30, 46), 0.09);
+  --p-raise: rgba(var(--sm-text, 30, 30, 46), 0.05);
+  --p-accent: var(--sm-accent, #1e66f5);
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  padding: 8px 24px 32px;
+  color: var(--p-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+#sm-people * {
+  box-sizing: border-box;
+}
+#sm-people .sm-people-loading,
+#sm-people .sm-people-empty {
+  margin: 40px 0;
+  color: var(--p-sub);
+  text-align: center;
+}
+#sm-people .sm-people-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 10px 0 16px;
+}
+#sm-people .sm-people-head h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+}
+#sm-people .sm-people-head p {
+  margin: 4px 0 0;
+  color: var(--p-sub);
+}
+#sm-people .sm-people-count {
+  color: var(--p-sub);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* tabs */
+#sm-people .sm-people-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 12px;
+  border: 1px solid var(--p-line);
+  border-radius: 999px;
+  background: var(--p-card);
+  backdrop-filter: blur(14px);
+}
+#sm-people .sm-people-tabs button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--p-sub);
+  font: 650 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#sm-people .sm-people-tabs button[aria-selected='true'] {
+  background: var(--p-accent);
+  color: #11111b;
+}
+
+/* search + filters */
+#sm-people .sm-people-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+#sm-people .sm-people-searchwrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+  padding: 0 12px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-card);
+  color: var(--p-sub);
+}
+#sm-people .sm-people-searchwrap:focus-within {
+  border-color: var(--p-accent);
+}
+#sm-people .sm-people-search {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--p-text);
+  font: 500 14px/1 system-ui, sans-serif;
+  outline: none;
+}
+#sm-people .sm-people-select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-card);
+  color: var(--p-text);
+  font: 600 13px/1 system-ui, sans-serif;
+}
+
+/* cards */
+#sm-people .sm-people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#sm-people .sm-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--p-line);
+  border-radius: 16px;
+  background: var(--p-card);
+  backdrop-filter: blur(14px);
+}
+#sm-people .sm-person.you {
+  border-color: var(--p-accent);
+  box-shadow: 0 0 0 1px var(--p-accent);
+}
+#sm-people .sm-person-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sm-person) 28%, transparent);
+  color: var(--sm-person);
+  font: 800 15px/1 system-ui, sans-serif;
+}
+#sm-people .sm-person-text {
+  min-width: 0;
+}
+#sm-people .sm-person-text b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sm-people .sm-person-you {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--p-accent);
+  color: #11111b;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+#sm-people .sm-person-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+#sm-people .sm-person-facts span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--p-raise);
+  color: var(--p-sub);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+#sm-people .sm-people-more {
+  display: block;
+  margin: 18px auto 0;
+}
+#sm-people .sm-people-more {
+  padding: 9px 18px;
+  border: 1px solid var(--p-line);
+  border-radius: 999px;
+  background: var(--p-card);
+  color: var(--p-text);
+  font: 650 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#sm-people .sm-people-more:hover {
+  border-color: var(--p-accent);
+}
