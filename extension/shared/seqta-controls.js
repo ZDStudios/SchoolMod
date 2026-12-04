@@ -14,6 +14,8 @@
   const TOGGLES = [
     ['enabled', 'SchoolMod on SEQTA', 'Turn off to see SEQTA exactly as normal'],
     ['bellPill', 'Class countdown', 'Time left in your lesson, from your own timetable'],
+    ['extrasEverywhere', 'Countdown and bell on every page', 'Off: the countdown shows on Home only and the bell sits in the dock'],
+    ['assessAverage', 'Averages on Assessments', "Your subject's average at the top of its assessments, and your overall average on Upcoming"],
     ['search', 'Quick search', 'Press Ctrl+K or / on SEQTA to jump anywhere'],
     ['skin', "Restyle SEQTA's pages", 'Messages, Courses, Assessments, Documents, Notices and Reports redesigned, not just recoloured'],
     ['notifications', 'SchoolMod notifications', "A new bell and panel in place of SEQTA's"],

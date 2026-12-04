@@ -135,6 +135,53 @@
       return lists.flat().filter((a) => a.due).sort((a, b) => (a.due < b.due ? -1 : 1));
     });
 
+  /** Past (marked) assessments for one subject, as SEQTA sends them. */
+  const pastFor = (programme, metaclass) =>
+    cached(`past:${programme}:${metaclass}`, 30 * MIN, async () => {
+      const { id } = await me();
+      return post('/seqta/student/assessment/list/past', { programme: Number(programme), metaclass: Number(metaclass), student: id });
+    });
+
+  /**
+   * Every assessment in a past-list payload: { id, title, mark, classAvg }.
+   * mark is SEQTA's own overall result for the task (tasks[].results.percentage),
+   * falling back to the mean of its criteria; classAvg is the class's average
+   * on it when SEQTA shares one. Both null when unmarked.
+   */
+  function pastItems(data) {
+    const results = new Map((data?.tasks || []).map((t) => [t.id, t.results || {}]));
+    const out = [];
+    for (const syl of data?.syllabus || []) {
+      for (const a of syl.assessments || []) {
+        const r = results.get(a.id) || {};
+        const crit = (a.criteria || []).map((c) => Number(c.percentage)).filter((n) => Number.isFinite(n));
+        const own = Number(r.percentage);
+        const cls = Number(r.stats?.avg);
+        out.push({
+          id: a.id,
+          title: a.title || '',
+          mark: Number.isFinite(own) ? own : crit.length ? crit.reduce((x, y) => x + y, 0) / crit.length : null,
+          classAvg: Number.isFinite(cls) ? cls : null,
+        });
+      }
+    }
+    return out;
+  }
+
+  /** One subject's average: { average, classAverage, count, colour }. null averages when nothing's marked. */
+  async function subjectMarks(programme, metaclass) {
+    const [data, subs, cols] = await Promise.all([pastFor(programme, metaclass), subjects().catch(() => []), colours().catch(() => ({}))]);
+    const marked = pastItems(data).filter((i) => i.mark != null);
+    const mean = (xs) => (xs.length ? xs.reduce((x, y) => x + y, 0) / xs.length : null);
+    const s = subs.find((x) => String(x.programme) === String(programme) && String(x.metaclass) === String(metaclass));
+    return {
+      average: mean(marked.map((i) => i.mark)),
+      classAverage: mean(marked.map((i) => i.classAvg).filter((v) => v != null)),
+      count: marked.length,
+      colour: s ? cols[s.code] || null : null,
+    };
+  }
+
   /**
    * Average of your marked work, overall and per subject. Each assessment's
    * mark is the mean of its criteria percentages (the same rule the SchoolMod
@@ -142,17 +189,11 @@
    */
   const grades = () =>
     cached('grades', 30 * MIN, async () => {
-      const [{ id }, subs, cols] = await Promise.all([me(), subjects(), colours().catch(() => ({}))]);
+      const [subs, cols] = await Promise.all([subjects(), colours().catch(() => ({}))]);
       const per = await Promise.all(
         subs.map(async (s) => {
-          const data = await post('/seqta/student/assessment/list/past', { programme: s.programme, metaclass: s.metaclass, student: id }).catch(() => null);
-          const marks = [];
-          for (const syl of data?.syllabus || []) {
-            for (const a of syl.assessments || []) {
-              const crit = (a.criteria || []).map((c) => Number(c.percentage)).filter((n) => Number.isFinite(n));
-              if (crit.length) marks.push(crit.reduce((x, y) => x + y, 0) / crit.length);
-            }
-          }
+          const data = await pastFor(s.programme, s.metaclass).catch(() => null);
+          const marks = pastItems(data).map((i) => i.mark).filter((m) => m != null);
           return { subject: s.title, code: s.code, colour: cols[s.code] || null, marks };
         })
       );
@@ -166,6 +207,35 @@
         subjects: subjectsWithMarks.map(({ marks, ...rest }) => rest).sort((a, b) => b.average - a.average),
       };
     });
+
+  /**
+   * Find an assessment from words in a notification ("New assessment: Algebra
+   * Test", "Mathematics"...). Looks through upcoming and marked work in this
+   * period's subjects. Returns { path, title } (title null when only the
+   * subject matched), or null.
+   */
+  async function findAssessment(texts) {
+    const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const wants = [].concat(texts).map(norm).filter((t) => t.length >= 3);
+    if (!wants.length) return null;
+    const subs = await subjects().catch(() => []);
+    const pathOf = (s) => `/assessments/${s.programme}:${s.metaclass}`;
+    const candidates = (await upcoming().catch(() => [])).map((a) => ({ title: a.title, path: a.path, id: a.id }));
+    const pasts = await Promise.all(subs.map((s) => pastFor(s.programme, s.metaclass).then((d) => ({ s, d }), () => ({ s, d: null }))));
+    for (const { s, d } of pasts) for (const i of pastItems(d)) candidates.push({ title: i.title, path: pathOf(s), id: i.id });
+    const score = (title) => {
+      const t = norm(title);
+      if (t.length < 3) return 0;
+      if (wants.includes(t)) return 3;
+      if (wants.some((w) => w.includes(t))) return 2;
+      if (wants.some((w) => t.includes(w))) return 1;
+      return 0;
+    };
+    const best = candidates.map((c) => ({ ...c, sc: score(c.title) })).filter((c) => c.sc).sort((x, y) => y.sc - x.sc)[0];
+    if (best) return { path: best.path, title: best.title, id: best.id ?? null };
+    const subj = subs.find((s) => wants.some((w) => w.includes(norm(SM.schedule.subjectName(s.title)))));
+    return subj ? { path: pathOf(subj), title: null } : null;
+  }
 
   /** Today's notices, as plain text (SEQTA sends HTML; it's never inserted as HTML). */
   const notices = () =>
@@ -193,5 +263,5 @@
     } catch { /* fine */ }
   }
 
-  SM.seqtaApi = { me, photo, colours, lessons, day, subjects, upcoming, grades, notices, clear };
+  SM.seqtaApi = { me, photo, colours, lessons, day, subjectMarks, findAssessment, subjects, upcoming, grades, notices, clear };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

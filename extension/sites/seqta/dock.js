@@ -22,6 +22,7 @@
 
   const ICON = {
     more: '<svg width="22" height="22" viewBox="0 0 24 24"><g style="fill: currentcolor;"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg>',
+    bell: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
     gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   };
 
@@ -118,7 +119,7 @@
     const seqtaMenu = all.filter((i) => !i.key.startsWith('schoolmod-')).map(({ key, label }) => ({ key, label }));
     const order = SM.dockOrder(seqtaMenu, settings);
 
-    const sig = JSON.stringify([items.map((i) => [i.key, i.label, i.subs.length]), order, settings.dockLabels, settings.dockLinks, settings.avatar, readIds()]);
+    const sig = JSON.stringify([items.map((i) => [i.key, i.label, i.subs.length]), order, settings.dockLabels, settings.dockLinks, settings.avatar, readIds(), settings.notifications, settings.extrasEverywhere]);
     if (dock?.isConnected && sig === signature) return syncActive();
     signature = sig;
 
@@ -138,6 +139,13 @@
 
     const settingsBtn = h('button', { class: 'sm-dock-item', 'data-key': 'schoolmod-settings', title: 'SchoolMod settings' }, svg(ICON.gear), h('span', {}, 'SchoolMod'));
     const ids = idChip(readIds());
+    // With "Countdown and bell on every page" off, the bell lives here instead.
+    let bell = null;
+    if (settings.notifications && !settings.extrasEverywhere) {
+      bell = h('button', { class: 'sm-dock-item sm-dock-bell', title: 'Notifications', 'aria-label': 'Notifications' },
+        svg(ICON.bell), h('span', {}, 'Alerts'), h('span', { class: 'sm-notif-count', hidden: true }));
+      bell.addEventListener('click', () => SM.notify?.toggle(true));
+    }
     settingsBtn.addEventListener('click', () => go('/schoolmod-settings'));
 
     const me = h('button', { class: 'sm-dock-me', title: 'You', 'aria-haspopup': 'menu' }, h('span', { class: 'sm-dock-avatar' }, '·'));
@@ -155,9 +163,10 @@
 
     dock = h('nav', { class: 'sm-dock', 'aria-label': 'SEQTA' },
       h('div', { class: 'sm-dock-items' }, pinned.map(button), moreBtn),
-      h('div', { class: 'sm-dock-end' }, ids, settingsBtn, me));
+      h('div', { class: 'sm-dock-end' }, ids, bell, settingsBtn, me));
     html.appendChild(dock); // <html>, not <body>: SEQTA rebuilds body
     syncActive();
+    SM.notify?.repaint?.(); // fill in the bell's count
   }
 
   /**

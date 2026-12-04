@@ -36,6 +36,7 @@
     html.toggleAttribute('data-sm-hide-sentence', on && s.hideSentenceGenerator);
     html.toggleAttribute('data-sm-hide-motd', on && s.hideMessageOfTheDay);
     html.toggleAttribute('data-sm-skin', on && s.skin && s.theme !== 'native');
+    html.toggleAttribute('data-sm-everywhere', on && s.extrasEverywhere);
     html.style.setProperty('--sm-accent', s.accent || '#89b4fa');
     hideMenuItems(on ? s.hiddenMenu : []);
     if (on && s.wallpaper === 'image') loadWallpaperImage();
@@ -47,6 +48,7 @@
     SM.dock.apply(s); // bottom navigation (or none, for the sidebar layout)
     SM.notify.apply(s); // SchoolMod's notification bell
     SM.brand.apply(s); // tab icon/title, logo, themed notice and message text
+    SM.assess.apply(s); // averages on the Assessments pages
     try { localStorage.setItem(CACHE, JSON.stringify(s)); } catch { /* storage blocked: fine */ }
   }
 

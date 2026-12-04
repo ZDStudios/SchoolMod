@@ -68,7 +68,8 @@ SchoolMod rebuilds how SEQTA is laid out, not just its colours. Navigation moves
   - **Grade average:** an overall ring plus a bar for every subject
   - **Notices** for today, and your own **shortcuts**
 - **Games:** an arcade with 14 quick games: Snake, Merge, Bricks, Rally, Mines, Glide, Stack, Pairs, Echo, Dodge, Climb, Switch, Type Rain and Sprint. High scores stay on your device, and everything stops the moment you leave the page.
-- **Class countdown:** a pill in the header (`Science · ends 11:50 am  12:34`), worked out from **your own timetable**, with each lesson's period and start and end times on Home. Breaks like recess and lunch come from the gaps between lessons, so there are no bell times to set up, at any school.
+- **Class countdown:** a pill in the header (`Science · ends 11:50 am  12:34`), worked out from **your own timetable**, with each lesson's period and start and end times on Home. Breaks like recess and lunch come from the gaps between lessons, so there are no bell times to set up, at any school. It shows on Home; switch on "Countdown and bell on every page" to keep it in the header everywhere (the notification bell otherwise sits in the dock).
+- **Assessments with averages:** your average for each subject at the top of its assessments, next to the class average, and your overall average on Upcoming. Notifications about an assessment open that exact assessment.
 - **Quick search:** press `Ctrl+K` or `/` to jump to any page, subject or assessment.
 - **Glass look:** see-through cards and dock over a background (Aurora, Dusk, Lagoon or your own picture), with a slow drift you can turn off.
 - **Five themes** (Mocha, Latte, AMOLED, Ocean or SEQTA's own) and ten accent colours.

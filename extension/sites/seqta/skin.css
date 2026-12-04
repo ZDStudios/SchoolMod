@@ -1353,3 +1353,89 @@ html[data-sm-brand][data-sm-nav='dock'] h1#title {
   background-position: 26px center !important;
   background-repeat: no-repeat !important;
 }
+
+/* ===================================================================
+ * Countdown and bell: on Home only unless "on every page" is on.
+ * The bell then lives in the dock (dock layout) instead.
+ * =================================================================== */
+html:not([data-sm-everywhere]):not([data-sm-route='/schoolmod']) .sm-bell {
+  display: none !important;
+}
+html:not([data-sm-everywhere])[data-sm-nav='dock'] .sm-notif-btn,
+html:not([data-sm-everywhere]):not([data-sm-nav='dock']):not([data-sm-route='/schoolmod']) .sm-notif-btn {
+  display: none !important;
+}
+/* With the floating bell hidden, the countdown can sit in the corner. */
+html:not([data-sm-everywhere])[data-sm-nav='dock'] .sm-bell {
+  right: 18px;
+}
+/* Opened from the dock: the panel rises from the bottom right. */
+.sm-notif-panel.from-dock {
+  top: auto;
+  bottom: calc(var(--sm-dock-h, 68px) + var(--sm-dock-gap, 12px) * 2 + 6px);
+  right: 18px;
+  animation-name: sm-notif-up;
+}
+@keyframes sm-notif-up {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+}
+.sm-dock-bell {
+  position: relative;
+}
+.sm-dock-bell .sm-notif-count {
+  top: 2px;
+  right: 10px;
+}
+
+/* ===================================================================
+ * Average card at the top of SEQTA's Assessments lists (assess.js)
+ * =================================================================== */
+.sm-avg {
+  --a-text: rgb(var(--sm-text, 30, 30, 46));
+  --a-sub: rgb(var(--sm-sub, 108, 111, 133));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 10px 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(var(--sm-text, 30, 30, 46), 0.09);
+  border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--sm-avg-colour) 16%, transparent), rgba(var(--sm-text, 30, 30, 46), 0.03));
+  color: var(--a-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.sm-avg-ring {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(var(--sm-mantle, 255, 255, 255)) 76%, transparent 78%),
+    conic-gradient(var(--sm-avg-colour) var(--sm-avg), rgba(var(--sm-text, 30, 30, 46), 0.12) 0);
+}
+.sm-avg-ring span {
+  font: 800 15px/1 system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+.sm-avg-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.sm-avg-text b {
+  font: 750 14px/1.2 system-ui, sans-serif;
+}
+.sm-avg-text small {
+  color: var(--a-sub);
+  font: 500 12.5px/1.3 system-ui, sans-serif;
+}
+
+.sm-avg-class {
+  font-weight: 600 !important;
+}
+.sm-avg-class .up { color: #40a02b; }
+.sm-avg-class .down { color: #d20f39; }
+html[data-sm-theme]:not([data-sm-theme='latte']) .sm-avg-class .up { color: #a6e3a1; }
+html[data-sm-theme]:not([data-sm-theme='latte']) .sm-avg-class .down { color: #f38ba8; }

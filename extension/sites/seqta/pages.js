@@ -68,6 +68,7 @@
 
   function sync() {
     const route = routeNow();
+    html.setAttribute('data-sm-route', route || ''); // CSS keys off it (e.g. countdown on Home only)
     const def = settings?.enabled ? pages.get(route) : null;
     const on = !!(def && def.enabled(settings));
     html.toggleAttribute('data-sm-route-page', on);

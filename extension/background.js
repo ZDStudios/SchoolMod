@@ -12,7 +12,7 @@
  */
 importScripts('shared/settings.js');
 
-const SEQTA_JS = ["shared/settings.js", "shared/seqta-controls.js", "sites/seqta/schedule.js", "sites/seqta/api.js", "sites/seqta/pages.js", "sites/seqta/home.js", "sites/seqta/games.js", "sites/seqta/games-more.js", "sites/seqta/settings-page.js", "sites/seqta/dock.js", "sites/seqta/notify.js", "sites/seqta/brand.js", "sites/seqta/search.js", "sites/seqta/seqta.js"];
+const SEQTA_JS = ["shared/settings.js", "shared/seqta-controls.js", "sites/seqta/schedule.js", "sites/seqta/api.js", "sites/seqta/pages.js", "sites/seqta/home.js", "sites/seqta/games.js", "sites/seqta/games-more.js", "sites/seqta/settings-page.js", "sites/seqta/dock.js", "sites/seqta/notify.js", "sites/seqta/assess.js", "sites/seqta/brand.js", "sites/seqta/search.js", "sites/seqta/seqta.js"];
 const SEQTA_CSS = ["sites/seqta/seqta.css", "sites/seqta/look.css", "sites/seqta/home.css", "sites/seqta/games.css", "sites/seqta/dock.css", "sites/seqta/skin.css"];
 const scriptId = (host) => `seqta:${host}`;
 

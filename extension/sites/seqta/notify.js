@@ -68,9 +68,20 @@
     const inner = n[n.type] || Object.values(n).find((v) => v && typeof v === 'object') || {};
     const kind = /message/i.test(n.type) ? 'message' : /assess|task|homework|coneqt/i.test(n.type) ? 'assessment' : /notice/i.test(n.type) ? 'notice' : /report/i.test(n.type) ? 'report' : 'other';
     const route = { message: '/messages', assessment: '/assessments/upcoming', notice: '/notices', report: '/reports' }[kind] || null;
+    // Some notification types carry the subject's ids: look for them anywhere inside.
+    const ids = {};
+    (function find(v, depth) {
+      if (!v || typeof v !== 'object' || depth > 4) return;
+      for (const [k, x] of Object.entries(v)) {
+        if (/programme/i.test(k) && /^\d+$/.test(String(x))) ids.programme ??= String(x);
+        else if (/metaclass/i.test(k) && /^\d+$/.test(String(x))) ids.metaclass ??= String(x);
+        else find(x, depth + 1);
+      }
+    })(n, 0);
     return {
       id: String(n.notificationID),
       kind,
+      path: ids.programme && ids.metaclass ? `/assessments/${ids.programme}:${ids.metaclass}` : null,
       title: String(inner.title || inner.subject || n.type || 'Notification'),
       sub: String(inner.subtitle || inner.from || ''),
       when: new Date(String(n.timestamp || '').replace(' ', 'T')).getTime() || 0,
@@ -101,7 +112,7 @@
     if (btn?.isConnected) return;
     btn = h('button', { class: 'sm-notif-btn', type: 'button', title: 'Notifications', 'aria-label': 'Notifications', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' },
       svg(ICON.bell), h('span', { class: 'sm-notif-count', hidden: true }));
-    btn.addEventListener('click', toggle);
+    btn.addEventListener('click', () => toggle(false));
     panel = h('section', { class: 'sm-notif-panel', role: 'dialog', 'aria-label': 'Notifications', hidden: true });
     // <html>, not <body>: SEQTA rebuilds body as it boots.
     html.append(btn, panel);
@@ -116,9 +127,10 @@
 
   function paint() {
     if (!btn) return;
-    const count = btn.querySelector('.sm-notif-count');
-    count.hidden = !items.length;
-    count.textContent = items.length > 9 ? '9+' : String(items.length);
+    for (const count of document.querySelectorAll('.sm-notif-btn .sm-notif-count, .sm-dock-bell .sm-notif-count')) {
+      count.hidden = !items.length;
+      count.textContent = items.length > 9 ? '9+' : String(items.length);
+    }
     btn.title = items.length ? `${items.length} notification${items.length === 1 ? '' : 's'}` : 'No new notifications';
     if (panel.hidden) return;
 
@@ -128,7 +140,7 @@
       const g = groupOf(it.when);
       if (g !== lastGroup) rows.push(h('li', { class: 'sm-notif-group' }, (lastGroup = g)));
       const row = h('li', {},
-        h('a', { class: 'sm-notif-item', href: it.route ? `#?page=${it.route}` : null, onclick: () => close() },
+        h('a', { class: 'sm-notif-item', href: it.route ? `#?page=${it.route}` : '#', onclick: (e) => { e.preventDefault(); close(); go(it); } },
           h('span', { class: 'sm-notif-icon' }, svg(ICON[it.kind] || ICON.bell)),
           h('span', { class: 'sm-notif-body' },
             h('span', { class: 'sm-notif-title' }, it.title),
@@ -155,8 +167,41 @@
         : null);
   }
 
-  function open() {
+  /** Where SEQTA's own bell links each notification ({ id: "#?page=..." }), read when the panel opens. */
+  let seqtaLinks = {};
+  async function readSeqtaLinks() {
+    await withSeqtaBell((wrap) => {
+      for (const a of wrap.querySelectorAll('a[data-id]')) seqtaLinks[a.dataset.id] = a.getAttribute('href') || '';
+      return true;
+    });
+  }
+  const pageOf = (href) => new URLSearchParams(String(href || '').replace(/^.*?#\??/, '')).get('page');
+
+  /**
+   * Open what a notification is about. Assessments need more than a link:
+   * SEQTA never puts the chosen assessment in the address, so SM.assess opens
+   * the subject's page and selects it there.
+   */
+  function go(it) {
+    const link = seqtaLinks[it.id] || '';
+    const seqtaPage = pageOf(link);
+    // SEQTA's own link already names one assessment (…&item=<id>): use it as is.
+    if (/^\/assessments\/(?:[^/]+\/)?\d+:\d+/.test(seqtaPage || '') && /[?&]item=\d+/.test(link)) {
+      location.hash = link.slice(link.indexOf('#'));
+      return;
+    }
+    if (it.kind === 'assessment' || /^\/assessments\//.test(seqtaPage || '')) {
+      const path = it.path || (/^\/assessments\/(?:[^/]+\/)?\d+:\d+/.test(seqtaPage || '') ? seqtaPage : null);
+      return SM.assess?.open({ path, title: it.title, subject: it.sub });
+    }
+    const page = seqtaPage || it.route;
+    if (page) SM.pages.go(page);
+  }
+
+  function open(fromDock) {
+    panel.classList.toggle('from-dock', !!fromDock);
     panel.hidden = false;
+    readSeqtaLinks().catch(() => {});
     btn.setAttribute('aria-expanded', 'true');
     btn.classList.remove('has-new');
     paint();
@@ -167,7 +212,7 @@
     panel.hidden = true;
     btn.setAttribute('aria-expanded', 'false');
   }
-  const toggle = () => (panel.hidden ? open() : close());
+  const toggle = (fromDock) => (panel.hidden || panel.classList.contains('from-dock') !== !!fromDock ? open(fromDock) : close());
 
   /* ---------- dismiss / clear, done by SEQTA's own bell ---------- */
   // SEQTA only builds its list while its bell is open, so open it (it's
@@ -210,13 +255,16 @@
   // Close on outside click or Escape.
   addEventListener('mousedown', (e) => {
     if (!panel || panel.hidden) return;
-    if (!panel.contains(e.target) && !btn.contains(e.target)) close();
+    if (!panel.contains(e.target) && !btn.contains(e.target) && !e.target.closest?.('.sm-dock-bell')) close();
   }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   addEventListener('hashchange', close);
   document.addEventListener('visibilitychange', () => { if (on && !document.hidden) load(); });
 
   SM.notify = {
+    /** The dock's bell (when the bell isn't shown on every page). */
+    toggle: (fromDock) => { if (panel) toggle(fromDock); },
+    repaint: () => paint(),
     apply(s) {
       const want = !!(s.enabled && s.notifications);
       html.toggleAttribute('data-sm-notify', want);
