@@ -148,6 +148,7 @@
     brand: true, // SchoolMod logo and name in the browser tab and sidebar
     extrasEverywhere: false, // countdown pill + bell on every page (off: countdown on Home only, bell in the dock)
     assessAverage: true, // average card at the top of SEQTA's Assessments lists
+    weightedAverages: true, // weight subject averages by each task's weighting (read from its printed coversheet)
     nav: 'dock', // dock: navigation in a bar along the bottom | side: SEQTA's sidebar
     dock: null, // keys shown in the dock, in order; null = chosen automatically (SM.dockOrder)
     dockLabels: {}, // key -> your own name for it

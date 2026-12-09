@@ -47,13 +47,21 @@
     return cache.get(key);
   }
 
+  /* Weightings for the open subject: assessment id -> { weight, source }.
+     Filled in as each coversheet is read (weights.js). */
+  let weighOn = true;
+  let weighFor = '';
+  let weights = new Map();
+  let weighTotal = 0;
+  let current = null; // { route, d } of the card on screen
+
   let painting = '';
   async function ensureCard() {
     const route = routeNow();
     const list = document.querySelector('#main [class*="AssessmentList__AssessmentList___"]');
     const existing = list?.querySelector(':scope > .sm-avg');
     if (!on || !list) return;
-    if (existing && existing.dataset.route === route) return;
+    if (existing && existing.dataset.route === route) return decorateItems();
     if (painting === route) return;
     const data = dataFor(route);
     if (!data) return existing?.remove();
@@ -61,21 +69,98 @@
     const d = await data;
     painting = '';
     if (routeNow() !== route) return;
+    current = { route, d };
+    drawCard();
+    if (weighOn && d?.items?.length && subjectFromRoute(route)) loadWeights(route, d);
+  }
+
+  /** Read every marked task's weighting, redrawing as each arrives. */
+  function loadWeights(route, d) {
+    if (weighFor === route) return;
+    weighFor = route;
+    weights = new Map();
+    weighTotal = d.items.length;
+    for (const it of d.items) {
+      SM.weights.get(it.id, d.metaclass).then((res) => {
+        if (weighFor !== route) return;
+        weights.set(String(it.id), res);
+        drawCard();
+        decorateItems();
+      });
+    }
+  }
+
+  const fmt = (n) => (Math.round(n * 10) / 10).toString();
+
+  function drawCard() {
+    if (!current) return;
+    const { route, d } = current;
     const target = document.querySelector('#main [class*="AssessmentList__AssessmentList___"]');
-    if (!target) return;
+    if (!target || routeNow() !== route) return;
     target.querySelector(':scope > .sm-avg')?.remove();
-    const has = d && d.average != null;
-    const pct = has ? Math.round(d.average) : 0;
+    const subj = !!subjectFromRoute(route);
+    const loading = subj && weighOn && weighFor === route && weights.size < weighTotal;
+    const w = subj && weighOn && weighFor === route && !loading ? SM.weights.weighted(d.items, weights) : null;
+    const useW = w && w.average != null;
+    const avg = useW ? w.average : d?.average;
+    const cls = useW ? w.classAverage : d?.classAverage;
+    const has = avg != null;
+    const pct = has ? Math.round(avg) : 0;
+    let note;
+    if (!has) note = 'Nothing marked yet';
+    else if (loading) note = `Finding weightings… ${weights.size} of ${weighTotal}`;
+    else if (useW) note = `Weighted across ${d.count - w.missing} task${d.count - w.missing === 1 ? '' : 's'} (${fmt(w.totalWeight)}% of the grade)` + (w.missing ? ` · ${w.missing} without a weighting` : '');
+    else if (subj && weighOn) note = `Across ${d.count} marked task${d.count === 1 ? '' : 's'} · no weightings found`;
+    else note = `Across ${d.count} marked task${d.count === 1 ? '' : 's'}`;
     const card = h('div', { class: 'sm-avg', 'data-route': route, style: { '--sm-avg': `${pct}%`, '--sm-avg-colour': d?.colour || 'var(--sm-accent)' } },
-      h('div', { class: 'sm-avg-ring', role: 'img', 'aria-label': has ? `${pct} percent` : 'No marks yet' }, h('span', {}, has ? `${pct}%` : '—')),
+      h('div', { class: 'sm-avg-ring', role: 'img', 'aria-label': has ? `${fmt(avg)} percent` : 'No marks yet' }, h('span', {}, has ? `${useW ? fmt(avg) : pct}%` : '—')),
       h('div', { class: 'sm-avg-text' },
-        h('b', {}, d?.label || 'Average'),
-        h('small', {}, has ? `Across ${d.count} marked task${d.count === 1 ? '' : 's'}` : 'Nothing marked yet'),
-        has && d.classAverage != null
-          ? h('small', { class: 'sm-avg-class' }, `Class average ${Math.round(d.classAverage)}%`,
-              h('span', { class: d.average >= d.classAverage ? 'up' : 'down' }, d.average >= d.classAverage ? ` · ${Math.round(d.average - d.classAverage)} above` : ` · ${Math.round(d.classAverage - d.average)} below`))
+        h('b', {}, d?.label || 'Average', useW ? h('span', { class: 'sm-avg-tag' }, 'Weighted') : null),
+        h('small', {}, note),
+        has && cls != null
+          ? h('small', { class: 'sm-avg-class' }, `Class average ${fmt(cls)}%`,
+              h('span', { class: avg >= cls ? 'up' : 'down' }, avg >= cls ? ` · ${fmt(avg - cls)} above` : ` · ${fmt(cls - avg)} below`))
           : null));
     target.prepend(card);
+  }
+
+  /* Each marked task gets a weighting tag; click it to type your own. */
+  function decorateItems() {
+    if (!current || !weighOn || weighFor !== current.route) return;
+    const byTitle = new Map();
+    for (const it of current.d.items) byTitle.set(norm(it.title), byTitle.has(norm(it.title)) ? null : it); // ambiguous titles: skip
+    for (const el of document.querySelectorAll('#main [class*="AssessmentItem__AssessmentItem___"]')) {
+      const it = byTitle.get(norm(el.querySelector('[class*="AssessmentItem__title___"]')?.textContent));
+      if (!it) continue;
+      const res = weights.get(String(it.id));
+      const label = res === undefined ? 'Weight …' : res.weight != null ? `Weight ${fmt(res.weight)}%${res.source === 'yours' ? ' (yours)' : ''}` : 'Set weight';
+      let chip = el.querySelector(':scope .sm-weight');
+      if (chip?.dataset.label === label || chip?.querySelector('input')) continue;
+      chip?.remove();
+      chip = h('button', { class: 'sm-weight' + (res && res.weight == null ? ' missing' : ''), type: 'button', 'data-label': label, title: 'Click to set your own weighting' }, label);
+      chip.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); editWeight(chip, it, res); });
+      el.append(chip);
+    }
+  }
+
+  function editWeight(chip, it, res) {
+    const input = h('input', { class: 'sm-weight-input', type: 'number', min: '0', max: '100', step: 'any', placeholder: 'e.g. 15', value: res?.source === 'yours' ? res.weight : '' , 'aria-label': `Weighting for ${it.title}` });
+    chip.replaceChildren('Weight ', input, '%');
+    for (const ev of ['click', 'mousedown', 'keydown']) input.addEventListener(ev, (e) => e.stopPropagation());
+    let done = false;
+    const save = async () => {
+      if (done) return;
+      done = true;
+      const v = input.value.trim();
+      await SM.weights.setOverride(it.id, v === '' ? null : Number(v));
+      weights.set(String(it.id), await SM.weights.get(it.id, current.d.metaclass));
+      chip.remove();
+      drawCard();
+      decorateItems();
+    };
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); if (e.key === 'Escape') { done = true; chip.remove(); decorateItems(); } });
+    input.addEventListener('blur', save);
+    input.focus();
   }
 
   /* ---------- open one assessment ---------- */
@@ -132,7 +217,9 @@
     open,
     apply(s) {
       on = !!(s.enabled && s.assessAverage);
-      if (!on) document.querySelectorAll('.sm-avg').forEach((e) => e.remove());
+      const w = s.weightedAverages !== false;
+      if (w !== weighOn) { weighOn = w; weighFor = ''; current = null; document.querySelectorAll('.sm-avg, .sm-weight').forEach((e) => e.remove()); }
+      if (!on) document.querySelectorAll('.sm-avg, .sm-weight').forEach((e) => e.remove());
       else ensureCard();
     },
   };

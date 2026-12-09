@@ -1439,3 +1439,43 @@ html:not([data-sm-everywhere])[data-sm-nav='dock'] .sm-bell {
 .sm-avg-class .down { color: #d20f39; }
 html[data-sm-theme]:not([data-sm-theme='latte']) .sm-avg-class .up { color: #a6e3a1; }
 html[data-sm-theme]:not([data-sm-theme='latte']) .sm-avg-class .down { color: #f38ba8; }
+
+/* Weighting tag on each marked task (assess.js) */
+.sm-avg-tag {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sm-avg-colour) 25%, transparent);
+  font-size: 10.5px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+.sm-weight {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 6px 0 2px;
+  padding: 3px 9px;
+  border: 1px solid rgba(var(--sm-text, 30, 30, 46), 0.14);
+  border-radius: 999px;
+  background: rgba(var(--sm-text, 30, 30, 46), 0.06);
+  color: rgb(var(--sm-text, 30, 30, 46));
+  font: 700 11.5px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+.sm-weight:hover {
+  border-color: var(--sm-accent, #1e66f5);
+}
+.sm-weight.missing {
+  border-style: dashed;
+  color: rgb(var(--sm-sub, 108, 111, 133));
+}
+.sm-weight-input {
+  width: 52px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(var(--sm-text, 30, 30, 46), 0.1);
+  color: inherit;
+  font: inherit;
+}

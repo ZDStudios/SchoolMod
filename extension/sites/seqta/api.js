@@ -108,7 +108,10 @@
       const periods = await post('/seqta/student/load/subjects', {});
       const list = Array.isArray(periods) ? periods : [];
       const active = list.filter((p) => p.active);
-      return (active.length ? active : list.slice(-1)).flatMap((p) =>
+      // Between school years SEQTA marks no period active: use the newest one
+      // ("2026S2" sorts after "2026S1"), not whichever happens to be listed last.
+      const newest = [...list].sort((a, b) => String(b.code || '').localeCompare(String(a.code || ''), undefined, { numeric: true })).slice(0, 1);
+      return (active.length ? active : newest).flatMap((p) =>
         (p.subjects || []).map((s) => ({ code: s.code, title: s.title, programme: s.programme, metaclass: s.metaclass }))
       );
     });
@@ -183,6 +186,8 @@
       classAverage: mean(marked.map((i) => i.classAvg).filter((v) => v != null)),
       count: marked.length,
       colour: s ? cols[s.code] || null : null,
+      items: marked, // for weighted averages (weights.js)
+      metaclass,
     };
   }
 

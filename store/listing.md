@@ -24,6 +24,7 @@ SEQTA LEARN
 • Five themes (Mocha, Latte, AMOLED, Ocean or SEQTA's own), ten accent colours, glass panels and animated backgrounds, or your own picture.
 • A new notification bell, quick search (Ctrl+K), and your SEQTA photo (or your own picture) in the dock.
 • People: everyone you can message, with your year first. Search by name, roll group or house.
+• Weighted subject averages on the Assessments page, with each task's weighting read from its coversheet. Set your own weighting with a click.
 • All settings are inside SEQTA. Pick a theme and watch it change.
 • Arcade: 14 quick games for a break (Snake, Merge, Bricks, Rally, Mines, Glide, Stack, Pairs, Echo, Dodge, Climb, Switch, Type Rain and Sprint). High scores stay on your device.
 

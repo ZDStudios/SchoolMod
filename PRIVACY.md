@@ -1,6 +1,6 @@
 # SchoolMod privacy policy
 
-_Last updated: 4 December 2026_
+_Last updated: 9 December 2026_
 
 SchoolMod is a browser extension that changes how SEQTA Learn and Mathspace look, and adds a home page, a class countdown and games to SEQTA. This page explains what it does with your information. Short version: **everything stays in your browser. SchoolMod has no server, no accounts, no analytics and no ads.**
 
@@ -14,7 +14,9 @@ On your school's SEQTA Learn site, while you're signed in, SchoolMod reads some 
 - today's notices and your SEQTA notifications, such as new message titles (for Home and the notification bell)
 - the list of students and staff you can send messages to (names, year, roll group and house), the same list SEQTA's "New message" window loads (for the People page)
 
-It reads this with the same requests SEQTA's own pages make, using the session you're already signed in with. It only ever reads. It never changes or submits anything in SEQTA.
+It reads this with the same requests SEQTA's own pages make, using the session you're already signed in with. It never changes or submits anything in SEQTA.
+
+To weight your subject averages, SchoolMod asks SEQTA for each marked assessment's printable coversheet (the same request as SEQTA's Print button) and reads the assessment's weighting from it. The weightings, and any you type in yourself, are saved on your computer only.
 
 On Mathspace, SchoolMod only changes how the pages look.
 

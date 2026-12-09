@@ -16,6 +16,7 @@
     ['bellPill', 'Class countdown', 'Time left in your lesson, from your own timetable'],
     ['extrasEverywhere', 'Countdown and bell on every page', 'Off: the countdown shows on Home only and the bell sits in the dock'],
     ['assessAverage', 'Averages on Assessments', "Your subject's average at the top of its assessments, and your overall average on Upcoming"],
+    ['weightedAverages', 'Weighted averages', "Weight each task by its weighting, read from the task's printable coversheet (like SEQTA's Print button). Click a task's weight to set your own"],
     ['search', 'Quick search', 'Press Ctrl+K or / on SEQTA to jump anywhere'],
     ['skin', "Restyle SEQTA's pages", 'Messages, Courses, Assessments, Documents, Notices and Reports redesigned, not just recoloured'],
     ['notifications', 'SchoolMod notifications', "A new bell and panel in place of SEQTA's"],

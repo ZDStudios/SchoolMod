@@ -17,7 +17,7 @@ The Education Perfect module (BetterEP+) is in the source code but not in the pu
 
 ## Inspiration
 
-SchoolMod's SEQTA module was inspired by **BetterSEQTA+** (https://github.com/BetterSEQTA/BetterSEQTA-Plus). It was written separately, and no BetterSEQTA+ code or assets are included.
+SchoolMod's SEQTA module was inspired by **BetterSEQTA+** (https://github.com/BetterSEQTA/BetterSEQTA-Plus, MIT License). It was written separately, and no BetterSEQTA+ code or assets are included. The way SchoolMod finds assessment weightings (reading them from SEQTA's printable coversheet) follows BetterSEQTA+'s approach; SchoolMod's implementation is its own.
 
 ## Trademarks
 
