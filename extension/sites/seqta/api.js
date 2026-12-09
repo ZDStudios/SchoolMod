@@ -145,8 +145,13 @@
   /**
    * Every assessment in a past-list payload: { id, title, mark, classAvg }.
    * mark is SEQTA's own overall result for the task (tasks[].results.percentage),
-   * falling back to the mean of its criteria; classAvg is the class's average
-   * on it when SEQTA shares one. Both null when unmarked.
+   * the same number SEQTA draws as the task's score bar; classAvg is the
+   * class's average on it. Both null when SEQTA gives no percentage.
+   *
+   * Rubric-only tasks (achievement levels, no number) come back with empty
+   * results and every criterion at 0%. Averaging the criteria counted those
+   * as zeros and dragged averages down (51% for a student scoring 70-85%), so
+   * a task only counts when SEQTA itself gives it a percentage.
    */
   function pastItems(data) {
     const results = new Map((data?.tasks || []).map((t) => [t.id, t.results || {}]));
@@ -154,14 +159,13 @@
     for (const syl of data?.syllabus || []) {
       for (const a of syl.assessments || []) {
         const r = results.get(a.id) || {};
-        const crit = (a.criteria || []).map((c) => Number(c.percentage)).filter((n) => Number.isFinite(n));
-        const own = Number(r.percentage);
-        const cls = Number(r.stats?.avg);
+        const own = r.percentage == null || r.percentage === '' ? NaN : Number(r.percentage);
+        const cls = r.stats?.avg == null ? NaN : Number(r.stats.avg);
         out.push({
           id: a.id,
           title: a.title || '',
-          mark: Number.isFinite(own) ? own : crit.length ? crit.reduce((x, y) => x + y, 0) / crit.length : null,
-          classAvg: Number.isFinite(cls) ? cls : null,
+          mark: Number.isFinite(own) ? own : null,
+          classAvg: Number.isFinite(own) && Number.isFinite(cls) ? cls : null,
         });
       }
     }
@@ -184,8 +188,8 @@
 
   /**
    * Average of your marked work, overall and per subject. Each assessment's
-   * mark is the mean of its criteria percentages (the same rule the SchoolMod
-   * desktop app uses); subjects with nothing marked yet are left out.
+   * mark is SEQTA's own percentage for it (see pastItems); tasks without one
+   * and subjects with nothing marked yet are left out.
    */
   const grades = () =>
     cached('grades', 30 * MIN, async () => {

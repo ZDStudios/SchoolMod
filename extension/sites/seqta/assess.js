@@ -4,7 +4,8 @@
  *  - An average card at the top of the list: the subject's average on a
  *    subject's page (#?page=/assessments/<programme>:<metaclass>), your overall
  *    average on Upcoming. Same rule as Home's "Grade average": each marked task
- *    is the mean of its criteria percentages.
+ *    is SEQTA's own percentage for it; tasks SEQTA gives no percentage
+ *    (rubric-only) are left out.
  *
  *  - open(): go to one particular assessment. SEQTA keeps the selected
  *    assessment out of the address (it's always the subject's page), so this
